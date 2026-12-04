@@ -1,0 +1,6 @@
+# GitHub Pages settings.
+# Keep project notes off the live site. They stay visible in the GitHub repo.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - docs/
