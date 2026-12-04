@@ -62,3 +62,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: options were drawn from the existing rule instead of the goal behind it.
 - What we changed: before offering options, list the considerations first, then options.
 - Status: Open (first time)
+
+### 2026-12-04 · Web fetcher showed a stale copy of the live site
+- What happened: after a push, the web-fetch tool showed the old COMP213 page, which looked like GitHub Pages wasn't publishing. The real site was fine.
+- Why: the fetch tool caches pages for about 15 minutes.
+- What we changed: check the live site in a real browser (the built-in browser), not the web-fetch tool.
+- Status: Open (first time)

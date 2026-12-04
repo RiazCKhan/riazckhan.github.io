@@ -77,12 +77,14 @@ Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 | O4 | If the iPad can't fit at its readable minimum but the iPhone can: hide or disable the iPad option? | `01` |
 | O7 | Exact test size for an unfolded foldable phone. | `01` |
 | O9 | App window size and style (iOS-style card or desktop-style window). | `05` |
+| O10 | **Unknown addresses.** Today they show GitHub's standard 404 page. Wanted later: send visitors back to the home page instead. May change when apps get their own addresses (`04`, `06`). | "When things go wrong" spec |
 
 ## Parked for later specs
 
 - **`03` app model:** what an "app" is (icon, name, content, type: project or post).
 - **`04` app behaviour:** app window vs app page (D20–D25), closing (D21), O1.
 - **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3), matrix-rain screen animation (D7), back-of-device logo, lock toggle / switcher / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion).
+- **"When things go wrong" spec** (later, name agreed): unhappy paths such as unknown addresses (O10), broken links and failed loads.
 - **Testing:** check in-app browsers (LinkedIn, Instagram) by hand.
 
 ## Changes to earlier decisions
