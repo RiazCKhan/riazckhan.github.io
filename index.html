@@ -139,13 +139,13 @@ h1{font-size:7.4cqi;line-height:1.1;font-weight:700;margin-top:1cqi;text-shadow:
       cx.fillStyle='#05040c';cx.fillRect(0,0,W,H);
     }
     function frame(t){
-      if(t-last>55){
+      if(t-last>(W>=900?140:90)){
         last=t;
         cx.fillStyle='rgba(5,4,12,.12)';cx.fillRect(0,0,W,H);
         cx.font=fs+'px monospace';
         for(let i=0;i<cols;i++){
           const ch=glyphs[(Math.random()*glyphs.length)|0],y=drops[i]*fs;
-          cx.fillStyle=Math.random()<.04?'#ff2a6d':(Math.random()<.1?'#c9fbff':'rgba(5,217,232,.75)');
+          cx.fillStyle=Math.random()<.04?'rgba(255,42,109,.8)':(Math.random()<.1?'rgba(201,251,255,.7)':'rgba(5,217,232,.5)');
           cx.fillText(ch,i*fs,y);
           if(y>H&&Math.random()>.975)drops[i]=0;
           drops[i]+=1;
