@@ -17,3 +17,7 @@ Each acceptance check tests **one** result, at a named size from the test matrix
 ## P3 · Write a rule once, refer to it everywhere else
 A decision is written in full only in `decisions.md` (and its terms in the glossary). Spec files apply it and refer to its ID (e.g. "see D3") rather than restating it in their own words.
 *From: "Rules split across files disagreed", "One idea, two names" (2026-12-04)*
+
+## P4 · Decisions come with context, one question at a time
+Present each decision as **background → the problem → options → a recommendation**, with a concrete step-by-step example when the situation is abstract. Ask one clearly marked question per message; don't tuck a follow-up into a message about something else.
+*From: "Decisions asked without context", "Two questions in one message", "A decision was misunderstood (D6)" (2026-12-04)*

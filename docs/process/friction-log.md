@@ -49,13 +49,13 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: decisions were listed as short questions, which felt disjointed and hard to answer; some needed re-explaining.
 - Why: background and the problem behind each decision were left out.
 - What we changed: each decision is presented with background → the problem → options → a recommendation, one at a time.
-- Status: Open (first time)
+- Status: → P4
 
 ### 2026-12-04 · Two questions in one message
 - What happened: a follow-up question was tucked into a message about something else and got missed; we had to restart a decision.
 - Why: more than one open question per message.
 - What we changed: ask one question at a time, clearly marked.
-- Status: Open (first time; related to "Decisions asked without context")
+- Status: → P4
 
 ### 2026-12-04 · Assumptions narrowed the options too early
 - What happened: small desktop windows were given only two options; Riaz spotted missing options. A bigger idea (apps opening in a window) then solved several edge cases at once.
@@ -68,3 +68,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: the fetch tool caches pages for about 15 minutes.
 - What we changed: check the live site in a real browser (the built-in browser), not the web-fetch tool.
 - Status: Open (first time)
+
+### 2026-12-04 · A decision was misunderstood (D6)
+- What happened: "switching device while it's turned" was read as being about the visitor's real device and about visits, not the drawn device during one visit. It took two re-explanations, and D3 had to be restarted earlier for a similar reason.
+- Why: the question used words ("device", "state") without a concrete step-by-step example.
+- What we changed: walk through a numbered example ("1. you open the site, 2. you click…") and say which "device" is meant.
+- Status: → P4

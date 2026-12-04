@@ -6,6 +6,23 @@ Each decision has an ID. Spec files refer to it (e.g. "see D1") instead of repea
 
 Status words: **Decided** (agreed by Riaz) · **Proposed** (suggested, not yet confirmed) · **To decide** (open, must not be guessed).
 
+## Status (updated 2026-12-04)
+
+| Spec | State |
+| --- | --- |
+| 00 glossary | Done (draft) |
+| 01 viewports | Done (draft) |
+| 02 3D devices | Done (draft) |
+| **03 app model** | **Next**: what an "app" is (icon, name, content, project or post) |
+| 04 app behaviour | Not started |
+| 05 design system | Not started |
+| 06 tech stack | Not started |
+| "When things go wrong" | Not started (see O10) |
+| Overview | Last |
+
+Small to-dos:
+- `README.md` still describes the old COMP213 course page. Rewrite it for the portfolio.
+
 ---
 
 ## Who gets what
@@ -13,7 +30,7 @@ Status words: **Decided** (agreed by Riaz) · **Proposed** (suggested, not yet c
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
 | D1 | **Phone or tablet vs desktop.** A visitor is on a *phone or tablet* if touch is their main input, or their device is an iPad (iPads report themselves as Macs, so they need a separate check). They always get **full-screen mode**. Everyone else is on a *desktop* (including touchscreen laptops) and gets **framed mode**. | Decided · *verify on a real iPad with a trackpad attached* | 2026-12-04 |
-| D2 | **iPhone or iPad layout in full-screen.** If the window's short side is **600 or more**, use the iPad layout; otherwise the iPhone layout. Uses the *window* size, so iPad split screen can get the iPhone layout. Both layouts are responsive (they rearrange to fit, never stretch), and the iPad layout must work from 600 wide. | Decided | 2026-12-04 |
+| D2 | **iPhone or iPad layout in full-screen.** If the window's short side is **600 or more**, use the iPad layout; otherwise the iPhone layout. Uses the *window* size, so iPad split screen can get the iPhone layout. Both layouts are responsive (they rearrange to fit, never stretch), and the iPad layout must work from 600 wide. *Why 600: Android itself treats a screen as a tablet from a 600 short side, so small Android tablets and unfolded foldables get the tablet layout too; every iPad (smallest: iPad mini, 744) is above it.* | Decided | 2026-12-04 |
 | D3 | **Small desktop windows.** Desktops always get framed mode. The device shrinks to fit the window, down to its **readable minimum**. Below that, the site uses full-screen mode with a **maximum width**, centred. Replaces the earlier "1024 × 700 cutoff". | Decided (minimum value: to decide, see O2) | 2026-12-04 |
 | D4 | **Rotate prompt.** Only phones and tablets held sideways see "Please turn your device upright". Desktop windows never see it. The site stays where it was underneath and carries on when turned back. | Decided | 2026-12-04 |
 | D8 | **Re-check live.** The mode and layout are re-checked whenever something changes during a visit (window resized, device turned, mouse or trackpad attached). If the device is unlocked when this happens, it locks and resets first. | Decided | 2026-12-04 |
@@ -59,9 +76,10 @@ Status words: **Decided** (agreed by Riaz) · **Proposed** (suggested, not yet c
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
 | P1 | Specs live in `docs/spec/`. Body specs first, overview last. Order: 00 glossary → 01 viewports → 02 3D devices → 03 app model → 04 app behaviour → 05 design system → 06 tech stack → overview. | Decided | handoff |
-| P2 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A council of models reviews key specs with distinct lenses. | Decided | handoff |
+| P2 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A **council** reviews key specs: three fresh-context agents, read-only, each with one lens: **Opus = architect** (conflicts between files and decisions, one idea with two names), **Sonnet = tester** (checks that aren't single pass/fail, test-matrix gaps), **Haiku = fresh reader** (anything a builder would have to guess, wording a beginner would misread). Findings are merged, de-duplicated and ranked by severity before Riaz sees them. | Decided | handoff + 2026-12-04 |
 | P3 | Show the plan before changing anything. Nothing committed or pushed without Riaz's go. | Decided | handoff |
 | P4 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
+| P5 | **Project notes stay off the live site.** `_config.yml` excludes `docs/`, `CLAUDE.md` and `README.md` from GitHub Pages, so they return 404 on riazckhan.github.io. They are still readable in the GitHub repo, which is public. | Decided | 2026-12-04 |
 
 ---
 

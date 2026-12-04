@@ -3,7 +3,7 @@
 This repo is Riaz's portfolio site (GitHub Pages: riazckhan.github.io). It is being specified before it is built.
 
 ## Read first, every session
-1. `docs/spec/decisions.md` — the source of truth for every decision.
+1. `docs/spec/decisions.md` — the source of truth for every decision. Its **Status** section says what's done and what's next.
 2. `docs/process/patterns.md` — rules learned on this project. Follow them.
 3. `docs/spec/00-glossary.md` — use these terms exactly.
 
