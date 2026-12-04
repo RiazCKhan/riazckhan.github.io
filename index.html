@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0f1a">
+<meta name="theme-color" content="#05040c">
 <title>Riaz Khan · Mobile Engineer</title>
 <meta name="description" content="Riaz Khan, mobile engineer. Portfolio under construction.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0f1a; --ink:#f4f6fb; --mute:#a3acc2;
-  --accent:#7c9cff; --accent2:#c084fc;
+  --bg:#05040c; --ink:#eaf6ff; --mute:#9aa3c7;
+  --accent:#05d9e8; --accent2:#ff2a6d;
   --bezel:#16181d; --frame:#2a2d35;
   /* phone size: fits the window height, never wider than 390px */
   --phone-w:min(390px, calc((100dvh - 72px) * 9 / 19.5), calc(100vw - 48px));
@@ -20,25 +20,26 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{
-  background:radial-gradient(900px 600px at 80% -10%,#1d2a55 0%,transparent 60%),
-             radial-gradient(700px 500px at 0% 110%,#2a1a4a 0%,transparent 60%),var(--bg);
+  background:var(--bg);
   color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;
   min-height:100dvh;display:grid;place-items:center;padding:36px 24px;overflow-x:hidden;
 }
 
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.device{z-index:1}
 /* ---------- Desktop / tablet: a phone on the page ---------- */
 .device{
   width:var(--phone-w);aspect-ratio:9/19.5;
   border-radius:calc(var(--phone-w) * .14);
   padding:calc(var(--phone-w) * .03);
   background:var(--bezel);
-  box-shadow:0 0 0 2px var(--frame),0 30px 80px -20px rgba(0,0,0,.8),0 0 120px -30px rgba(124,156,255,.35);
+  box-shadow:0 0 0 2px var(--frame),0 0 0 3px rgba(5,217,232,.35),0 30px 80px -20px rgba(0,0,0,.9),0 0 90px -20px rgba(255,42,109,.45);
   position:relative;
 }
 .screen{
   width:100%;height:100%;overflow:hidden;position:relative;
   border-radius:calc(var(--phone-w) * .115);
-  background:linear-gradient(165deg,#24346b 0%,#3b2470 45%,#120f24 100%);
+  background:linear-gradient(165deg,rgba(18,10,48,.94) 0%,rgba(43,10,58,.94) 50%,rgba(6,5,16,.96) 100%);
   display:flex;flex-direction:column;
   container-type:inline-size;
 }
@@ -52,18 +53,19 @@ body{
 .status .icons{display:flex;gap:1.6cqi;align-items:center}
 .status .icons i{display:block;background:var(--ink);border-radius:1px}
 .content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8cqi;gap:3cqi}
-.avatar{width:22cqi;height:22cqi;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:8cqi;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 0 1.2cqi rgba(255,255,255,.08)}
-h1{font-size:7.4cqi;line-height:1.1;font-weight:700;margin-top:1cqi}
+.avatar{width:22cqi;height:22cqi;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:8cqi;color:#05040c;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 0 1.2cqi rgba(255,255,255,.06),0 0 6cqi rgba(255,42,109,.55)}
+h1{font-size:7.4cqi;line-height:1.1;font-weight:700;margin-top:1cqi;text-shadow:0 0 3cqi rgba(5,217,232,.55)}
 .role{color:var(--mute);font-size:4cqi}
 .notice{margin-top:4cqi;width:100%;padding:5cqi;border-radius:6cqi;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+  background:rgba(5,217,232,.06);border:1px solid rgba(5,217,232,.35);box-shadow:0 0 5cqi rgba(5,217,232,.15) inset;backdrop-filter:blur(10px)}
+.notice b{color:var(--accent)}
 .notice b{display:block;font-size:4.4cqi;margin-bottom:1.2cqi}
 .notice span{color:var(--mute);font-size:3.6cqi}
 .bar{height:1.4cqi;border-radius:99px;background:rgba(255,255,255,.12);margin-top:3.5cqi;overflow:hidden}
 .bar::after{content:"";display:block;height:100%;width:35%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:load 2.4s ease-in-out infinite alternate}
 @keyframes load{from{transform:translateX(-10%)}to{transform:translateX(200%)}}
-.dock{margin:0 5cqi 6cqi;padding:3.4cqi;border-radius:8cqi;background:rgba(255,255,255,.1);display:flex;justify-content:space-around}
+.dock{margin:0 5cqi 6cqi;padding:3.4cqi;border-radius:8cqi;background:rgba(255,255,255,.07);border:1px solid rgba(255,42,109,.25);display:flex;justify-content:space-around}
 .app{display:flex;flex-direction:column;align-items:center;gap:1.4cqi;color:var(--ink);text-decoration:none;font-size:2.8cqi}
 .app .ic{width:13cqi;height:13cqi;border-radius:3.6cqi;display:grid;place-items:center;background:#0d1117}
 .app .ic svg{width:60%;height:60%;fill:#fff}
@@ -74,9 +76,9 @@ h1{font-size:7.4cqi;line-height:1.1;font-weight:700;margin-top:1cqi}
 
 /* ---------- On a real phone: the screen *is* the page ---------- */
 @media (max-width:600px){
-  body{padding:0;display:block;background:#120f24}
+  body{padding:0;display:block}
   .device{width:100%;height:100dvh;aspect-ratio:auto;padding:0;border-radius:0;box-shadow:none;background:none}
-  .screen{border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .screen{background:linear-gradient(165deg,rgba(18,10,48,.8) 0%,rgba(43,10,58,.78) 50%,rgba(6,5,16,.88) 100%);border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   .island,.status{display:none}
   .content{gap:3.4cqi}
   .dock{margin-bottom:max(6cqi, env(safe-area-inset-bottom))}
@@ -88,6 +90,7 @@ h1{font-size:7.4cqi;line-height:1.1;font-weight:700;margin-top:1cqi}
 </style>
 </head>
 <body>
+  <canvas id="rain" aria-hidden="true"></canvas>
   <main class="device" aria-label="Riaz Khan portfolio">
     <div class="screen">
       <div class="island" aria-hidden="true"></div>
@@ -122,6 +125,38 @@ h1{font-size:7.4cqi;line-height:1.1;font-weight:700;margin-top:1cqi}
   const c=document.getElementById('clock');
   const tick=()=>{const d=new Date();c.textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');};
   tick();setInterval(tick,30000);
+
+  // Matrix-style rain: cyan glyphs, occasional magenta, paused when the tab is hidden
+  (()=>{
+    const cv=document.getElementById('rain'),cx=cv.getContext('2d');
+    const glyphs='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789';
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W,H,fs,cols,drops,last=0;
+    function size(){
+      const dpr=Math.min(devicePixelRatio||1,2);
+      W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      fs=W<600?14:16;cols=Math.ceil(W/fs);drops=Array.from({length:cols},()=>Math.random()*-H/fs);
+      cx.fillStyle='#05040c';cx.fillRect(0,0,W,H);
+    }
+    function frame(t){
+      if(t-last>55){
+        last=t;
+        cx.fillStyle='rgba(5,4,12,.12)';cx.fillRect(0,0,W,H);
+        cx.font=fs+'px monospace';
+        for(let i=0;i<cols;i++){
+          const ch=glyphs[(Math.random()*glyphs.length)|0],y=drops[i]*fs;
+          cx.fillStyle=Math.random()<.04?'#ff2a6d':(Math.random()<.1?'#c9fbff':'rgba(5,217,232,.75)');
+          cx.fillText(ch,i*fs,y);
+          if(y>H&&Math.random()>.975)drops[i]=0;
+          drops[i]+=1;
+        }
+      }
+      if(!reduce&&!document.hidden)requestAnimationFrame(frame);
+    }
+    size();addEventListener('resize',size);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)requestAnimationFrame(frame)});
+    if(reduce){for(let k=0;k<60;k++)frame(k*60);}else requestAnimationFrame(frame);
+  })();
 </script>
 </body>
 </html>
