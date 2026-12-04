@@ -139,16 +139,19 @@ h1{font-size:7.4cqi;line-height:1.1;font-weight:700;margin-top:1cqi;text-shadow:
       cx.fillStyle='#05040c';cx.fillRect(0,0,W,H);
     }
     function frame(t){
-      if(t-last>(W>=900?140:90)){
+      if(t-last>=33){                       // smooth ~30fps; the rain itself falls slowly
         last=t;
-        cx.fillStyle='rgba(5,4,12,.12)';cx.fillRect(0,0,W,H);
+        const speed=W>=900?.22:.35;          // rows per frame
+        cx.fillStyle='rgba(5,4,12,.06)';cx.fillRect(0,0,W,H);
         cx.font=fs+'px monospace';
         for(let i=0;i<cols;i++){
-          const ch=glyphs[(Math.random()*glyphs.length)|0],y=drops[i]*fs;
-          cx.fillStyle=Math.random()<.04?'rgba(255,42,109,.8)':(Math.random()<.1?'rgba(201,251,255,.7)':'rgba(5,217,232,.5)');
-          cx.fillText(ch,i*fs,y);
-          if(y>H&&Math.random()>.975)drops[i]=0;
-          drops[i]+=1;
+          const prev=Math.floor(drops[i]);drops[i]+=speed;const row=Math.floor(drops[i]);
+          if(row!==prev){                   // draw only when a drop reaches a new row
+            const ch=glyphs[(Math.random()*glyphs.length)|0],y=row*fs;
+            cx.fillStyle=Math.random()<.04?'rgba(255,42,109,.8)':(Math.random()<.1?'rgba(201,251,255,.7)':'rgba(5,217,232,.5)');
+            cx.fillText(ch,i*fs,y);
+            if(y>H&&Math.random()>.975)drops[i]=0;
+          }
         }
       }
       if(!reduce&&!document.hidden)requestAnimationFrame(frame);
