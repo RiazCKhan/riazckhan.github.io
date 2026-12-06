@@ -61,7 +61,7 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: small desktop windows were given only two options; Riaz spotted missing options. A bigger idea (apps opening in a window) then solved several edge cases at once.
 - Why: options were drawn from the existing rule instead of the goal behind it.
 - What we changed: before offering options, list the considerations first, then options.
-- Status: Open (first time)
+- Status: → P5
 
 ### 2026-12-04 · Web fetcher showed a stale copy of the live site
 - What happened: after a push, the web-fetch tool showed the old COMP213 page, which looked like GitHub Pages wasn't publishing. The real site was fine.
@@ -74,3 +74,39 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: the question used words ("device", "state") without a concrete step-by-step example.
 - What we changed: walk through a numbered example ("1. you open the site, 2. you click…") and say which "device" is meant.
 - Status: → P4
+
+### 2026-12-06 · Glossary cluttered with decision IDs
+- What happened: new glossary terms were proposed with "(D28)" and "(O11)" tags; Riaz found these, and the existing "See D1" tags, to be visual noise.
+- Why: the glossary was mixing rules (with their IDs) into word meanings.
+- What we changed: D34 in `decisions.md`: the glossary holds meanings only; all IDs and restated rules removed.
+- Status: Open (first time)
+
+### 2026-12-06 · Two files used the same P labels
+- What happened: `decisions.md` (P1–P6) and `patterns.md` (P1–P4) both used P labels for different rules, so "P3" or "→ P4" could mean either file.
+- Why: each file numbered its own rules without checking the other.
+- What we changed: the decisions log's process rules became D29–D34; P labels now belong to `patterns.md` only.
+- Status: → P1 (same root cause as "One idea, two names")
+
+### 2026-12-06 · Riaz's ideas fell outside the offered options
+- What happened: twice in spec 03 the best answer wasn't among the options. Riaz proposed section buttons on the dock (leading to "one screen, folder for posts"), and launching live projects (the question had been only "what info does a project show").
+- Why: options answered the question as framed, instead of first asking what the visitor is trying to do.
+- What we changed: P5. List what matters first, and include an option that questions the frame.
+- Status: → P5
+
+### 2026-12-06 · Two questions in a row used the same A/B/C letters
+- What happened: Riaz answered "B" and pasted option B from the previous question. Both B's happened to agree, but it could have recorded the wrong decision.
+- Why: every question reused the letters A, B, C.
+- What we changed: when a reply could match an earlier question, confirm which question it answers before recording.
+- Status: Open (first time)
+
+### 2026-12-06 · Council found rules restated or invented in a spec
+- What happened: spec 03 restated D36–D41 in its own words, and added small rules no decision covered (project name is its icon label; missing optional parts leave no empty heading). The council also found D20/D22 pick app window vs app page by device, while `01` picks it by mode.
+- Why: rules were written into the spec while drafting, not into `decisions.md` first.
+- What we changed: pending Riaz's review of the council findings.
+- Status: → P3 (repeat of "Rules split across files disagreed")
+
+### 2026-12-06 · A narrow search missed leftovers
+- What happened: after rewording D20/D22 by mode, Riaz was told no device-based wording was left. The fresh check then found it in D23, O1 and `01`.
+- Why: the search looked for one exact phrasing ("on desktop … app window") instead of the idea.
+- What we changed: after a rename or reword, search for every way the old idea could be phrased, and let a fresh agent confirm before saying "none left".
+- Status: Open (first time)

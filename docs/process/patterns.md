@@ -6,9 +6,9 @@ To add a pattern: give it the next number, link the friction entries it came fro
 
 ---
 
-## P1 · Glossary first, one name per idea
-New terms go into `docs/spec/00-glossary.md` **before** they are used in any other file. Each idea has exactly one name; if you find two, pick one and rename everywhere.
-*From: "One idea, two names" (2026-12-04)*
+## P1 · Glossary first, one name per idea, one meaning per label
+New terms go into `docs/spec/00-glossary.md` **before** they are used in any other file. Each idea has exactly one name; if you find two, pick one and rename everywhere. Labels follow the same rule: a label such as D3 or P1 means one thing across all files, so check a letter isn't already in use before numbering a new list.
+*From: "One idea, two names" (2026-12-04), "Two files used the same P labels" (2026-12-06)*
 
 ## P2 · One result per acceptance check
 Each acceptance check tests **one** result, at a named size from the test matrix, with a named input (touch or mouse) and a `data-testid` selector. No vague words ("short", "fun", "freely") without a number.
@@ -21,3 +21,7 @@ A decision is written in full only in `decisions.md` (and its terms in the gloss
 ## P4 · Decisions come with context, one question at a time
 Present each decision as **background → the problem → options → a recommendation**, with a concrete step-by-step example when the situation is abstract. Ask one clearly marked question per message; don't tuck a follow-up into a message about something else.
 *From: "Decisions asked without context", "Two questions in one message", "A decision was misunderstood (D6)" (2026-12-04)*
+
+## P5 · Ask what matters before offering options
+Before offering options, list what matters to the visitor and to Riaz. Include at least one option that questions the frame of the question, not only answers inside it.
+*From: "Assumptions narrowed the options too early" (2026-12-04), "Riaz's ideas fell outside the offered options" (2026-12-06)*

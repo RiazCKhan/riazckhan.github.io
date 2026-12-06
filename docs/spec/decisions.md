@@ -4,16 +4,18 @@
 
 Each decision has an ID. Spec files refer to it (e.g. "see D1") instead of repeating the reasoning.
 
+**Labels:** D = decision · O = open item (to decide). P labels belong to `docs/process/patterns.md`, not this file.
+
 Status words: **Decided** (agreed by Riaz) · **Proposed** (suggested, not yet confirmed) · **To decide** (open, must not be guessed).
 
-## Status (updated 2026-12-04)
+## Status (updated 2026-12-06)
 
 | Spec | State |
 | --- | --- |
 | 00 glossary | Done (draft) |
 | 01 viewports | Done (draft) |
 | 02 3D devices | Done (draft) |
-| **03 app model** | **Next**: what an "app" is (icon, name, content, project or post) |
+| **03 app model** | **Draft revised** after council review and checked. Open: O19 |
 | 04 app behaviour | Not started |
 | 05 design system | Not started |
 | 06 tech stack | Not started |
@@ -63,23 +65,35 @@ Small to-dos:
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D20 | **Desktop:** the device is the navigation. Tapping an icon opens the app in an **app window** over the stage, larger than the device and fitting inside the browser window. | Decided | 2026-12-04 |
+| D20 | **Framed mode:** the device is the navigation. Clicking an icon opens the app in an **app window** over the stage, larger than the device and fitting inside the browser window. | Decided | 2026-12-04; reworded 2026-12-06 |
 | D21 | **One app window at a time.** Closed with a close icon, or the Esc key. | Decided | 2026-12-04 |
-| D22 | **Phones and tablets:** apps open in the view as an **app page**, like a normal website. | Decided | 2026-12-04 |
-| D23 | Each app's content is written once and shown in either container (window on desktop, page on phones/tablets). | Decided | 2026-12-04 |
+| D22 | **Full-screen mode** (phones, tablets, and desktop windows below the readable minimum): apps open as an **app page**, like a normal website. | Decided | 2026-12-04; reworded 2026-12-06 |
+| D23 | Each app's content is written once and shown in either container (app window in framed mode, app page in full-screen mode). | Decided | 2026-12-04 |
 | D24 | **While an app window is open**, the stage (device, switcher, lock toggle) is covered and inert until the window is closed. | Decided | 2026-12-04 |
 | D25 | **If the mode changes while an app is open** (e.g. the window shrinks to full-screen), the site resets to the home screen: the app closes and the device is in its initial state. | Decided | 2026-12-04 |
 | D26 | **No zoom or bounce blocking.** Pinch zoom, double-tap zoom and page bounce all behave as the browser normally does. Replaces the handoff's "no pinch/double-tap zoom or rubber-band". | Decided | 2026-12-04 |
+| D27 | **Posts open like any other app.** A post opens in the app window in framed mode (D20) or as an app page in full-screen mode (D22). | Decided | 2026-12-06 |
+| D28 | **One home screen.** The grid holds projects only, one icon per project. The dock holds the Resume app and the Blog folder. The Blog folder holds one icon per post. There is exactly one Resume app and one Blog folder. | Decided | 2026-12-06 |
+| D35 | **One kind of project.** Every project is live: anyone can view or use it, such as a website or an App Store app. There is no separate "personal project" kind. | Decided | 2026-12-06 |
+| D36 | **Projects open like any other app, then launch.** A project opens in the app window in framed mode (D20) or as an app page in full-screen mode (D22), showing its information. Its **launch button** opens the live project in the same tab: the App Store page for an app, or the website itself. | Decided | 2026-12-06 |
+| D37 | **Getting back from a project.** Visitors return with the browser's Back button or the phone's own navigation. Every website project shows a "Return to portfolio" link, which Riaz adds to each website. | Decided | 2026-12-06 |
+| D38 | **What a project shows.** Required: name, icon, one-line summary, launch button link (App Store page or website), a short write-up, and the tools used. Optional: source code link, screenshots, year. The project's name is also its icon label. An optional part a project doesn't have is left out entirely, with no empty heading or placeholder. | Decided | 2026-12-06 |
+| D39 | **What a post shows.** Title, date and text. Every post icon uses the same image, labelled with the post's title. | Decided | 2026-12-06 |
+| D43 | **No two posts share a date.** Riaz publishes at most one post a day, so no tie-break rule is needed. Same-date posts are an accepted edge case. | Decided | 2026-12-06 |
+| D40 | **What the Resume app holds.** Riaz's resume content (the resume written out as text), a "Download PDF" button, and links to GitHub, LinkedIn and email. No phone number or home address. | Decided | 2026-12-06 |
+| D41 | **Icon order.** Projects appear in an order Riaz chooses, strongest first. Posts appear newest first. | Decided | 2026-12-06 |
+| D42 | **Same apps on iPhone and iPad.** Both show the same projects, Resume app and Blog folder in the same order, in framed mode (device switcher) and in full-screen mode (iPhone and iPad layouts). The iPad's layout simply fits more icons per row. | Decided | 2026-12-06 |
 
 ## Process
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| P1 | Specs live in `docs/spec/`. Body specs first, overview last. Order: 00 glossary → 01 viewports → 02 3D devices → 03 app model → 04 app behaviour → 05 design system → 06 tech stack → overview. | Decided | handoff |
-| P2 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A **council** reviews key specs: three fresh-context agents, read-only, each with one lens: **Opus = architect** (conflicts between files and decisions, one idea with two names), **Sonnet = tester** (checks that aren't single pass/fail, test-matrix gaps), **Haiku = fresh reader** (anything a builder would have to guess, wording a beginner would misread). Findings are merged, de-duplicated and ranked by severity before Riaz sees them. | Decided | handoff + 2026-12-04 |
-| P3 | Show the plan before changing anything. Nothing committed or pushed without Riaz's go. | Decided | handoff |
-| P4 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
-| P5 | **Project notes stay off the live site.** `_config.yml` excludes `docs/`, `CLAUDE.md` and `README.md` from GitHub Pages, so they return 404 on riazckhan.github.io. They are still readable in the GitHub repo, which is public. | Decided | 2026-12-04 |
+| D29 | Specs live in `docs/spec/`. Body specs first, overview last. Order: 00 glossary → 01 viewports → 02 3D devices → 03 app model → 04 app behaviour → 05 design system → 06 tech stack → overview. | Decided | handoff |
+| D30 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A **council** reviews key specs: three fresh-context agents, read-only, each with one lens: **Opus = architect** (conflicts between files and decisions, one idea with two names), **Sonnet = tester** (checks that aren't single pass/fail, test-matrix gaps), **Haiku = fresh reader** (anything a builder would have to guess, wording a beginner would misread). Findings are merged, de-duplicated and ranked by severity before Riaz sees them. | Decided | handoff + 2026-12-04 |
+| D31 | Show the plan before changing anything. Nothing committed or pushed without Riaz's go. | Decided | handoff |
+| D32 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
+| D33 | **Project notes stay off the live site.** `_config.yml` excludes `docs/`, `CLAUDE.md` and `README.md` from GitHub Pages, so they return 404 on riazckhan.github.io. They are still readable in the GitHub repo, which is public. | Decided | 2026-12-04 |
+| D34 | **The glossary holds meanings only.** No decision or open-item IDs, and no rules or values; those live in this file. | Decided | 2026-12-06 |
 
 ---
 
@@ -87,21 +101,32 @@ Small to-dos:
 
 Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 
+Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18) are never reused.
+
 | ID | Question | Where it gets decided |
 | --- | --- | --- |
-| O1 | Does the browser Back button close the desktop app window? (Ties into URLs and shareable links.) | `04` |
+| O1 | Does the browser Back button close the app window? (Ties into URLs and shareable links.) | `04` |
 | O2 | The **readable minimum**: the smallest the drawn device may get before switching to full-screen. Placeholder: ~75% of real size. | `05` |
 | O3 | Maximum width for full-screen mode on small desktop windows. | `05` |
 | O4 | If the iPad can't fit at its readable minimum but the iPhone can: hide or disable the iPad option? | `01` |
 | O7 | Exact test size for an unfolded foldable phone. | `01` |
 | O9 | App window size and style (iOS-style card or desktop-style window). | `05` |
 | O10 | **Unknown addresses.** Today they show GitHub's standard 404 page. Wanted later: send visitors back to the home page instead. May change when apps get their own addresses (`04`, `06`). | "When things go wrong" spec |
+| O13 | When a visitor comes back from a live project, does the site restart in its initial state (D11) or return to the project's app window? Ties into O1. | `04` |
+| O14 | Which comes first in the dock: the Resume app or the Blog folder? | `05` |
+| O15 | With zero posts, does the Blog folder still show? | `04` |
+| O16 | More projects than fit one screen, or more posts than fit the folder panel: scroll, pages, or a limit? | `04` |
+| O17 | What happens to an open Blog folder when the device is unlocked, switched, or the mode changes? | `04` |
+| O19 | Does a project need a marker saying whether it is an App Store app or a website? | `03` |
+| O20 | Does each app need a permanent ID, for addresses (O1, O10) and coming back (O13)? | `04` |
+| O21 | What the Resume app's icon looks like. | `05` |
+| O22 | How a post's date is written. | `05` |
 
 ## Parked for later specs
 
-- **`03` app model:** what an "app" is (icon, name, content, type: project or post).
-- **`04` app behaviour:** app window vs app page (D20–D25), closing (D21), O1.
-- **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3), matrix-rain screen animation (D7), back-of-device logo, lock toggle / switcher / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion).
+- **`04` app behaviour:** app window vs app page (D20–D25), closing (D21), opening and closing the Blog folder, keyboard access to icons and the Blog folder, O1, O13, O15–O17, O20.
+- **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3), matrix-rain screen animation (D7), back-of-device logo, lock toggle / switcher / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles).
+- **`06` tech stack:** keeping the resume content and its PDF in step (D40).
 - **"When things go wrong" spec** (later, name agreed): unhappy paths such as unknown addresses (O10), broken links and failed loads.
 - **Testing:** check in-app browsers (LinkedIn, Instagram) by hand.
 
@@ -115,3 +140,7 @@ Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 | 2026-12-04 | Spin "freely in every direction" | D5 (spin and tilt only) | Roll needs its own gesture; removed to simplify |
 | 2026-12-04 | Apps run inside the device's screen | D20–D22 | The phone screen was too small for content |
 | 2026-12-04 | No pinch/double-tap zoom, no rubber-band | D26 (block nothing) | Blocking zoom hurts low-vision visitors; iPhone Safari ignores it anyway |
+| 2026-12-06 | D20/D22 chose app window vs app page by device (desktop vs phone or tablet), while `01` chose by mode | D20, D22 reworded: by mode | A small desktop window in full-screen mode has no stage for a window to sit over |
+| 2026-12-06 | An app is "a project or post"; placeholder site had Projects and Blog category icons | D28 (projects on the grid, Resume app and Blog folder in the dock) | One screen is least confusing; projects visible with no clicks; the blog grows inside its folder |
+| 2026-12-06 | Glossary entries referenced decision IDs | D34 (meanings only) | The IDs were visual noise for Riaz |
+| 2026-12-06 | Process rules labelled P1–P6 here, clashing with P1–P4 in `patterns.md` | D29–D34 | One label, one meaning: D for decisions, P for patterns |

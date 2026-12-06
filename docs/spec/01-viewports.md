@@ -4,7 +4,7 @@ Status: Draft · Decisions live in `decisions.md` (this file applies them) · Ow
 
 ## Summary
 
-The portfolio is presented as an iOS-style device. On a **desktop**, a drawn device sits on a stage and acts as the site's navigation; apps open in a larger window over it. On a **phone or tablet**, the site fills the screen and behaves like a normal website.
+The portfolio is presented as an iOS-style device. On a **desktop**, a drawn device sits on a stage and acts as the site's navigation (framed mode); apps open in an app window over it. On a **phone or tablet**, and in desktop windows too small for the device, the site fills the screen and behaves like a normal website (full-screen mode); apps open as an app page.
 
 ## Who is visiting (D1)
 
