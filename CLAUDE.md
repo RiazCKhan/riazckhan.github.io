@@ -3,9 +3,10 @@
 This repo is Riaz's portfolio site (GitHub Pages: riazckhan.github.io). It is being specified before it is built.
 
 ## Read first, every session
-1. `docs/spec/decisions.md` — the source of truth for every decision. Its **Status** section says what's done and what's next.
-2. `docs/process/patterns.md` — rules learned on this project. Follow them.
-3. `docs/spec/00-glossary.md` — use these terms exactly.
+1. `docs/roadmap.md` — milestones, their order, and what's next.
+2. `docs/spec/decisions.md` — the source of truth for every decision.
+3. `docs/process/patterns.md` — rules learned on this project. Follow them.
+4. `docs/spec/00-glossary.md` — use these terms exactly.
 
 ## Working rules
 - **Show the plan before changing anything.** Wait for Riaz's go.
@@ -19,4 +20,4 @@ This repo is Riaz's portfolio site (GitHub Pages: riazckhan.github.io). It is be
 - At the end of each spec or feature, review the log. Anything that happened twice becomes a pattern in `patterns.md`.
 
 ## Specs
-Order: 00 glossary → 01 viewports → 02 3D devices → 03 app model → 04 app behaviour → 05 design system → 06 tech stack → overview (last).
+Specs live in `docs/spec/`. Their order is in `docs/roadmap.md`.

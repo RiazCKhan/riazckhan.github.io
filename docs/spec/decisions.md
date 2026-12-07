@@ -8,22 +8,9 @@ Each decision has an ID. Spec files refer to it (e.g. "see D1") instead of repea
 
 Status words: **Decided** (agreed by Riaz) · **Proposed** (suggested, not yet confirmed) · **To decide** (open, must not be guessed).
 
-## Status (updated 2026-12-06)
+## Status
 
-| Spec | State |
-| --- | --- |
-| 00 glossary | Done (draft) |
-| 01 viewports | Done (draft) |
-| 02 3D devices | Done (draft) |
-| **03 app model** | **Draft revised** after council review and checked. Open: O19 |
-| 04 app behaviour | Not started |
-| 05 design system | Not started |
-| 06 tech stack | Not started |
-| "When things go wrong" | Not started (see O10) |
-| Overview | Last |
-
-Small to-dos:
-- `README.md` still describes the old COMP213 course page. Rewrite it for the portfolio.
+Progress and order of work: see `docs/roadmap.md`.
 
 ---
 
@@ -88,7 +75,7 @@ Small to-dos:
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D29 | Specs live in `docs/spec/`. Body specs first, overview last. Order: 00 glossary → 01 viewports → 02 3D devices → 03 app model → 04 app behaviour → 05 design system → 06 tech stack → overview. | Decided | handoff |
+| D29 | Specs live in `docs/spec/`. Body specs first, overview last. The order of work lives in `docs/roadmap.md`. | Decided | handoff + 2026-12-07 |
 | D30 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A **council** reviews key specs: three fresh-context agents, read-only, each with one lens: **Opus = architect** (conflicts between files and decisions, one idea with two names), **Sonnet = tester** (checks that aren't single pass/fail, test-matrix gaps), **Haiku = fresh reader** (anything a builder would have to guess, wording a beginner would misread). Findings are merged, de-duplicated and ranked by severity before Riaz sees them. | Decided | handoff + 2026-12-04 |
 | D31 | Show the plan before changing anything. Nothing committed or pushed without Riaz's go. | Decided | handoff |
 | D32 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
@@ -144,3 +131,4 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18) a
 | 2026-12-06 | An app is "a project or post"; placeholder site had Projects and Blog category icons | D28 (projects on the grid, Resume app and Blog folder in the dock) | One screen is least confusing; projects visible with no clicks; the blog grows inside its folder |
 | 2026-12-06 | Glossary entries referenced decision IDs | D34 (meanings only) | The IDs were visual noise for Riaz |
 | 2026-12-06 | Process rules labelled P1–P6 here, clashing with P1–P4 in `patterns.md` | D29–D34 | One label, one meaning: D for decisions, P for patterns |
+| 2026-12-07 | Spec order written in CLAUDE.md, D29 and the Status table | D29 points to `docs/roadmap.md` | One home for the order; the roadmap holds milestones and status |
