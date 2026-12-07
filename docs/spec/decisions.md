@@ -67,6 +67,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | D38 | **What a project shows.** Required: name, icon, one-line summary, launch button link (App Store page or website), a short write-up, and the tools used. Optional: source code link, screenshots, year. The project's name is also its icon label. An optional part a project doesn't have is left out entirely, with no empty heading or placeholder. | Decided | 2026-12-06 |
 | D39 | **What a post shows.** Title, date and text. Every post icon uses the same image, labelled with the post's title. | Decided | 2026-12-06 |
 | D43 | **No two posts share a date.** Riaz publishes at most one post a day, so no tie-break rule is needed. Same-date posts are an accepted edge case. | Decided | 2026-12-06 |
+| D44 | **The launch button names where it goes.** It reads **View on App Store** for an App Store project and **Visit website** for a website project. There is no other marker, either in the project info or on the home screen icon. The button's look, and whether labels use sentence or title case, are decided in `05`. | Decided | 2026-12-07 |
 | D40 | **What the Resume app holds.** Riaz's resume content (the resume written out as text), a "Download PDF" button, and links to GitHub, LinkedIn and email. No phone number or home address. | Decided | 2026-12-06 |
 | D41 | **Icon order.** Projects appear in an order Riaz chooses, strongest first. Posts appear newest first. | Decided | 2026-12-06 |
 | D42 | **Same apps on iPhone and iPad.** Both show the same projects, Resume app and Blog folder in the same order, in framed mode (device switcher) and in full-screen mode (iPhone and iPad layouts). The iPad's layout simply fits more icons per row. | Decided | 2026-12-06 |
@@ -88,7 +89,7 @@ Progress and order of work: see `docs/roadmap.md`.
 
 Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 
-Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18) are never reused.
+Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O19) are never reused.
 
 | ID | Question | Where it gets decided |
 | --- | --- | --- |
@@ -104,7 +105,6 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18) a
 | O15 | With zero posts, does the Blog folder still show? | `04` |
 | O16 | More projects than fit one screen, or more posts than fit the folder panel: scroll, pages, or a limit? | `04` |
 | O17 | What happens to an open Blog folder when the device is unlocked, switched, or the mode changes? | `04` |
-| O19 | Does a project need a marker saying whether it is an App Store app or a website? | `03` |
 | O20 | Does each app need a permanent ID, for addresses (O1, O10) and coming back (O13)? | `04` |
 | O21 | What the Resume app's icon looks like. | `05` |
 | O22 | How a post's date is written. | `05` |
@@ -112,7 +112,7 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18) a
 ## Parked for later specs
 
 - **`04` app behaviour:** app window vs app page (D20–D25), closing (D21), opening and closing the Blog folder, keyboard access to icons and the Blog folder, O1, O13, O15–O17, O20.
-- **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3), matrix-rain screen animation (D7), back-of-device logo, lock toggle / switcher / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles).
+- **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3), matrix-rain screen animation (D7), back-of-device logo, lock toggle / switcher / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles), sentence vs title case for labels and buttons (e.g. the launch button, D44).
 - **`06` tech stack:** keeping the resume content and its PDF in step (D40).
 - **"When things go wrong" spec** (later, name agreed): unhappy paths such as unknown addresses (O10), broken links and failed loads.
 - **Testing:** check in-app browsers (LinkedIn, Instagram) by hand.

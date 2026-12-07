@@ -31,7 +31,7 @@ This file says which apps exist, where their icons sit and what each one shows. 
 
 How the parts are arranged and styled is in `05`.
 
-- **Project:** D38. Whether a project carries a marker saying "App Store app" or "website": to decide (O19).
+- **Project:** D38. The launch button names where it goes: D44.
 - **Post:** D39. How the date is written: to decide (O22).
 - **Resume app:** D40. Its icon: to decide (O21).
 
@@ -137,30 +137,32 @@ Newest first, the posts read: Newest post with a title too long for an icon, Mid
 - [ ] AC-03.33 · M12, mouse · open Zephyr · `launch-button` has no `target` attribute, or `target="_self"` (it opens in the same tab).
 - [ ] AC-03.34 · M12, mouse · open Atlas · `launch-button` links to `https://atlas.example.com/`.
 - [ ] AC-03.35 · M12, mouse · open Atlas · `launch-button` has no `target` attribute, or `target="_self"`.
-- [ ] AC-03.36 · M12, mouse · open Moss · `project-source-link` is absent.
-- [ ] AC-03.37 · M12, mouse · open Moss · `project-screenshots` is absent.
-- [ ] AC-03.38 · M12, mouse · open Moss · `project-year` is absent.
-- [ ] AC-03.39 · M2, touch · open Zephyr · `project-summary` is visible inside `app-page`.
-- [ ] AC-03.40 · M16, mouse · open Zephyr · `project-summary` is visible inside `app-page`.
-- [ ] AC-03.41 · M2, touch · open Atlas · `launch-button` links to `https://atlas.example.com/`.
+- [ ] AC-03.36 · M12, mouse · open Zephyr · `launch-button` reads "View on App Store", ignoring capital letters (casing is decided in `05`).
+- [ ] AC-03.37 · M12, mouse · open Atlas · `launch-button` reads "Visit website", ignoring capital letters.
+- [ ] AC-03.38 · M12, mouse · open Moss · `project-source-link` is absent.
+- [ ] AC-03.39 · M12, mouse · open Moss · `project-screenshots` is absent.
+- [ ] AC-03.40 · M12, mouse · open Moss · `project-year` is absent.
+- [ ] AC-03.41 · M2, touch · open Zephyr · `project-summary` is visible inside `app-page`.
+- [ ] AC-03.42 · M16, mouse · open Zephyr · `project-summary` is visible inside `app-page`.
+- [ ] AC-03.43 · M2, touch · open Atlas · `launch-button` links to `https://atlas.example.com/`.
 
 ### Post
 
-- [ ] AC-03.42 · M12, mouse · open the newest post · `post-title` inside `app-window` reads "Newest post with a title too long for an icon".
-- [ ] AC-03.43 · M12, mouse · open the newest post · `post-date` is visible inside `app-window`.
-- [ ] AC-03.44 · M12, mouse · open the newest post · `post-date` contains text.
-- [ ] AC-03.45 · M12, mouse · open the newest post · `post-text` is visible.
-- [ ] AC-03.46 · M2, touch · open the newest post · `post-title` is visible inside `app-page`.
+- [ ] AC-03.44 · M12, mouse · open the newest post · `post-title` inside `app-window` reads "Newest post with a title too long for an icon".
+- [ ] AC-03.45 · M12, mouse · open the newest post · `post-date` is visible inside `app-window`.
+- [ ] AC-03.46 · M12, mouse · open the newest post · `post-date` contains text.
+- [ ] AC-03.47 · M12, mouse · open the newest post · `post-text` is visible.
+- [ ] AC-03.48 · M2, touch · open the newest post · `post-title` is visible inside `app-page`.
 
 ### Resume app
 
-- [ ] AC-03.47 · M12, mouse · open `resume-app` · `resume-content` is visible inside `app-window`.
-- [ ] AC-03.48 · M12, mouse · open `resume-app` · `resume-pdf` links to an address ending in `.pdf`.
-- [ ] AC-03.49 · M12, mouse · open `resume-app` · `resume-link-github` links to an address starting with `https://github.com/`.
-- [ ] AC-03.50 · M12, mouse · open `resume-app` · `resume-link-linkedin` links to an address starting with `https://www.linkedin.com/`.
-- [ ] AC-03.51 · M12, mouse · open `resume-app` · `resume-link-email` links to an address starting with `mailto:`.
-- [ ] AC-03.52 · M12, mouse · open `resume-app` · `app-window` contains no `tel:` link.
-- [ ] AC-03.53 · M2, touch · open `resume-app` · `resume-content` is visible inside `app-page`.
+- [ ] AC-03.49 · M12, mouse · open `resume-app` · `resume-content` is visible inside `app-window`.
+- [ ] AC-03.50 · M12, mouse · open `resume-app` · `resume-pdf` links to an address ending in `.pdf`.
+- [ ] AC-03.51 · M12, mouse · open `resume-app` · `resume-link-github` links to an address starting with `https://github.com/`.
+- [ ] AC-03.52 · M12, mouse · open `resume-app` · `resume-link-linkedin` links to an address starting with `https://www.linkedin.com/`.
+- [ ] AC-03.53 · M12, mouse · open `resume-app` · `resume-link-email` links to an address starting with `mailto:`.
+- [ ] AC-03.54 · M12, mouse · open `resume-app` · `app-window` contains no `tel:` link.
+- [ ] AC-03.55 · M2, touch · open `resume-app` · `resume-content` is visible inside `app-page`.
 
 ### Manual checks
 
@@ -169,7 +171,7 @@ Newest first, the posts read: Newest post with a title too long for an icon, Mid
 
 ## Related
 
-- `decisions.md`: D12, D16, D20, D22, D23, D27, D28, D35–D43; open items O1, O9, O13–O17, O19–O22.
+- `decisions.md`: D12, D16, D20, D22, D23, D27, D28, D35–D44; open items O1, O9, O13–O17, O20–O22.
 - `01-viewports.md`: modes, layouts, test matrix, `home-screen`.
 - `02-3d-devices.md`: rotation mode makes the home screen inert.
 - `04-app-behaviour.md` (to write): opening and closing apps and the Blog folder, Back button, keyboard access.
