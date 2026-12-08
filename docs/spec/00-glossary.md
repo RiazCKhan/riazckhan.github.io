@@ -29,7 +29,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Readable minimum** | The smallest size the drawn device may shrink to while its icon labels stay readable. |
 | **Layout** | Which home screen full-screen mode shows: **iPhone layout** or **iPad layout**. |
 | **Responsive** | Rearranges to fit the space (e.g. more icons per row), instead of stretching. |
-| **Stage** | The background area around the device in framed mode. Holds the device, device switcher and lock toggle. |
+| **Stage** | The background area around the device in framed mode. Holds the device and device switcher, and, with the rotation add-on, the lock toggle. |
 | **Device** | The drawn hardware on the stage, such as an iPhone or iPad. |
 | **Device frame** | The drawn body of the device: bezel, edges, back. |
 | **Screen** | The live area on the front face of the device, where the home screen appears. |
@@ -98,7 +98,8 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 
 | Term | Meaning |
 | --- | --- |
-| **MVP** | The first release. Anything marked post-MVP or Phase 2 is out of scope for it. |
+| **MVP** | The first release. Anything marked post-MVP, Phase 2 or add-on is out of scope for it. |
+| **Add-on** | A feature that is fully specified but built after the first release. |
 | **Decisions log** | `decisions.md`. The source of truth for every decision. |
 | **Manual check (MC)** | A check done by a person instead of an automated test, used when automation can't reach the result. |
 | **Test content** | The fixed, made-up projects and posts that acceptance checks run against. |

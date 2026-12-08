@@ -110,3 +110,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: the search looked for one exact phrasing ("on desktop … app window") instead of the idea.
 - What we changed: after a rename or reword, search for every way the old idea could be phrased, and let a fresh agent confirm before saying "none left".
 - Status: Open (first time)
+
+### 2026-12-08 · A delight feature was scoped into the first release
+- What happened: three specs were written with device rotation (spin, tilt, lock toggle, matrix rain) in the first release. Planning the prototype showed it added a lot of complexity and pulled away from the main goal of getting something online.
+- Why: features were specified before asking which ones the first release actually needs; nothing had been tried on a real screen yet.
+- What we changed: rotation became an add-on (D45), with build rules to keep it easy to add later (D46), and two checks in `01` proving the first release is flat. A prototype comes before more specs.
+- Status: Open (first time)

@@ -1,6 +1,8 @@
 # 02 · Interactive 3D Devices
 
-Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
+Status: Draft · **Add-on: not in the first release (D45)** · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
+
+> **This whole spec is an add-on.** It is kept ready for when rotation is built after the first release. Until then the device is flat and always faces front. The first release follows the build rules in D46 so this spec can be added without a rewrite. Where this file says "MVP", read "the first version of this add-on".
 
 ## Summary
 

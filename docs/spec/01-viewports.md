@@ -20,7 +20,7 @@ The site sorts every visitor into one of two kinds of host device:
 | | Framed mode | Full-screen mode |
 | --- | --- | --- |
 | Who | Desktops | Phones and tablets; desktops below the readable minimum |
-| What they see | Stage + drawn device + device switcher + lock toggle | The home screen filling the viewport |
+| What they see | Stage + drawn device + device switcher (+ lock toggle with the rotation add-on, D45) | The home screen filling the viewport |
 | Opening an app | App window over the stage (D20) | App page, like a normal website (D22) |
 
 ## Full-screen layout (D2)
@@ -37,7 +37,7 @@ The site sorts every visitor into one of two kinds of host device:
 
 ## Desktop defaults
 
-- Every visit starts on the **iPhone**, facing front, locked (D11).
+- Every visit starts on the **iPhone** (D11).
 - The device switcher does **not** remember the visitor's choice. Nothing is stored between visits (no cookies, no local storage).
 
 ## Orientation (D4, D13)
@@ -50,7 +50,7 @@ The site sorts every visitor into one of two kinds of host device:
 ## Re-check live (D8)
 
 - Mode and layout are re-checked whenever something changes during a visit: window resized, device turned, mouse or trackpad attached.
-- If the device is in rotation mode when this happens, it locks and resets first (see `02`).
+- Rotation add-on only (D45): if the device is in rotation mode when this happens, it locks and resets first (see `02`).
 - If an app is open when the mode changes, the site resets to the home screen in its initial state (D25).
 
 ## Full-screen details
@@ -98,7 +98,7 @@ Input: **Touch** = Playwright `hasTouch: true, isMobile: true` (iPad rows use an
 
 ## Acceptance checks
 
-Selectors: the page root carries `data-mode="framed|fullscreen"` and, in full-screen, `data-layout="iphone|ipad"`. Elements use `data-testid`: `stage`, `device`, `device-switcher`, `lock-toggle`, `home-screen`, `rotate-prompt`.
+Selectors: the page root carries `data-mode="framed|fullscreen"` and, in full-screen, `data-layout="iphone|ipad"`. Elements use `data-testid`: `stage`, `device`, `device-switcher`, `lock-toggle` (rotation add-on), `home-screen`, `rotate-prompt`.
 
 **Mode and layout**
 - [ ] AC-01.1 · All matrix sizes · `data-mode` equals the matrix's expected mode.
@@ -131,9 +131,13 @@ Selectors: the page root carries `data-mode="framed|fullscreen"` and, in full-sc
 **Layout safety**
 - [ ] AC-01.21 · All matrix sizes · `document.documentElement.scrollWidth <= clientWidth` (no horizontal scroll).
 
+**First release without rotation (D45)** · *Remove these two checks when the rotation add-on is built.*
+- [ ] AC-01.22 · M11–M14 · on load, `lock-toggle` is not in the page.
+- [ ] AC-01.23 · M12 · drag across `device` with the mouse, with no app open · `home-screen` does not have the `inert` attribute.
+
 ## Related
 
 - `decisions.md`: D1–D4, D8, D11, D13, D15, D25, D26; open items O2–O4, O7.
-- `02-3d-devices.md`: rotating the drawn device.
+- `02-3d-devices.md`: rotating the drawn device (add-on, D45).
 - `04-app-behaviour.md` (to write): app window and app page.
 - `05-design-system.md` (to write): readable minimum, max width, components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring).

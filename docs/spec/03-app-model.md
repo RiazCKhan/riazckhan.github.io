@@ -24,8 +24,8 @@ This file says which apps exist, where their icons sit and what each one shows. 
 - The order of projects and of posts: D41. Posts with the same date: D43.
 - iPhone and iPad: D42.
 - Which dock icon comes first: to decide (O14).
-- Zero posts: to decide (O15). More icons than fit: to decide (O16). An open Blog folder when the device is unlocked, switched or changes mode: to decide (O17).
-- Rotation mode: D16. The Blog folder is part of the home screen.
+- Zero posts: to decide (O15). More icons than fit: to decide (O16). An open Blog folder when the device is unlocked (add-on), switched or changes mode: to decide (O17).
+- Rotation mode (add-on, D45): D16. The Blog folder is part of the home screen.
 
 ## What each app shows
 
@@ -171,8 +171,8 @@ Newest first, the posts read: Newest post with a title too long for an icon, Mid
 
 ## Related
 
-- `decisions.md`: D12, D16, D20, D22, D23, D27, D28, D35–D44; open items O1, O9, O13–O17, O20–O22.
+- `decisions.md`: D12, D16, D20, D22, D23, D27, D28, D35–D44, D45; open items O1, O9, O13–O17, O20–O22.
 - `01-viewports.md`: modes, layouts, test matrix, `home-screen`.
-- `02-3d-devices.md`: rotation mode makes the home screen inert.
+- `02-3d-devices.md`: rotation mode makes the home screen inert (add-on, D45).
 - `04-app-behaviour.md` (to write): opening and closing apps and the Blog folder, Back button, keyboard access.
 - `05-design-system.md` (to write): app window, icons, labels, dates.
