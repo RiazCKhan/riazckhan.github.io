@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="framed">
+<head>
+<meta charset="utf-8">
+<!-- PROTOTYPE (D48): rough, temporary, throwaway. Removed in "Prototype cleanup". -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{font:16px/1.4 system-ui,-apple-system,sans-serif;background:#f2f2f2;color:#111}
+
+  /* ---------- Framed mode: stage + one drawn device (D13, D14, D47) ---------- */
+  #stage{position:fixed;inset:0;display:grid;place-items:center;background:#fafafa}
+  #device{position:relative;background:#222;border-radius:calc(48px * var(--s,1));overflow:hidden;
+    box-shadow:0 0 0 2px #999}
+  /* The screen is always laid out at real size (390 x 844) and scaled, so labels shrink with the box. */
+  #device > #home-screen{position:absolute;top:0;left:0;width:390px;height:844px;
+    transform:scale(var(--s,1));transform-origin:top left}
+
+  /* ---------- Placeholder home screen (same in both modes) ---------- */
+  #home-screen{background:#e9e9ee;padding:56px 24px 24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));row-gap:20px;max-width:calc(6 * 110px);margin:0 auto}
+  .icon{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;
+    font:inherit;color:inherit;cursor:pointer}
+  .icon .sq{width:60px;height:60px;border-radius:14px;background:#b8b8c0}
+  .icon.live .sq{background:#7a7a88}
+  /* Stand-in label size; the real size is decided in 05. */
+  .icon .label{font-size:12px;line-height:1.2}
+  .icon:focus-visible .sq{outline:3px solid #0a66ff;outline-offset:2px}
+
+  /* ---------- Full-screen mode: home screen fills the viewport (D2, D3, D22) ---------- */
+  #full{display:none}
+  html[data-mode="fullscreen"] #full{display:block;min-height:100dvh;background:#d6d6dc}
+  #full > #home-screen{width:100%;max-width:var(--maxw,430px);margin:0 auto;min-height:100dvh;
+    padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));
+    padding-left:calc(24px + env(safe-area-inset-left));padding-right:calc(24px + env(safe-area-inset-right))}
+
+  /* ---------- App window (framed) and app page (full-screen) ---------- */
+  #app-window-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;z-index:10}
+  #app-window{background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:auto;position:relative;padding:48px 32px 32px}
+  #app-page{width:100%;max-width:var(--maxw,430px);margin:0 auto;min-height:100dvh;background:#fff;position:relative;
+    padding:calc(56px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+  .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:22px;background:#eee;font-size:22px;cursor:pointer}
+  #app-page .close{top:calc(12px + env(safe-area-inset-top))}
+  .app h1{font-size:24px;margin-bottom:12px}
+  .app p{margin-bottom:12px;color:#444}
+
+  /* ---------- Rotate prompt (D4) ---------- */
+  #rotate-prompt{position:fixed;inset:0;z-index:50;background:#111;color:#fff;display:none;place-items:center;text-align:center;padding:24px;font-size:20px}
+  html[data-rotate="on"] #rotate-prompt{display:grid}
+
+  /* ---------- Temporary test panel (removed in cleanup) ---------- */
+  #panel-toggle{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:20px;
+    background:#0a66ff;color:#fff;padding:8px 14px;font:600 13px system-ui;cursor:pointer;opacity:.85}
+  #panel{position:fixed;right:12px;bottom:calc(60px + env(safe-area-inset-bottom));z-index:40;width:min(320px,calc(100vw - 24px));
+    background:#fff;border:1px solid #ccc;border-radius:12px;padding:14px;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+  #panel[hidden]{display:none}
+  #panel label{display:block;margin-top:10px;font-weight:600}
+  #panel input{width:100%}
+  #panel .read{font-family:ui-monospace,monospace;font-size:12px;color:#333;margin-top:10px;white-space:pre-line}
+</style>
+</head>
+<body>
+
+<!-- Framed mode -->
+<div id="stage" data-testid="stage">
+  <div id="device" data-testid="device" data-device="iphone"></div>
+</div>
+
+<!-- Full-screen mode -->
+<div id="full"></div>
+
+<!-- Home screen: moved into #device (framed) or #full (full-screen) -->
+<div id="home-screen" data-testid="home-screen">
+  <div class="grid" data-testid="grid">
+    <button class="icon live" data-app="1"><span class="sq"></span><span class="label">App 1</span></button>
+    <button class="icon" tabindex="-1" aria-disabled="true"><span class="sq"></span><span class="label">App 2</span></button>
+    <button class="icon" tabindex="-1" aria-disabled="true"><span class="sq"></span><span class="label">App 3</span></button>
+    <button class="icon" tabindex="-1" aria-disabled="true"><span class="sq"></span><span class="label">App 4</span></button>
+    <button class="icon" tabindex="-1" aria-disabled="true"><span class="sq"></span><span class="label">App 5</span></button>
+    <button class="icon" tabindex="-1" aria-disabled="true"><span class="sq"></span><span class="label">App 6</span></button>
+  </div>
+</div>
+
+<template id="app-content">
+  <div class="app">
+    <h1>App 1</h1>
+    <p>Placeholder app. In the real site this is a project, a post or the Resume app.</p>
+    <p>Framed mode opens it in an app window over the stage. Full-screen mode opens it as an app page.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+  </div>
+</template>
+
+<div id="rotate-prompt" data-testid="rotate-prompt" role="alert">Please turn your device upright</div>
+
+<!-- Temporary test panel -->
+<button id="panel-toggle" aria-expanded="false" aria-controls="panel">Settings</button>
+<div id="panel" hidden>
+  <strong>Prototype settings (temporary)</strong>
+  <label for="s-min">Readable minimum: <span id="v-min"></span>% of real size</label>
+  <input id="s-min" type="range" min="50" max="100" step="1">
+  <label for="s-max">Full-screen max width: <span id="v-max"></span>px</label>
+  <input id="s-max" type="range" min="375" max="1024" step="1">
+  <label for="s-win">App window width: <span id="v-win"></span>% of browser width</label>
+  <input id="s-win" type="range" min="40" max="95" step="1">
+  <div class="read" id="readout"></div>
+</div>
+
+<script>
+(() => {
+  const SCREEN_W = 390, SCREEN_H = 844;   // "real size": iPhone 14 screen
+  const MAX_DEVICE_H = 900;               // D15
+  const STAGE_PAD = 24;
+  const root = document.documentElement;
+  const stage = document.getElementById('stage');
+  const device = document.getElementById('device');
+  const full = document.getElementById('full');
+  const home = document.getElementById('home-screen');
+
+  // ---- Temporary settings: read from the address, never stored (D11) ----
+  const params = new URLSearchParams(location.search);
+  const clamp = (v, lo, hi, d) => { if (v === null || v === '') return d; v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  const set = {
+    min: clamp(params.get('min'), 50, 100, 75),
+    max: clamp(params.get('max'), 375, 1024, 430),
+    win: clamp(params.get('win'), 40, 95, 60),
+  };
+
+  // ---- Who is visiting (D1) ----
+  const coarse = matchMedia('(pointer: coarse)');
+  const isIPad = () => /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+  const isPhoneOrTablet = () => coarse.matches || isIPad();
+
+  // ---- State ----
+  let mode = null;          // 'framed' | 'fullscreen'
+  let openApp = null;       // null | element
+
+  function fitScale() {
+    const availW = innerWidth - STAGE_PAD * 2, availH = innerHeight - STAGE_PAD * 2;
+    return Math.min(MAX_DEVICE_H / SCREEN_H, availW / SCREEN_W, availH / SCREEN_H);
+  }
+
+  function decideMode() {
+    if (isPhoneOrTablet()) return 'fullscreen';                     // D1
+    return fitScale() >= set.min / 100 ? 'framed' : 'fullscreen';   // D3
+  }
+
+  // ---- Fresh start: one place (D46 rule 4) ----
+  function freshStart() { closeApp(); }
+
+  function applyMode(next) {
+    if (next !== mode) {
+      if (mode !== null) freshStart();                              // D25
+      mode = next;
+      root.dataset.mode = mode;
+      if (mode === 'framed') {
+        if (!stage.isConnected) document.body.prepend(stage);
+        device.appendChild(home);
+      } else {
+        full.appendChild(home);
+        stage.remove();                                             // stage not in the page (AC-01.10)
+      }
+    }
+    if (mode === 'framed') {
+      const s = fitScale();
+      device.style.setProperty('--s', s);
+      device.style.width = SCREEN_W * s + 'px';
+      device.style.height = SCREEN_H * s + 'px';
+    }
+    root.style.setProperty('--maxw', set.max + 'px');
+    // Rotate prompt: phones and tablets held sideways only (D4). Site stays underneath.
+    root.dataset.rotate = (isPhoneOrTablet() && innerWidth > innerHeight) ? 'on' : 'off';
+    readout();
+  }
+
+  // ---- Apps ----
+  function openAppNow() {
+    if (openApp) return;                                            // one at a time (D21)
+    const content = document.getElementById('app-content').content.cloneNode(true);
+    const close = document.createElement('button');
+    close.className = 'close'; close.setAttribute('aria-label', 'Close'); close.textContent = '×';
+    close.addEventListener('click', closeApp);
+    if (mode === 'framed') {
+      const backdrop = document.createElement('div');
+      backdrop.id = 'app-window-backdrop';
+      const win = document.createElement('div');
+      win.id = 'app-window'; win.dataset.testid = 'app-window';
+      win.setAttribute('role', 'dialog'); win.setAttribute('aria-modal', 'true'); win.setAttribute('aria-label', 'App 1');
+      sizeWindow(win);
+      win.append(close, content);
+      backdrop.append(win);
+      document.body.append(backdrop);
+      stage.inert = true;                                           // D24
+      openApp = backdrop;
+    } else {
+      const page = document.createElement('main');
+      page.id = 'app-page'; page.dataset.testid = 'app-page';
+      page.append(close, content);
+      home.hidden = true;
+      full.append(page);
+      openApp = page;
+      scrollTo(0, 0);
+    }
+    close.focus();
+  }
+
+  function sizeWindow(win) {
+    // Width: percent of the browser window, never narrower than the box (D20). Height: fills minus a margin.
+    const boxW = device.getBoundingClientRect().width;
+    const w = Math.max(innerWidth * set.win / 100, boxW + 40);
+    win.style.width = Math.min(w, innerWidth - 32) + 'px';
+    win.style.height = (innerHeight - 64) + 'px';
+  }
+
+  function closeApp() {
+    if (!openApp) return;
+    openApp.remove();
+    openApp = null;
+    stage.inert = false;
+    home.hidden = false;
+    const live = home.querySelector('[data-app="1"]');
+    if (live && mode === 'framed') live.focus({ preventScroll: true });
+  }
+
+  home.querySelector('[data-app="1"]').addEventListener('click', openAppNow);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && openApp && mode === 'framed') closeApp(); });  // D21
+
+  // ---- Re-check live (D8) ----
+  const recheck = () => {
+    applyMode(decideMode());
+    const win = document.getElementById('app-window');
+    if (win) sizeWindow(win);
+  };
+  addEventListener('resize', recheck);
+  addEventListener('orientationchange', recheck);
+  coarse.addEventListener('change', recheck);
+
+  // ---- Temporary panel ----
+  const toggle = document.getElementById('panel-toggle'), panel = document.getElementById('panel');
+  toggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  for (const key of ['min', 'max', 'win']) {
+    const input = document.getElementById('s-' + key), out = document.getElementById('v-' + key);
+    input.value = set[key]; out.textContent = set[key];
+    input.addEventListener('input', () => {
+      set[key] = Number(input.value); out.textContent = set[key];
+      const p = new URLSearchParams(location.search); p.set(key, set[key]);
+      history.replaceState(null, '', '?' + p.toString());           // copyable address, nothing stored
+      recheck();
+    });
+  }
+  function readout() {
+    const s = mode === 'framed' ? Math.round(fitScale() * 100) + '%' : '—';
+    document.getElementById('readout').textContent =
+      `Mode: ${mode}\nVisitor: ${isPhoneOrTablet() ? 'phone or tablet' : 'desktop'}\n` +
+      `Window: ${innerWidth} × ${innerHeight}\nBox size: ${s} of real size`;
+  }
+
+  applyMode(decideMode());
+})();
+</script>
+</body>
+</html>

@@ -84,7 +84,8 @@ Progress and order of work: see `docs/roadmap.md`.
 | D31 | Show the plan before changing anything. Nothing committed or pushed without Riaz's go. | Decided | handoff |
 | D32 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
 | D48 | **A prototype comes before more specs.** A rough, temporary build (see `prototype.md`) tests decisions D1–D4, D8, D11, D13–D15, D20–D26, D45 and D47 on real screens. It lives at an unlinked `/prototype/` address, marked "don't index", and is removed after testing. Changes are previewed first on Riaz's Mac (and Riaz's phone on the same Wi-Fi), and published to GitHub only on Riaz's go. Its code is throwaway: only the values found and Riaz's feedback carry forward, into the specs. Riaz does the manual testing. | Decided | 2026-12-08 |
-| D33 | **Project notes stay off the live site.** `_config.yml` excludes `docs/`, `CLAUDE.md` and `README.md` from GitHub Pages, so they return 404 on riazckhan.github.io. They are still readable in the GitHub repo, which is public. | Decided | 2026-12-04 |
+| D49 | **Playwright is the test tool.** Automated checks run in Playwright, in Chromium and WebKit (close to Safari, not identical), on Riaz's Mac (later possibly on GitHub Actions). It tests the site in a browser, so it does not tie the site to any framework or host. Installed with npm (`package.json`); downloaded files are git-ignored and tooling is excluded from GitHub Pages (D33). Real-device manual checks still apply. Chosen ahead of `06`, which starts from it. | Decided | 2026-12-08 |
+| D33 | **Project notes stay off the live site.** `_config.yml` excludes `docs/`, `CLAUDE.md`, `README.md` and the test tooling (D49) from GitHub Pages, so they return 404 on riazckhan.github.io. They are still readable in the GitHub repo, which is public. | Decided | 2026-12-04 |
 | D34 | **The glossary holds meanings only.** No decision or open-item IDs, and no rules or values; those live in this file. | Decided | 2026-12-06 |
 
 ---
@@ -119,7 +120,7 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 
 - **`04` app behaviour:** app window vs app page (D20–D25), closing (D21), opening and closing the Blog folder, keyboard access to icons and the Blog folder, O1, O13, O15–O17, O20.
 - **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3, O23), matrix-rain screen animation (add-on, D45, D7), back-of-device logo (add-on, D45), lock toggle (add-on, D45) / switcher (add-on, D47) / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles), sentence vs title case for labels and buttons (e.g. the launch button, D44).
-- **`06` tech stack:** keeping the resume content and its PDF in step (D40).
+- **`06` tech stack:** keeping the resume content and its PDF in step (D40). Starts from the test tool already chosen (D49).
 - **"When things go wrong" spec** (later, name agreed): unhappy paths such as unknown addresses (O10), broken links and failed loads.
 - **Testing:** check in-app browsers (LinkedIn, Instagram) by hand. This is a first-release gate, not a prototype gate (D48).
 

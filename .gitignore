@@ -1,1 +1,6 @@
 .DS_Store
+# Playwright and npm (never commit)
+node_modules/
+test-results/
+playwright-report/
+prototype/screenshots/

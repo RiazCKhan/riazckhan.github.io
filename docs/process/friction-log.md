@@ -122,3 +122,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: same as the rotation entry above: features were specified before asking which ones the first release actually needs.
 - What we changed: the iPad content is kept and marked add-on; a check in `01` proves the first release has no switcher; the roadmap now lists add-ons.
 - Status: Open (second time, candidate for a pattern; pending Riaz)
+
+### 2026-12-08 · Tests were trusted without proving they could fail
+- What happened: the prototype's laptop tests were reported as passing before anyone checked they could fail. Riaz asked whether they were "useless"; a check found one that would quietly skip instead of failing.
+- Why: tests were written and run against working code only.
+- What we changed: broke the prototype 19 ways, one at a time; every break was caught. Riaz made it a rule.
+- Status: → P6

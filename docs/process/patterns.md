@@ -25,3 +25,7 @@ Present each decision as **background → the problem → options → a recommen
 ## P5 · Ask what matters before offering options
 Before offering options, list what matters to the visitor and to Riaz. Include at least one option that questions the frame of the question, not only answers inside it.
 *From: "Assumptions narrowed the options too early" (2026-12-04), "Riaz's ideas fell outside the offered options" (2026-12-06)*
+
+## P6 · Prove a test can fail
+Before trusting a new test, break the behaviour it checks (one change at a time) and confirm the test fails, then restore. A test that has never failed proves nothing.
+*From: "Tests were trusted without proving they could fail" (2026-12-08); made a rule directly by Riaz.*

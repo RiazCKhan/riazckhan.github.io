@@ -32,7 +32,7 @@ A rough, temporary build that puts the decisions so far on real screens before m
 - Real projects, posts, the Resume app and the Blog folder (`03`).
 - Design: colours, type, the app window's style (`05`).
 - The browser Back button (O1). Pressing Back simply leaves the prototype.
-- Automated tests (they need the test setup from `06`).
+- Automated tests for the phone and tablet checks.
 
 ## Temporary parts
 
@@ -53,7 +53,7 @@ All of these are removed in the "Prototype cleanup" milestone.
 
 1. **Preview:** Claude runs a preview server on Riaz's Mac. Riaz opens it on the Mac, and on Riaz's phone on the same Wi-Fi. Changes show on refresh.
 2. **Publish:** when Riaz approves the preview and says go, it is pushed to GitHub and appears at `riazckhan.github.io/prototype/`. Nothing on the main site links to it, and it carries a "don't index" tag so search engines skip it.
-3. **Manual testing:** Riaz goes through the checklist below by hand. Sizes from the test matrix in `01` are reached with the browser's device simulator (e.g. Chrome's device toolbar), and on real devices where available. Claude can check the technical items marked *(Claude)* in a browser and send screenshots.
+3. **Manual testing:** Riaz goes through the checklist below by hand. Sizes from the test matrix in `01` are reached with the browser's device simulator (e.g. Chrome's device toolbar), and on real devices where available. Claude runs the laptop checks and the items marked *(Claude)* with Playwright (D49, `npm test`, tests in `prototype/tests/`) and sends screenshots from `prototype/screenshots/` (not committed).
 
 ### Checklist
 
@@ -72,7 +72,8 @@ Each item names the check in `01` it comes from.
 **Phones and tablets (full-screen mode)**
 - [ ] No stage and no device switcher. (AC-01.10, AC-01.11)
 - [ ] At phone sizes, the home screen fills the width. (AC-01.12)
-- [ ] On a tablet, a row holds more icons than on a phone, and the icons are not stretched. (D2)
+- [ ] On a tablet (M8), with the max-width slider at 516px or more, a row holds all 6 icons, and each icon is the same size as on a phone (60px). At 430px a tablet shows 4 per row, like a phone. *(Claude)* (D2, AC-01.26)
+- [ ] Record for later tablet work: on each tablet tried, the max-width value that looks right and the icons per row at that value. (O23)
 - [ ] On a phone, the home screen fills the height, with nothing cut off when Safari's address bar moves. (AC-01.13, M-2)
 - [ ] On a real notched iPhone (the device simulator doesn't show the notch), nothing is hidden behind the notch or the home bar. (AC-01.15)
 - [ ] App 1 opens an app page; the close icon (X) returns to the home screen. (D22, O24 stand-in)
@@ -100,7 +101,7 @@ Not in the prototype: AC-01.26 (needs real project icons) and M-3 (LinkedIn and 
 
 - The chosen slider values are recorded in `decisions.md`, closing or updating O2, O3, O9 (size) and O23.
 - Riaz's feedback is written into the specs it affects, and into the friction log where it caused friction.
-- The `prototype/` folder is removed.
+- The `prototype/` folder is removed, including its tests; `playwright.config.js` is pointed at the real tests.
 
 ## Related
 
