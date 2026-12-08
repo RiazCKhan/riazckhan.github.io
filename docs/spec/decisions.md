@@ -19,36 +19,37 @@ Progress and order of work: see `docs/roadmap.md`.
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
 | D1 | **Phone or tablet vs desktop.** A visitor is on a *phone or tablet* if touch is their main input, or their device is an iPad (iPads report themselves as Macs, so they need a separate check). They always get **full-screen mode**. Everyone else is on a *desktop* (including touchscreen laptops) and gets **framed mode**. | Decided · *verify on a real iPad with a trackpad attached* | 2026-12-04 |
-| D2 | **iPhone or iPad layout in full-screen.** If the window's short side is **600 or more**, use the iPad layout; otherwise the iPhone layout. Uses the *window* size, so iPad split screen can get the iPhone layout. Both layouts are responsive (they rearrange to fit, never stretch), and the iPad layout must work from 600 wide. *Why 600: Android itself treats a screen as a tablet from a 600 short side, so small Android tablets and unfolded foldables get the tablet layout too; every iPad (smallest: iPad mini, 744) is above it.* | Decided | 2026-12-04 |
+| D2 | **One full-screen layout.** Everyone in full-screen mode (phones, tablets, and desktop windows below the readable minimum) gets the same layout. It is responsive: it rearranges to fit (e.g. more icons per row on wider screens) and never stretches. On large tablets it has a **maximum width**. Replaces the earlier iPhone and iPad layouts, chosen by a 600 short side. | Decided (maximum width on large tablets: to decide, see O23) | 2026-12-04; reworded 2026-12-08 |
 | D3 | **Small desktop windows.** Desktops always get framed mode. The device shrinks to fit the window, down to its **readable minimum**. Below that, the site uses full-screen mode with a **maximum width**, centred. Replaces the earlier "1024 × 700 cutoff". | Decided (minimum value: to decide, see O2) | 2026-12-04 |
 | D4 | **Rotate prompt.** Only phones and tablets held sideways see "Please turn your device upright". Desktop windows never see it. The site stays where it was underneath and carries on when turned back. | Decided | 2026-12-04 |
-| D8 | **Re-check live.** The mode and layout are re-checked whenever something changes during a visit (window resized, device turned, mouse or trackpad attached). If the device is unlocked when this happens, it locks and resets first (applies once the rotation add-on is built, D45). | Decided | 2026-12-04 |
+| D8 | **Re-check live.** The mode is re-checked, and the full-screen layout rearranges, whenever something changes during a visit (window resized, device turned, mouse or trackpad attached). If the device is unlocked when this happens, it locks and resets first (applies once the rotation add-on is built, D45). | Decided | 2026-12-04 |
 | D9 | **Android.** Android phones and tablets get the iOS-style full-screen version for now. Android-style devices are Phase 2. | Decided | handoff |
 
 ## Devices on the stage (desktop)
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D10 | Devices for MVP: iPhone and iPad (iOS style). | Decided | handoff |
+| D10 | Devices: iPhone and iPad (iOS style). The first release draws the iPhone only; the iPad is an add-on (D47). | Decided | handoff; reworded 2026-12-08 |
 | D11 | **Initial state:** every visit starts on the iPhone, facing front, locked (locked only matters once the rotation add-on is built, D45). Nothing is remembered between visits (no cookies, no storage). | Decided | handoff |
-| D12 | **iPad on desktop** changes the home screen's look and size. Apps never open inside the device (see D20). | Decided | 2026-12-04 |
+| D12 | **iPad on desktop** changes the home screen's look and size. Apps never open inside the device (see D20). | Decided · **Add-on** (D47) | 2026-12-04 |
 | D13 | **Portrait only.** Devices are always drawn tall. (Desktop windows can be any shape.) | Decided | handoff |
 | D14 | **Stage background:** blank for now. Designed in the design system (`05`). The current site's matrix-rain background was temporary. | Decided | 2026-12-04 |
 | D15 | **Maximum iPhone frame height** about 900px. | Proposed | handoff |
+| D47 | **The drawn iPad is an add-on.** In the first release, framed mode shows one drawn device, the iPhone. The drawn iPad on the stage (D12) and the device switcher (D6) are not in the first release: with one device there is nothing to switch to. The iPad and switcher content in the specs is kept, marked add-on. D46's rules (device body and screen separate, size and shape set in one place) also keep the iPad easy to add. What happens if the iPad can't fit at its readable minimum but the iPhone can stays open for the add-on (O4). | Decided | 2026-12-08 |
 
 ## Rotating the device (desktop only)
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
 | D5 | **Two axes: spin (Y axis) and tilt (X axis)**, with no angle limits. Roll (Z axis) is removed for now (maybe later). | Decided · **Add-on** (D45) | 2026-12-04 |
-| D6 | **Switching device** (iPhone ⇄ iPad) always gives a fresh start: the new device faces front and is locked (facing front and locked only matter once the rotation add-on is built, D45). | Decided | 2026-12-04 |
+| D6 | **Switching device** (iPhone ⇄ iPad) always gives a fresh start: the new device faces front and is locked (facing front and locked only matter once the rotation add-on is built, D45). | Decided · **Add-on** (D47) | 2026-12-04 |
 | D7 | **Screen animation while unlocked:** matrix rain plays on the device's screen. Under reduced motion it shows a still frame. | Decided · **Add-on** (D45) | 2026-12-04 |
 | D16 | **Lock toggle.** Locked by default. Unlocking enters rotation mode: drag with mouse/trackpad only (no touch, no swipe), home screen paused (inert). Locking snaps back to front in about 0.5s. | Decided · **Add-on** (D45) | handoff |
 | D17 | **The lock toggle is the accessibility path.** Locked = fully accessible default. The toggle works with keyboard and screen readers and announces its state. No separate accessibility switch. | Decided · **Add-on** (D45) | handoff |
 | D18 | **Reduced motion:** dragging still works, snap-back is instant, screen animation is a still frame. | Decided · **Add-on** (D45) | 2026-12-04 |
 | D19 | **Renderer:** CSS 3D for the add-on's first version. WebGL later, keeping the seams listed in `02`. Browsers that can't do CSS 3D show the device facing front with no lock toggle (not a new mode). | Decided · **Add-on** (D45) | handoff + 2026-12-04 |
 | D45 | **Rotating the device is an add-on.** Spin, tilt, roll, the lock toggle, rotation mode, snap-back and the matrix-rain screen (D5, D7, D16–D19) are not in the first release. Spec `02` is kept as the ready-made spec for when the add-on is built. Until then the device is flat and always faces front, and the whole home screen is usable and accessible by default. | Decided | 2026-12-08 |
-| D46 | **Build with the rotation add-on in mind.** The first release follows four rules so rotation can be added without a rewrite: (1) the device body and the screen are separate parts, and the home screen knows nothing about the device around it; (2) the device's size and shape are set in one place; (3) nothing outside the device is positioned by measuring the device; (4) the fresh start (D6, D8, D25) is one piece of code that rotation's "face front and lock" can join later. The first release follows these four rules only; the seams listed in `02` apply when the add-on is built. | Decided | 2026-12-08 |
+| D46 | **Build with the rotation add-on in mind.** The first release follows four rules so rotation can be added without a rewrite: (1) the device body and the screen are separate parts, and the home screen knows nothing about the device around it; (2) the device's size and shape are set in one place; (3) nothing outside the device is positioned by measuring the device; (4) the fresh start (D8, D25, and D6 with the iPad add-on, D47) is one piece of code that rotation's "face front and lock" can join later. The first release follows these four rules only; the seams listed in `02` apply when the add-on is built. | Decided | 2026-12-08 |
 
 ## Apps
 
@@ -58,7 +59,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | D21 | **One app window at a time.** Closed with a close icon, or the Esc key. | Decided | 2026-12-04 |
 | D22 | **Full-screen mode** (phones, tablets, and desktop windows below the readable minimum): apps open as an **app page**, like a normal website. | Decided | 2026-12-04; reworded 2026-12-06 |
 | D23 | Each app's content is written once and shown in either container (app window in framed mode, app page in full-screen mode). | Decided | 2026-12-04 |
-| D24 | **While an app window is open**, the stage (device, switcher, and the lock toggle once the rotation add-on is built, D45) is covered and inert until the window is closed. | Decided | 2026-12-04 |
+| D24 | **While an app window is open**, the stage (device, plus the switcher once the iPad add-on is built, D47, and the lock toggle once the rotation add-on is built, D45) is covered and inert until the window is closed. | Decided | 2026-12-04 |
 | D25 | **If the mode changes while an app is open** (e.g. the window shrinks to full-screen), the site resets to the home screen: the app closes and the device is in its initial state. | Decided | 2026-12-04 |
 | D26 | **No zoom or bounce blocking.** Pinch zoom, double-tap zoom and page bounce all behave as the browser normally does. Replaces the handoff's "no pinch/double-tap zoom or rubber-band". | Decided | 2026-12-04 |
 | D27 | **Posts open like any other app.** A post opens in the app window in framed mode (D20) or as an app page in full-screen mode (D22). | Decided | 2026-12-06 |
@@ -72,7 +73,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | D44 | **The launch button names where it goes.** It reads **View on App Store** for an App Store project and **Visit website** for a website project. There is no other marker, either in the project info or on the home screen icon. The button's look, and whether labels use sentence or title case, are decided in `05`. | Decided | 2026-12-07 |
 | D40 | **What the Resume app holds.** Riaz's resume content (the resume written out as text), a "Download PDF" button, and links to GitHub, LinkedIn and email. No phone number or home address. | Decided | 2026-12-06 |
 | D41 | **Icon order.** Projects appear in an order Riaz chooses, strongest first. Posts appear newest first. | Decided | 2026-12-06 |
-| D42 | **Same apps on iPhone and iPad.** Both show the same projects, Resume app and Blog folder in the same order, in framed mode (device switcher) and in full-screen mode (iPhone and iPad layouts). The iPad's layout simply fits more icons per row. | Decided | 2026-12-06 |
+| D42 | **Same apps everywhere.** The drawn iPhone in framed mode and the full-screen layout (D2) show the same projects, Resume app and Blog folder in the same order. With the iPad add-on (D47), the drawn iPad shows the same too; it simply fits more icons per row. | Decided | 2026-12-06; reworded 2026-12-08 |
 
 ## Process
 
@@ -98,7 +99,7 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 | O1 | Does the browser Back button close the app window? (Ties into URLs and shareable links.) | `04` |
 | O2 | The **readable minimum**: the smallest the drawn device may get before switching to full-screen. Placeholder: ~75% of real size. | `05` |
 | O3 | Maximum width for full-screen mode on small desktop windows. | `05` |
-| O4 | If the iPad can't fit at its readable minimum but the iPhone can: hide or disable the iPad option? | `01` |
+| O4 | **iPad add-on (D47).** If the iPad can't fit at its readable minimum but the iPhone can: hide or disable the iPad option? Not needed for the first release. | When the iPad add-on is built |
 | O7 | Exact test size for an unfolded foldable phone. | `01` |
 | O9 | App window size and style (iOS-style card or desktop-style window). | `05` |
 | O10 | **Unknown addresses.** Today they show GitHub's standard 404 page. Wanted later: send visitors back to the home page instead. May change when apps get their own addresses (`04`, `06`). | "When things go wrong" spec |
@@ -106,15 +107,16 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 | O14 | Which comes first in the dock: the Resume app or the Blog folder? | `05` |
 | O15 | With zero posts, does the Blog folder still show? | `04` |
 | O16 | More projects than fit one screen, or more posts than fit the folder panel: scroll, pages, or a limit? | `04` |
-| O17 | What happens to an open Blog folder when the device is unlocked (rotation add-on, D45), switched, or the mode changes? | `04` |
+| O17 | What happens to an open Blog folder when the device is unlocked (rotation add-on, D45), switched (iPad add-on, D47), or the mode changes? | `04` |
 | O20 | Does each app need a permanent ID, for addresses (O1, O10) and coming back (O13)? | `04` |
 | O21 | What the Resume app's icon looks like. | `05` |
 | O22 | How a post's date is written. | `05` |
+| O23 | Maximum width of the full-screen layout on large tablets (D2). Is it the same value as the small-desktop-window maximum width (O3), or separate? | Prototype / `05` |
 
 ## Parked for later specs
 
 - **`04` app behaviour:** app window vs app page (D20–D25), closing (D21), opening and closing the Blog folder, keyboard access to icons and the Blog folder, O1, O13, O15–O17, O20.
-- **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3), matrix-rain screen animation (add-on, D45, D7), back-of-device logo (add-on, D45), lock toggle (add-on, D45) / switcher / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles), sentence vs title case for labels and buttons (e.g. the launch button, D44).
+- **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3, O23), matrix-rain screen animation (add-on, D45, D7), back-of-device logo (add-on, D45), lock toggle (add-on, D45) / switcher (add-on, D47) / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles), sentence vs title case for labels and buttons (e.g. the launch button, D44).
 - **`06` tech stack:** keeping the resume content and its PDF in step (D40).
 - **"When things go wrong" spec** (later, name agreed): unhappy paths such as unknown addresses (O10), broken links and failed loads.
 - **Testing:** check in-app browsers (LinkedIn, Instagram) by hand.
@@ -135,3 +137,4 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 | 2026-12-06 | Process rules labelled P1–P6 here, clashing with P1–P4 in `patterns.md` | D29–D34 | One label, one meaning: D for decisions, P for patterns |
 | 2026-12-07 | Spec order written in CLAUDE.md, D29 and the Status table | D29 points to `docs/roadmap.md` | One home for the order; the roadmap holds milestones and status |
 | 2026-12-08 | Rotating the device (D5, D7, D16–D19) part of the first release | D45 (add-on, built later), D46 (build rules) | Rotation added complexity that slowed getting the site online; nothing else depends on it |
+| 2026-12-08 | Drawn iPad and device switcher (D6, D12) part of the first release; full-screen chose an iPhone or iPad layout by a 600 short side (D2) | D47 (drawn iPad and switcher are an add-on), D2 reworded (one responsive full-screen layout); D8, D10, D24, D42, D46 and O17 reworded to match; O4 kept open for the iPad add-on | Fewer moving parts to get online sooner; a second drawn device can return as an add-on like rotation |

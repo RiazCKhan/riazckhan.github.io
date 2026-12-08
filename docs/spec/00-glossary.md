@@ -12,8 +12,6 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Phone or tablet** | A host device the site treats as touch-first. |
 | **Desktop** | A host device the site treats as mouse-first. |
 | **Viewport** | The visible browser area, measured in CSS pixels (width × height). |
-| **Short side** | The smaller of the viewport's width and height. |
-| **Breakpoint** | A viewport size at which behaviour changes. |
 | **Fine pointer** | A precise input: mouse or trackpad (CSS `pointer: fine`). |
 | **Coarse pointer** | A finger on a touchscreen (CSS `pointer: coarse`). |
 | **Safe area** | Parts of a real screen covered by hardware or system UI (notch, Dynamic Island, home indicator, rounded corners). |
@@ -27,10 +25,10 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Framed mode** | The mode in which a drawn device sits on the stage and acts as the site's navigation. |
 | **Full-screen mode** | The site fills the viewport and behaves like a normal website. No drawn device, no stage. |
 | **Readable minimum** | The smallest size the drawn device may shrink to while its icon labels stay readable. |
-| **Layout** | Which home screen full-screen mode shows: **iPhone layout** or **iPad layout**. |
+| **Layout** | How full-screen mode arranges the home screen. |
 | **Responsive** | Rearranges to fit the space (e.g. more icons per row), instead of stretching. |
-| **Stage** | The background area around the device in framed mode. Holds the device and device switcher, and, with the rotation add-on, the lock toggle. |
-| **Device** | The drawn hardware on the stage, such as an iPhone or iPad. |
+| **Stage** | The background area around the device in framed mode. Holds the device; with the iPad add-on, the device switcher; and, with the rotation add-on, the lock toggle. |
+| **Device** | The drawn hardware on the stage: an iPhone, or, with the iPad add-on, an iPad. |
 | **Device frame** | The drawn body of the device: bezel, edges, back. |
 | **Screen** | The live area on the front face of the device, where the home screen appears. |
 | **Home screen** | The grid, plus status bar and dock. |
@@ -43,7 +41,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Folder panel** | The small panel of icons that a folder opens. |
 | **Blog folder** | The folder that holds the posts. |
 | **Post icon** | A post's icon inside the Blog folder's panel. |
-| **Device switcher** | Controls on the stage to change the device. |
+| **Device switcher** | With the iPad add-on, controls on the stage to change the device. |
 | **Initial state** | The state the site is in at the start of a visit. |
 | **Portrait / Landscape** | Taller than wide / wider than tall. |
 | **Rotate prompt** | A message asking the visitor to turn their device upright. |

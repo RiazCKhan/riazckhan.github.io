@@ -3,6 +3,8 @@
 Status: Draft · **Add-on: not in the first release (D45)** · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
 
 > **This whole spec is an add-on.** It is kept ready for when rotation is built after the first release. Until then the device is flat and always faces front. The first release follows the build rules in D46 so this spec can be added without a rewrite. Where this file says "MVP", read "the first version of this add-on".
+>
+> The drawn iPad and the device switcher are a separate add-on (D47). Lines and checks here that switch to the iPad or use `device-switcher` apply only once that add-on is built too.
 
 ## Summary
 
@@ -54,7 +56,7 @@ The device rotates on **two axes**.
 
 Anything that changes the device or the mode locks and resets the device first (facing front, locked):
 
-- switching device (iPhone ⇄ iPad): the new device appears facing front and locked;
+- switching device (iPhone ⇄ iPad, iPad add-on, D47): the new device appears facing front and locked;
 - the window shrinking below the readable minimum (mode changes to full-screen).
 
 While an **app window** is open, the stage (including the lock toggle and switcher) is inert (D24).
@@ -125,7 +127,8 @@ Run at **M12 (1280 × 800, mouse)** unless stated. Selectors: `data-testid` `dev
 **Automatic lock and reset**
 - [ ] AC-02.23 · unlocked and rotated, click iPad in `device-switcher` · the iPad is facing front and `aria-pressed="false"`.
 - [ ] AC-02.24 · unlocked at M12, resize to M16 · the mode is full-screen and `home-screen` does not have `inert`.
-- [ ] AC-02.25 · open an app window · `lock-toggle` and `device-switcher` cannot be clicked or reached by Tab (D24).
+- [ ] AC-02.25 · open an app window · `lock-toggle` cannot be clicked or reached by Tab (D24).
+- [ ] AC-02.31 · iPad add-on (D47) · open an app window · `device-switcher` cannot be clicked or reached by Tab (D24).
 
 **Reduced motion** (Playwright `emulateMedia({ reducedMotion: 'reduce' })`)
 - [ ] AC-02.26 · unlocked, drag 200px sideways · spin angle changes by more than 10°.
@@ -138,6 +141,6 @@ Run at **M12 (1280 × 800, mouse)** unless stated. Selectors: `data-testid` `dev
 
 ## Related
 
-- `decisions.md`: D5–D7, D16–D20, D24.
+- `decisions.md`: D5–D7, D16–D20, D24, D45, D47.
 - `01-viewports.md`: modes, test matrix, readable minimum.
 - `05-design-system.md` (to write): lock toggle and switcher components, back-face logo, matrix-rain animation.

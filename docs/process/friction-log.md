@@ -115,4 +115,10 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: three specs were written with device rotation (spin, tilt, lock toggle, matrix rain) in the first release. Planning the prototype showed it added a lot of complexity and pulled away from the main goal of getting something online.
 - Why: features were specified before asking which ones the first release actually needs; nothing had been tried on a real screen yet.
 - What we changed: rotation became an add-on (D45), with build rules to keep it easy to add later (D46), and two checks in `01` proving the first release is flat. A prototype comes before more specs.
-- Status: Open (first time)
+- Status: Open (repeated below, candidate for a pattern)
+
+### 2026-12-08 · A second feature was scoped into the first release, then rescoped
+- What happened: the drawn iPad, the device switcher and a separate iPad layout for real tablets were all specified for the first release. Planning showed they added moving parts without being needed to get online, so the drawn iPad and switcher became an add-on (D47) and tablets now share one full-screen layout (D2 reworded).
+- Why: same as the rotation entry above: features were specified before asking which ones the first release actually needs.
+- What we changed: the iPad content is kept and marked add-on; a check in `01` proves the first release has no switcher; the roadmap now lists add-ons.
+- Status: Open (second time, candidate for a pattern; pending Riaz)

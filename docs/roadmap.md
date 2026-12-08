@@ -16,6 +16,13 @@ _Updated 2026-12-08_
 | When things go wrong | Errors and unknown addresses (O10) | Not started |
 | Overview | Summary spec, written last | Not started |
 
+## Add-ons
+
+Fully specified, but built after the first release.
+
+- **Rotating the device** (D45): spec `02`.
+- **Drawn iPad and device switcher** (D47): marked add-on in `01`, `02` and `03`.
+
 ## Small to-dos
 
 - `README.md` still describes the old COMP213 course page. Rewrite it for the portfolio.

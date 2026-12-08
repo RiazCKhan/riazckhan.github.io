@@ -22,9 +22,9 @@ This file says which apps exist, where their icons sit and what each one shows. 
 
 - What the grid, dock and Blog folder hold: D28.
 - The order of projects and of posts: D41. Posts with the same date: D43.
-- iPhone and iPad: D42.
+- Same apps on the drawn iPhone, in the full-screen layout, and (iPad add-on) on the drawn iPad: D42.
 - Which dock icon comes first: to decide (O14).
-- Zero posts: to decide (O15). More icons than fit: to decide (O16). An open Blog folder when the device is unlocked (add-on), switched or changes mode: to decide (O17).
+- Zero posts: to decide (O15). More icons than fit: to decide (O16). An open Blog folder when the device is unlocked (add-on), switched (iPad add-on) or changes mode: to decide (O17).
 - Rotation mode (add-on, D45): D16. The Blog folder is part of the home screen.
 
 ## What each app shows
@@ -53,13 +53,13 @@ How the parts are arranged and styled is in `05`.
 - Each check reads: ID · screen size and input · starting steps · one expected result.
 - Sizes come from the test matrix in `01`:
 
-| Size | Viewport | Input | Mode and layout |
+| Size | Viewport | Input | Mode |
 | --- | --- | --- | --- |
 | M12 | 1280 × 800 | Mouse | Framed |
-| M16 | 800 × 500 | Mouse | Full-screen, iPhone layout |
-| M2 | 390 × 844 | Touch | Full-screen, iPhone layout |
-| M5 | 600 × 960 | Touch | Full-screen, iPad layout |
-| M8 | 820 × 1180 | Touch | Full-screen, iPad layout |
+| M16 | 800 × 500 | Mouse | Full-screen (small desktop window) |
+| M2 | 390 × 844 | Touch | Full-screen (phone) |
+| M5 | 600 × 960 | Touch | Full-screen (small tablet) |
+| M8 | 820 × 1180 | Touch | Full-screen (tablet) |
 
 - Elements are found by their `data-testid`: a marker in the page's code that only tests use. `grid` and `dock` sit inside `home-screen` (from `01`).
 - **Visible** means on screen and not hidden. **Absent** means not in the page at all. **Links to** means the element's link address (`href`) is exactly the value given; the check does not follow the link.
@@ -89,7 +89,7 @@ Newest first, the posts read: Newest post with a title too long for an icon, Mid
 
 ### Selectors
 
-`home-screen`, `grid`, `dock`, `project-icon`, `resume-app`, `blog-folder`, `folder-panel`, `post-icon`, `app-window`, `app-page`, `project-name`, `project-icon-image`, `project-summary`, `project-writeup`, `project-tools`, `project-source-link`, `project-screenshots`, `project-year`, `launch-button`, `post-title`, `post-date`, `post-text`, `resume-content`, `resume-pdf`, `resume-link-github`, `resume-link-linkedin`, `resume-link-email`, `device-switcher`. Every `post-icon` carries a `data-icon` attribute naming its image.
+`home-screen`, `grid`, `dock`, `project-icon`, `resume-app`, `blog-folder`, `folder-panel`, `post-icon`, `app-window`, `app-page`, `project-name`, `project-icon-image`, `project-summary`, `project-writeup`, `project-tools`, `project-source-link`, `project-screenshots`, `project-year`, `launch-button`, `post-title`, `post-date`, `post-text`, `resume-content`, `resume-pdf`, `resume-link-github`, `resume-link-linkedin`, `resume-link-email`, `device-switcher` (iPad add-on). Every `post-icon` carries a `data-icon` attribute naming its image.
 
 ### Home screen
 
@@ -113,12 +113,17 @@ Newest first, the posts read: Newest post with a title too long for an icon, Mid
 - [ ] AC-03.15 · M12, mouse · open `blog-folder` · every `post-icon` has the same `data-icon` value.
 - [ ] AC-03.16 · M2, touch · open `blog-folder` · `folder-panel` contains 3 `post-icon` elements.
 
-### iPhone and iPad
+### iPad add-on (D47)
+
+*Not in the first release. Run these checks once the iPad add-on is built.*
 
 - [ ] AC-03.17 · M12, mouse · select iPad in `device-switcher` · the `project-icon` icon labels read, in order: Zephyr, Atlas, Moss.
 - [ ] AC-03.18 · M12, mouse · select iPad in `device-switcher` · `dock` contains exactly 2 icons.
 - [ ] AC-03.19 · M12, mouse · select iPad in `device-switcher` · `dock` contains `resume-app`.
 - [ ] AC-03.20 · M12, mouse · select iPad in `device-switcher` · `dock` contains `blog-folder`.
+
+### Tablets (one full-screen layout, D2)
+
 - [ ] AC-03.21 · M8, touch · on load · the `project-icon` icon labels read, in order: Zephyr, Atlas, Moss.
 - [ ] AC-03.22 · M5, touch · on load · the `project-icon` icon labels read, in order: Zephyr, Atlas, Moss.
 - [ ] AC-03.23 · M8, touch · open `blog-folder` · the `post-icon` icon labels read, in order: Newest post with a title too long for an icon, Middle post, Oldest post.
@@ -171,8 +176,8 @@ Newest first, the posts read: Newest post with a title too long for an icon, Mid
 
 ## Related
 
-- `decisions.md`: D12, D16, D20, D22, D23, D27, D28, D35–D44, D45; open items O1, O9, O13–O17, O20–O22.
-- `01-viewports.md`: modes, layouts, test matrix, `home-screen`.
+- `decisions.md`: D2, D12, D16, D20, D22, D23, D27, D28, D35–D44, D45, D47; open items O1, O9, O13–O17, O20–O22.
+- `01-viewports.md`: modes, the full-screen layout, test matrix, `home-screen`.
 - `02-3d-devices.md`: rotation mode makes the home screen inert (add-on, D45).
 - `04-app-behaviour.md` (to write): opening and closing apps and the Blog folder, Back button, keyboard access.
 - `05-design-system.md` (to write): app window, icons, labels, dates.
