@@ -98,6 +98,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | --- | --- |
 | **MVP** | The first release. Anything marked post-MVP, Phase 2 or add-on is out of scope for it. |
 | **Add-on** | A feature that is fully specified but built after the first release. |
+| **Prototype** | A rough, temporary build used to test decisions on real screens before the real build. |
 | **Decisions log** | `decisions.md`. The source of truth for every decision. |
 | **Manual check (MC)** | A check done by a person instead of an automated test, used when automation can't reach the result. |
 | **Test content** | The fixed, made-up projects and posts that acceptance checks run against. |

@@ -63,7 +63,7 @@ The site sorts every visitor into one of two kinds of host device:
 ## Scaling (framed mode)
 
 - The device scales to fit the window height and stays fully inside the viewport.
-- Maximum iPhone frame height ~900px (*Proposed*, D15).
+- Maximum iPhone frame height ~900px (D15).
 - No horizontal scrolling at any size.
 
 ## Test matrix
@@ -97,7 +97,7 @@ Input: **Touch** = Playwright `hasTouch: true, isMobile: true` (iPad rows use an
 
 - **M-1:** real iPad with a trackpad attached → full-screen mode.
 - **M-2:** real iPhone in Safari: scroll so the address bar collapses and expands → no content cut off.
-- **M-3:** open the site from inside LinkedIn and Instagram → correct mode, no content hidden behind their toolbars.
+- **M-3:** open the site from inside LinkedIn and Instagram → correct mode, no content hidden behind their toolbars. *First-release gate, not needed for the prototype (D48).*
 
 ## Acceptance checks
 
@@ -111,7 +111,7 @@ Selectors: the page root carries `data-mode="framed|fullscreen"`. There is no `d
 **Framed mode**
 - [ ] AC-01.4 · M11–M14 · on load, `device` has `data-device="iphone"`.
 - [ ] AC-01.8 · M11–M15 · the `device` bounding box is fully inside the viewport.
-- [ ] AC-01.9 · M14 · the iPhone `device` height is ≤ 900px. *(Proposed, D15)*
+- [ ] AC-01.9 · M14 · the iPhone `device` height is ≤ 900px (D15).
 
 **Full-screen mode**
 - [ ] AC-01.10 · M1–M3, M5, M7–M9 · `stage` is not in the page.

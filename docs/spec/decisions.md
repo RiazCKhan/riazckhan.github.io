@@ -34,7 +34,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | D12 | **iPad on desktop** changes the home screen's look and size. Apps never open inside the device (see D20). | Decided · **Add-on** (D47) | 2026-12-04 |
 | D13 | **Portrait only.** Devices are always drawn tall. (Desktop windows can be any shape.) | Decided | handoff |
 | D14 | **Stage background:** blank for now. Designed in the design system (`05`). The current site's matrix-rain background was temporary. | Decided | 2026-12-04 |
-| D15 | **Maximum iPhone frame height** about 900px. | Proposed | handoff |
+| D15 | **Maximum iPhone frame height** about 900px. | Decided | handoff; confirmed 2026-12-08 |
 | D47 | **The drawn iPad is an add-on.** In the first release, framed mode shows one drawn device, the iPhone. The drawn iPad on the stage (D12) and the device switcher (D6) are not in the first release: with one device there is nothing to switch to. The iPad and switcher content in the specs is kept, marked add-on. D46's rules (device body and screen separate, size and shape set in one place) also keep the iPad easy to add. What happens if the iPad can't fit at its readable minimum but the iPhone can stays open for the add-on (O4). | Decided | 2026-12-08 |
 
 ## Rotating the device (desktop only)
@@ -83,6 +83,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | D30 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A **council** reviews key specs: three fresh-context agents, read-only, each with one lens: **Opus = architect** (conflicts between files and decisions, one idea with two names), **Sonnet = tester** (checks that aren't single pass/fail, test-matrix gaps), **Haiku = fresh reader** (anything a builder would have to guess, wording a beginner would misread). Findings are merged, de-duplicated and ranked by severity before Riaz sees them. | Decided | handoff + 2026-12-04 |
 | D31 | Show the plan before changing anything. Nothing committed or pushed without Riaz's go. | Decided | handoff |
 | D32 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
+| D48 | **A prototype comes before more specs.** A rough, temporary build (see `prototype.md`) tests decisions D1–D4, D8, D11, D13–D15, D20–D26, D45 and D47 on real screens. It lives at an unlinked `/prototype/` address, marked "don't index", and is removed after testing. Changes are previewed first on Riaz's Mac (and Riaz's phone on the same Wi-Fi), and published to GitHub only on Riaz's go. Its code is throwaway: only the values found and Riaz's feedback carry forward, into the specs. Riaz does the manual testing. | Decided | 2026-12-08 |
 | D33 | **Project notes stay off the live site.** `_config.yml` excludes `docs/`, `CLAUDE.md` and `README.md` from GitHub Pages, so they return 404 on riazckhan.github.io. They are still readable in the GitHub repo, which is public. | Decided | 2026-12-04 |
 | D34 | **The glossary holds meanings only.** No decision or open-item IDs, and no rules or values; those live in this file. | Decided | 2026-12-06 |
 
@@ -97,11 +98,11 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 | ID | Question | Where it gets decided |
 | --- | --- | --- |
 | O1 | Does the browser Back button close the app window? (Ties into URLs and shareable links.) | `04` |
-| O2 | The **readable minimum**: the smallest the drawn device may get before switching to full-screen. Placeholder: ~75% of real size. | `05` |
-| O3 | Maximum width for full-screen mode on small desktop windows. | `05` |
+| O2 | The **readable minimum**: the smallest the drawn device may get before switching to full-screen. Placeholder: ~75% of real size. The prototype finds it with a temporary slider (D48). | Prototype / `05` |
+| O3 | Maximum width for full-screen mode on small desktop windows. The prototype finds it with a temporary slider, starting at 430px (D48). | Prototype / `05` |
 | O4 | **iPad add-on (D47).** If the iPad can't fit at its readable minimum but the iPhone can: hide or disable the iPad option? Not needed for the first release. | When the iPad add-on is built |
 | O7 | Exact test size for an unfolded foldable phone. | `01` |
-| O9 | App window size and style (iOS-style card or desktop-style window). | `05` |
+| O9 | App window size and style (iOS-style card or desktop-style window). The prototype finds the size with a temporary slider and uses a plain box for the style (D48); the style is decided in `05`. | Prototype (size) / `05` (style) |
 | O10 | **Unknown addresses.** Today they show GitHub's standard 404 page. Wanted later: send visitors back to the home page instead. May change when apps get their own addresses (`04`, `06`). | "When things go wrong" spec |
 | O13 | When a visitor comes back from a live project, does the site restart in its initial state (D11) or return to the project's app window? Ties into O1. | `04` |
 | O14 | Which comes first in the dock: the Resume app or the Blog folder? | `05` |
@@ -111,7 +112,8 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 | O20 | Does each app need a permanent ID, for addresses (O1, O10) and coming back (O13)? | `04` |
 | O21 | What the Resume app's icon looks like. | `05` |
 | O22 | How a post's date is written. | `05` |
-| O23 | Maximum width of the full-screen layout on large tablets (D2). Is it the same value as the small-desktop-window maximum width (O3), or separate? | Prototype / `05` |
+| O23 | Maximum width of the full-screen layout on large tablets (D2). Is it the same value as the small-desktop-window maximum width (O3), or separate? The prototype's O3 slider can be tried on tablets too (D48). | Prototype / `05` |
+| O24 | How does a visitor leave an app page in full-screen mode? (Ties into O1.) The prototype uses a plain close icon (X) as a stand-in (D48). | `04` |
 
 ## Parked for later specs
 
@@ -119,7 +121,7 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 - **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3, O23), matrix-rain screen animation (add-on, D45, D7), back-of-device logo (add-on, D45), lock toggle (add-on, D45) / switcher (add-on, D47) / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles), sentence vs title case for labels and buttons (e.g. the launch button, D44).
 - **`06` tech stack:** keeping the resume content and its PDF in step (D40).
 - **"When things go wrong" spec** (later, name agreed): unhappy paths such as unknown addresses (O10), broken links and failed loads.
-- **Testing:** check in-app browsers (LinkedIn, Instagram) by hand.
+- **Testing:** check in-app browsers (LinkedIn, Instagram) by hand. This is a first-release gate, not a prototype gate (D48).
 
 ## Changes to earlier decisions
 
@@ -138,3 +140,4 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 | 2026-12-07 | Spec order written in CLAUDE.md, D29 and the Status table | D29 points to `docs/roadmap.md` | One home for the order; the roadmap holds milestones and status |
 | 2026-12-08 | Rotating the device (D5, D7, D16–D19) part of the first release | D45 (add-on, built later), D46 (build rules) | Rotation added complexity that slowed getting the site online; nothing else depends on it |
 | 2026-12-08 | Drawn iPad and device switcher (D6, D12) part of the first release; full-screen chose an iPhone or iPad layout by a 600 short side (D2) | D47 (drawn iPad and switcher are an add-on), D2 reworded (one responsive full-screen layout); D8, D10, D24, D42, D46 and O17 reworded to match; O4 kept open for the iPad add-on | Fewer moving parts to get online sooner; a second drawn device can return as an add-on like rotation |
+| 2026-12-08 | Maximum iPhone frame height ~900px was Proposed | D15 Decided | Riaz confirmed it while planning the prototype |
