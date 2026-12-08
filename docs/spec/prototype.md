@@ -9,9 +9,9 @@ A rough, temporary build that puts the decisions so far on real screens before m
 ## Questions it answers
 
 1. Do framed mode and full-screen mode switch at the right times on real laptops, phones and tablets? (D1, D3, D8)
-2. What is the readable minimum? (O2)
-3. What is the maximum width of full-screen mode on small desktop windows, and on large tablets? Try the two cases one at a time; whether they share a value is part of the question. (O3, O23)
-4. What size should the app window be? (O9, size only)
+2. What is the readable minimum? *Answered: D50.*
+3. What is the maximum width of full-screen mode on small desktop windows, and on large tablets? Try the two cases one at a time; whether they share a value is part of the question. *Small windows answered: D50. Tablets still open (O23).*
+4. What size should the app window be? *Answered: D50.*
 5. Do the app window and app page open, close and reset as decided? (D20–D25)
 6. Do the one full-screen layout and the rotate prompt behave on real phones and tablets? (D2, D4)
 
@@ -40,13 +40,13 @@ All of these are removed in the "Prototype cleanup" milestone.
 
 | Part | What it does | Starting value | Limits | Feeds |
 | --- | --- | --- | --- | --- |
-| Readable-minimum slider | How small the box may shrink before full-screen mode | ~75% of real size (percent of the 390 × 844 screen) | 50%–100% | O2 |
-| Max-width slider | Full-screen maximum width; try it on small desktop windows and on tablets | 430px | 375px–1024px | O3, O23 |
-| App-window-size slider | The app window's width, as a percent of the browser window's width; its height fills the browser window minus a margin | 60% | 40%–95%, and never narrower than the box (D20: larger than the device, inside the browser window) | O9 (size) |
+| Readable-minimum slider | How small the box may shrink before full-screen mode | 70% of real size (percent of the 390 × 844 screen), the value chosen in D50 | 50%–100% | D50 |
+| Max-width slider | Full-screen maximum width; try it on small desktop windows and on tablets | 430px, the value chosen in D50 | 375px–1024px | D50, O23 |
+| App-window-size slider | The app window's width, as a percent of the browser window's width; its height fills the browser window minus a margin | 60%, the value chosen in D50 | 40%–95%, and never narrower than the box (D20: larger than the device, inside the browser window) | D50 |
 | Close icon (X) on the app page | Stand-in way to leave an app page | — | — | O24 |
 
 - The sliders sit in a small panel, closed by default, so they don't change the layout being tested.
-- Slider values can be set in the address, e.g. `/prototype/?min=75&max=430&win=60` (min and win in percent, max in pixels), so a setup can be copied to another device. Nothing is stored (D11).
+- Slider values can be set in the address, e.g. `/prototype/?min=70&max=430&win=60` (min and win in percent, max in pixels), so a setup can be copied to another device. Nothing is stored (D11).
 - Setting the max-width slider below a phone's width makes the "fills the width" check fail at that size. That is expected: note the value, don't log it as a bug.
 
 ## How it is tested
@@ -99,12 +99,12 @@ Not in the prototype: AC-01.26 (needs real project icons) and M-3 (LinkedIn and 
 
 ## When it is done
 
-- The chosen slider values are recorded in `decisions.md`, closing or updating O2, O3, O9 (size) and O23.
+- The chosen slider values are recorded in `decisions.md`: done for the laptop values (D50); the tablet value (O23) still to come.
 - Riaz's feedback is written into the specs it affects, and into the friction log where it caused friction.
 - The `prototype/` folder is removed, including its tests; `playwright.config.js` is pointed at the real tests.
 
 ## Related
 
-- `decisions.md`: D1–D4, D8, D11, D13–D15, D20–D26, D45, D47, D48; open items O1–O3, O9, O23, O24.
+- `decisions.md`: D1–D4, D8, D11, D13–D15, D20–D26, D45, D47, D48, D50; open items O1, O9, O23, O24.
 - `01-viewports.md`: modes, test matrix, checks.
 - `roadmap.md`: Prototype and Prototype cleanup milestones.

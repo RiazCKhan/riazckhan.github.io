@@ -7,7 +7,7 @@ const SHOTS = path.join(__dirname, '..', 'screenshots');
 const URL = '/prototype/';
 const LAPTOPS = { M11: [1024, 768], M12: [1280, 800], M13: [1440, 900], M14: [1920, 1080], M15: [1280, 650] };
 const M16 = [800, 500];
-const ALWAYS_FRAMED = ['M11', 'M12', 'M13', 'M14'];   // M15 depends on the readable minimum (O2)
+const ALWAYS_FRAMED = ['M11', 'M12', 'M13', 'M14', 'M15'];   // at the 70% readable minimum (D50)
 
 async function go(page, [w, h]) {
   await page.setViewportSize({ width: w, height: h });
@@ -21,9 +21,6 @@ test.describe('Laptop', () => {
     test(`AC-01.1/.4/.8 · ${id} ${size.join('×')}: framed, iPhone box inside the window`, async ({ page }, info) => {
       await go(page, size);
       await shot(page, `${id}-home`, info.project.name);
-      if (!ALWAYS_FRAMED.includes(id) && (await html(page).getAttribute('data-mode')) !== 'framed') {
-        test.skip(true, `${id} is full-screen at the current readable minimum (O2): a finding, not a failure`);
-      }
       await expect(html(page)).toHaveAttribute('data-mode', 'framed');
       const device = page.getByTestId('device');
       await expect(device).toHaveAttribute('data-device', 'iphone');

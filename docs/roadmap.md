@@ -10,7 +10,7 @@ _Updated 2026-12-08_
 | 01 Viewports | Screen sizes, framed vs full-screen mode | Done (draft) |
 | 02 3D devices | Rotating the drawn device on the stage | Done (draft). Add-on, built after the first release |
 | 03 App model | What the apps are and what each one shows | Done (draft) |
-| Prototype | Rough, temporary build at `/prototype/` to test the decisions so far on real screens (`docs/spec/prototype.md`) | In progress: built, previewing locally, laptop checks automated |
+| Prototype | Rough, temporary build at `/prototype/` to test the decisions so far on real screens (`docs/spec/prototype.md`) | In progress: laptop values found (D50); tablet value (O23) and publishing still to do |
 | Prototype cleanup | Record the values found into the specs, then remove the prototype folder and its sliders | Not started |
 | 04 App behaviour | Opening, closing, Back, keyboard access | Not started |
 | 05 Design system | Look and feel: icons, type, colours | Not started |

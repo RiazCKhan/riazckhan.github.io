@@ -31,8 +31,8 @@ The site sorts every visitor into one of two kinds of host device:
 
 ## Small desktop windows (D3)
 
-- The drawn device scales to fit the window, down to its **readable minimum** (value: to decide, O2).
-- Below the readable minimum, the desktop gets full-screen mode with a **maximum width**, centred (value: to decide, O3).
+- The drawn device scales to fit the window, down to its **readable minimum** (value: D50).
+- Below the readable minimum, the desktop gets full-screen mode with a **maximum width**, centred (value: D50).
 - iPad add-on only (D47): what happens if the iPad can't fit at its readable minimum but the iPhone can: to decide (O4).
 
 ## Desktop defaults
@@ -86,10 +86,10 @@ Input: **Touch** = Playwright `hasTouch: true, isMobile: true` (iPad rows use an
 | M12 | 1280 × 800 | Mouse | Laptop | Framed | iPhone on stage |
 | M13 | 1440 × 900 | Mouse | Laptop | Framed | iPhone on stage |
 | M14 | 1920 × 1080 | Mouse | Desktop monitor | Framed | iPhone on stage |
-| M15 | 1280 × 650 | Mouse | Short laptop window | Framed* | iPhone on stage |
-| M16 | 800 × 500 | Mouse | Very small window | Full-screen* | Full-screen layout, max width |
+| M15 | 1280 × 650 | Mouse | Short laptop window | Framed | iPhone on stage |
+| M16 | 800 × 500 | Mouse | Very small window | Full-screen | Full-screen layout, max width |
 
-\* Depends on the readable minimum (O2). Update once it is set.
+At the readable minimum in D50, M15 keeps the device (it fits at about 71%) and M16 does not (about 54%).
 
 † May be held to the maximum width on large tablets (O23). Update once it is set.
 
@@ -152,7 +152,7 @@ Selectors: the page root carries `data-mode="framed|fullscreen"`. There is no `d
 
 ## Related
 
-- `decisions.md`: D1–D4, D8, D11, D13, D15, D25, D26, D45, D47; open items O2, O3, O4, O7, O23.
+- `decisions.md`: D1–D4, D8, D11, D13, D15, D25, D26, D45, D47, D50; open items O4, O7, O23.
 - `02-3d-devices.md`: rotating the drawn device (add-on, D45).
 - `04-app-behaviour.md` (to write): app window and app page.
-- `05-design-system.md` (to write): readable minimum, max widths, components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring).
+- `05-design-system.md` (to write): tablet full-screen max width (O23), components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring).

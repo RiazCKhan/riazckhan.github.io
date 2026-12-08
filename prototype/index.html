@@ -123,7 +123,7 @@
   const params = new URLSearchParams(location.search);
   const clamp = (v, lo, hi, d) => { if (v === null || v === '') return d; v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
   const set = {
-    min: clamp(params.get('min'), 50, 100, 75),
+    min: clamp(params.get('min'), 50, 100, 70),
     max: clamp(params.get('max'), 375, 1024, 430),
     win: clamp(params.get('win'), 40, 95, 60),
   };

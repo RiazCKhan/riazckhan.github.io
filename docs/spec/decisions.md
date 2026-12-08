@@ -20,7 +20,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | --- | --- | --- | --- |
 | D1 | **Phone or tablet vs desktop.** A visitor is on a *phone or tablet* if touch is their main input, or their device is an iPad (iPads report themselves as Macs, so they need a separate check). They always get **full-screen mode**. Everyone else is on a *desktop* (including touchscreen laptops) and gets **framed mode**. | Decided · *verify on a real iPad with a trackpad attached* | 2026-12-04 |
 | D2 | **One full-screen layout.** Everyone in full-screen mode (phones, tablets, and desktop windows below the readable minimum) gets the same layout. It is responsive: it rearranges to fit (e.g. more icons per row on wider screens) and never stretches. On large tablets it has a **maximum width**. Replaces the earlier iPhone and iPad layouts, chosen by a 600 short side. | Decided (maximum width on large tablets: to decide, see O23) | 2026-12-04; reworded 2026-12-08 |
-| D3 | **Small desktop windows.** Desktops always get framed mode. The device shrinks to fit the window, down to its **readable minimum**. Below that, the site uses full-screen mode with a **maximum width**, centred. Replaces the earlier "1024 × 700 cutoff". | Decided (minimum value: to decide, see O2) | 2026-12-04 |
+| D3 | **Small desktop windows.** Desktops always get framed mode. The device shrinks to fit the window, down to its **readable minimum**. Below that, the site uses full-screen mode with a **maximum width**, centred. Replaces the earlier "1024 × 700 cutoff". | Decided (values: D50) | 2026-12-04 |
 | D4 | **Rotate prompt.** Only phones and tablets held sideways see "Please turn your device upright". Desktop windows never see it. The site stays where it was underneath and carries on when turned back. | Decided | 2026-12-04 |
 | D8 | **Re-check live.** The mode is re-checked, and the full-screen layout rearranges, whenever something changes during a visit (window resized, device turned, mouse or trackpad attached). If the device is unlocked when this happens, it locks and resets first (applies once the rotation add-on is built, D45). | Decided | 2026-12-04 |
 | D9 | **Android.** Android phones and tablets get the iOS-style full-screen version for now. Android-style devices are Phase 2. | Decided | handoff |
@@ -85,6 +85,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | D32 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
 | D48 | **A prototype comes before more specs.** A rough, temporary build (see `prototype.md`) tests decisions D1–D4, D8, D11, D13–D15, D20–D26, D45 and D47 on real screens. It lives at an unlinked `/prototype/` address, marked "don't index", and is removed after testing. Changes are previewed first on Riaz's Mac (and Riaz's phone on the same Wi-Fi), and published to GitHub only on Riaz's go. Its code is throwaway: only the values found and Riaz's feedback carry forward, into the specs. Riaz does the manual testing. | Decided | 2026-12-08 |
 | D49 | **Playwright is the test tool.** Automated checks run in Playwright, in Chromium and WebKit (close to Safari, not identical), on Riaz's Mac (later possibly on GitHub Actions). It tests the site in a browser, so it does not tie the site to any framework or host. Installed with npm (`package.json`); downloaded files are git-ignored and tooling is excluded from GitHub Pages (D33). Real-device manual checks still apply. Chosen ahead of `06`, which starts from it. | Decided | 2026-12-08 |
+| D50 | **Values found with the prototype.** Readable minimum: **70% of real size** (real size = the drawn screen at 390 × 844, an iPhone 14 screen). Full-screen maximum width on small desktop windows: **430px**. App window width: **60% of the browser window's width**, never narrower than the device and always inside the browser window (D20). Chosen by Riaz on a laptop with the prototype (D48). | Decided | 2026-12-08 |
 | D33 | **Project notes stay off the live site.** `_config.yml` excludes `docs/`, `CLAUDE.md`, `README.md` and the test tooling (D49) from GitHub Pages, so they return 404 on riazckhan.github.io. They are still readable in the GitHub repo, which is public. | Decided | 2026-12-04 |
 | D34 | **The glossary holds meanings only.** No decision or open-item IDs, and no rules or values; those live in this file. | Decided | 2026-12-06 |
 
@@ -94,16 +95,14 @@ Progress and order of work: see `docs/roadmap.md`.
 
 Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 
-Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O19) are never reused.
+Numbers of open items that were decided or dropped (O2, O3, O5, O6, O8, O11, O12, O18, O19) are never reused.
 
 | ID | Question | Where it gets decided |
 | --- | --- | --- |
 | O1 | Does the browser Back button close the app window? (Ties into URLs and shareable links.) | `04` |
-| O2 | The **readable minimum**: the smallest the drawn device may get before switching to full-screen. Placeholder: ~75% of real size. The prototype finds it with a temporary slider (D48). | Prototype / `05` |
-| O3 | Maximum width for full-screen mode on small desktop windows. The prototype finds it with a temporary slider, starting at 430px (D48). | Prototype / `05` |
 | O4 | **iPad add-on (D47).** If the iPad can't fit at its readable minimum but the iPhone can: hide or disable the iPad option? Not needed for the first release. | When the iPad add-on is built |
 | O7 | Exact test size for an unfolded foldable phone. | `01` |
-| O9 | App window size and style (iOS-style card or desktop-style window). The prototype finds the size with a temporary slider and uses a plain box for the style (D48); the style is decided in `05`. | Prototype (size) / `05` (style) |
+| O9 | App window style (iOS-style card or desktop-style window). Its width is decided (D50); the prototype uses a plain box (D48). | `05` |
 | O10 | **Unknown addresses.** Today they show GitHub's standard 404 page. Wanted later: send visitors back to the home page instead. May change when apps get their own addresses (`04`, `06`). | "When things go wrong" spec |
 | O13 | When a visitor comes back from a live project, does the site restart in its initial state (D11) or return to the project's app window? Ties into O1. | `04` |
 | O14 | Which comes first in the dock: the Resume app or the Blog folder? | `05` |
@@ -113,13 +112,13 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 | O20 | Does each app need a permanent ID, for addresses (O1, O10) and coming back (O13)? | `04` |
 | O21 | What the Resume app's icon looks like. | `05` |
 | O22 | How a post's date is written. | `05` |
-| O23 | Maximum width of the full-screen layout on large tablets (D2). Is it the same value as the small-desktop-window maximum width (O3), or separate? The prototype's O3 slider can be tried on tablets too (D48). | Prototype / `05` |
+| O23 | Maximum width of the full-screen layout on large tablets (D2). Is it the same value as the small-desktop-window maximum width (430px, D50), or separate? Found by trying the prototype's max-width slider on a real tablet (D48). | Prototype / `05` |
 | O24 | How does a visitor leave an app page in full-screen mode? (Ties into O1.) The prototype uses a plain close icon (X) as a stand-in (D48). | `04` |
 
 ## Parked for later specs
 
 - **`04` app behaviour:** app window vs app page (D20–D25), closing (D21), opening and closing the Blog folder, keyboard access to icons and the Blog folder, O1, O13, O15–O17, O20.
-- **`05` design system:** app window size and style (O9), stage background (D14), readable minimum (O2), full-screen max width (O3, O23), matrix-rain screen animation (add-on, D45, D7), back-of-device logo (add-on, D45), lock toggle (add-on, D45) / switcher (add-on, D47) / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles), sentence vs title case for labels and buttons (e.g. the launch button, D44).
+- **`05` design system:** app window style (O9), stage background (D14), tablet full-screen max width (O23), matrix-rain screen animation (add-on, D45, D7), back-of-device logo (add-on, D45), lock toggle (add-on, D45) / switcher (add-on, D47) / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles), sentence vs title case for labels and buttons (e.g. the launch button, D44).
 - **`06` tech stack:** keeping the resume content and its PDF in step (D40). Starts from the test tool already chosen (D49).
 - **"When things go wrong" spec** (later, name agreed): unhappy paths such as unknown addresses (O10), broken links and failed loads.
 - **Testing:** check in-app browsers (LinkedIn, Instagram) by hand. This is a first-release gate, not a prototype gate (D48).
@@ -142,3 +141,4 @@ Numbers of open items that were decided or dropped (O5, O6, O8, O11, O12, O18, O
 | 2026-12-08 | Rotating the device (D5, D7, D16–D19) part of the first release | D45 (add-on, built later), D46 (build rules) | Rotation added complexity that slowed getting the site online; nothing else depends on it |
 | 2026-12-08 | Drawn iPad and device switcher (D6, D12) part of the first release; full-screen chose an iPhone or iPad layout by a 600 short side (D2) | D47 (drawn iPad and switcher are an add-on), D2 reworded (one responsive full-screen layout); D8, D10, D24, D42, D46 and O17 reworded to match; O4 kept open for the iPad add-on | Fewer moving parts to get online sooner; a second drawn device can return as an add-on like rotation |
 | 2026-12-08 | Maximum iPhone frame height ~900px was Proposed | D15 Decided | Riaz confirmed it while planning the prototype |
+| 2026-12-08 | Readable minimum, small-window max width and app window size were open (O2, O3, O9 size) | D50: 70%, 430px, 60% | Found by Riaz with the prototype's sliders |
