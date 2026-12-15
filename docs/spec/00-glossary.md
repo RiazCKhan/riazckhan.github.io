@@ -14,10 +14,11 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Phone view** | The view for small viewports: top bar, icons in a grid, windows filling the screen. |
 | **Desktop** | The area below the top bar that holds the wallpaper and the icons. |
 | **Wallpaper** | The background of the desktop. |
-| **Top bar** | The strip across the top of every page, showing Riaz's name. |
+| **Top bar** | The strip across the top of every page. |
 | **Icon** | A small picture with a label that opens an app. |
 | **Icon label** | The text under an icon. |
-| **Window** | The panel an app opens in. In the desktop view it floats over the desktop; in the phone view it fills the screen below the top bar. |
+| **Window** | The panel an app opens in. |
+| **Not found window** | The window shown for an address the site doesn't have. |
 | **Title bar** | The strip across the top of a window showing its title and the close icon. |
 | **Close icon** | The X in a window's title bar that closes it. |
 | **Responsive** | Rearranges to fit the space (e.g. more icons per row), instead of stretching. |
@@ -30,7 +31,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | Term | Meaning |
 | --- | --- |
 | **Address** | The part of the web address after the domain, such as `/resume/`. Each window has one. |
-| **App ID** | The permanent short name of a project or post used in its address, such as `atlas`. |
+| **App ID** | An app's or post's permanent short name, used in its address, such as `atlas` or `resume`. |
 | **History entry** | One step the browser's Back button can return to. |
 
 ## Apps
@@ -84,8 +85,11 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Acceptance check (AC)** | A single pass/fail test of one result, with a fixed viewport, input type and expected result. |
 | **Manual check (MC)** | A check done by a person instead of an automated test. |
 | **Test matrix** | The fixed list of viewport sizes and input types the checks run at. Lives in `01`. |
+| **Visible** | In a check: on screen and not hidden. |
+| **Absent** | In a check: not in the page at all. |
+| **Links to** | In a check: the element's link address (`href`) is exactly the value given; the link is not followed. |
 | **Test content** | The fixed, made-up projects and posts that acceptance checks run against. |
-| **Main agent** | The agent that builds, with full context of all specs. |
+| **Main builder** | The agent that builds, with full context of all specs. |
 | **Reviewer agent** | A fresh-context agent that checks the work against the specs. |
 | **Verifier agent** | An agent that runs the automated checks. |
 | **Council** | Three fresh-context agents, each reviewing with a different lens. |

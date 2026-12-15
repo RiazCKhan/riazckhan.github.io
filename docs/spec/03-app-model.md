@@ -19,7 +19,7 @@ An app is anything that opens in a window from an icon: About, Resume, Blog or a
 - Icon order: D57. Project order and post order: D41.
 - The same icons in the same order in both views: D42.
 - Too many icons or too much content: D59.
-- Permanent IDs: D60.
+- Permanent IDs: D60. Window titles and the post's "All posts" link: D75.
 
 ## What each app shows
 
@@ -43,7 +43,7 @@ How the parts are arranged and styled is in `05`.
 - Each check reads: ID · size and input · starting steps · one expected result.
 - Sizes come from the test matrix in `01`. Most checks run at **S9** (1280 × 800, mouse, desktop view) and **S2** (390 × 844, touch, phone view).
 - Elements are found by their `data-testid`. Every icon is an `icon` with a `data-app` attribute: `about`, `resume`, `blog` or `project`.
-- **Visible** means on screen and not hidden. **Absent** means not in the page at all. **Links to** means the element's link address (`href`) is exactly the value given; the check does not follow the link.
+- **Visible**, **absent** and **links to**: see the glossary.
 - **Open** an icon by clicking it with a mouse, or tapping it on touch sizes. Whether opening works correctly is tested in `04`.
 
 ### Test content
@@ -70,15 +70,15 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 
 ### Selectors
 
-`icons`, `icon` (with `data-app`), `window`, `window-title`, `about-content`, `post-list`, `post-link`, `project-name`, `project-icon-image`, `project-summary`, `project-writeup`, `project-tools`, `project-source-link`, `project-screenshots`, `project-year`, `launch-button`, `post-title`, `post-date`, `post-text`, `resume-content`, `resume-pdf`, `resume-link-github`, `resume-link-linkedin`, `resume-link-email`. Each optional project part's `data-testid` wraps both the part and its heading.
+`icons`, `icon` (with `data-app`), `icon-label` (inside each `icon`), `window`, `window-title`, `about-content`, `post-list`, `post-link`, `project-name`, `project-icon-image`, `project-summary`, `project-writeup`, `project-tools`, `project-source-link`, `project-screenshots`, `project-year`, `launch-button`, `post-title`, `post-date`, `post-text`, `all-posts-link`, `resume-content`, `resume-pdf`, `resume-link-github`, `resume-link-linkedin`, `resume-link-email`. Each optional project part's `data-testid` wraps both the part and its heading.
 
 ### Icons
 
 - [ ] AC-03.1 · S9, mouse · on load · `icons` contains 6 `icon` elements.
 - [ ] AC-03.2 · S9, mouse · on load · the `data-app` values read, in order: about, resume, blog, project, project, project.
-- [ ] AC-03.3 · S9, mouse · on load · the three `project` icon labels read, in order: Zephyr, Atlas, Moss.
+- [ ] AC-03.3 · S9, mouse · on load · the `icon-label` texts of the three `project` icons read, in order: Zephyr, Atlas, Moss.
 - [ ] AC-03.4 · S2, touch · on load · the `data-app` values read, in order: about, resume, blog, project, project, project.
-- [ ] AC-03.5 · S2, touch · on load · the three `project` icon labels read, in order: Zephyr, Atlas, Moss.
+- [ ] AC-03.5 · S2, touch · on load · the `icon-label` texts of the three `project` icons read, in order: Zephyr, Atlas, Moss.
 - [ ] AC-03.6 · S9, mouse, built with zero posts · on load · there is no `icon` with `data-app="blog"`.
 
 ### About
@@ -119,6 +119,8 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 - [ ] AC-03.31 · S9, mouse · open the newest post · `post-date` reads "1 Nov 2026".
 - [ ] AC-03.32 · S9, mouse · open the newest post · `post-text` is visible.
 - [ ] AC-03.33 · S2, touch · open the newest post · `post-title` is visible inside `window`.
+- [ ] AC-03.41 · S9, mouse · open the newest post · `all-posts-link` links to `/blog/`.
+- [ ] AC-03.42 · S9, mouse · open Resume · `window-title` reads "Resume".
 
 ### Resume
 
@@ -137,7 +139,7 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 
 ## Related
 
-- `decisions.md`: D35–D44, D56–D60, D65, D66.
+- `decisions.md`: D35–D44, D56–D60, D65, D66, D75.
 - `01-viewports.md`: views, test matrix.
 - `04-app-behaviour.md`: opening and closing windows, addresses, Back, keyboard.
 - `05-design-system.md`: icons, labels, dates, window style.

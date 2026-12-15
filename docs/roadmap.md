@@ -16,8 +16,8 @@ _Updated 2026-12-15_
 
 | # | Section | Branch | Spec | Description | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Docs reset | `chore/docs-reset` | `decisions.md`, `00`, `01`, `03` | Switch the docs to the desktop style (D51); retire the drawn-device specs | In progress |
-| 2 | Setup | `chore/astro-setup` | `06-tech-stack.md`, `05-design-system.md` | Astro + React islands, publish workflow, Playwright, colour and type tokens; archive the old teaser page; remove the prototype | Not started |
+| 1 | Docs reset | `chore/docs-reset` | `decisions.md`, `00`, `01`, `03` | Switch the docs to the desktop style (D51); retire the drawn-device specs | Done |
+| 2 | Setup | `chore/astro-setup` | `06-tech-stack.md`, `05-design-system.md` | Astro + React islands, publish workflow, Playwright, colour and type tokens; archive the old teaser page; remove the prototype and `_config.yml` | Not started |
 | 3 | Desktop view | `feat/desktop-view` | `04-app-behaviour.md` | Top bar, icons, windows, addresses, Back, Esc, keyboard | Not started |
 | 4 | Phone view | `feat/phone-view` | `01` (phone view), `04` | Icon grid, full-screen windows, view switching | Not started |
 | 5 | Content | `feat/content` | `07-content.md` | Content files for About, Resume, Blog and projects, with placeholder text and test content | Not started |
@@ -43,3 +43,4 @@ Kept in `docs/spec/retired/` for history. Not built.
 - Real content (Riaz).
 - Dragging, resizing and maximising windows.
 - Checking the site inside LinkedIn and Instagram before sharing it there.
+- Android-specific styling.

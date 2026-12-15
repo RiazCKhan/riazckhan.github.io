@@ -25,8 +25,8 @@ Progress and order of work: see `docs/roadmap.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D52 | **Two views, chosen by size only.** The **phone view** is used when the viewport is under **768px wide**, or under **500px tall** (a phone held sideways). Every other viewport gets the **desktop view**, including tablets. Input type (touch or mouse) is not checked. The view follows the viewport live as it is resized or turned. | Decided (768px: Riaz, 2026-12-15; the 500px height rule: Proposed) | 2026-12-15 |
-| D9 | **Android.** Android phones and tablets get the same site as everyone else. Android-specific styling is Phase 2. | Decided | handoff; reworded 2026-12-15 |
+| D52 | **Two views, chosen by size only.** The **phone view** is used when the viewport is under **768px wide**, or under **500px tall** (a phone in landscape). Every other viewport gets the **desktop view**, including tablets 768px wide or more. Input type (touch or mouse) is not checked. The view follows the viewport live as it is resized or turned. | Decided (768px: Riaz, 2026-12-15; the 500px height rule: Proposed) | 2026-12-15 |
+| D9 | **Android.** Android phones and tablets get the same site as everyone else. Android-specific styling comes after the first release. | Decided | handoff; reworded 2026-12-15 |
 | D11 | **Nothing is remembered between visits** (no cookies, no local or session storage). | Decided | handoff; reworded 2026-12-15 |
 | D26 | **No zoom or bounce blocking.** Pinch zoom, double-tap zoom and page bounce all behave as the browser normally does. | Decided | 2026-12-04 |
 
@@ -34,10 +34,11 @@ Progress and order of work: see `docs/roadmap.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D53 | **Desktop view.** A top bar across the top with Riaz's name on the left. Icons in a column down the left side; if they don't fit, they wrap into a second column. Behind them, a dark wallpaper with a faint, still green code pattern (no animation). | Decided | 2026-12-15 |
-| D54 | **Windows (desktop view).** A window has a title bar showing its title and a close icon (X). It opens centred below the top bar, at **60% of the viewport width** (value found with the prototype), never wider than the viewport minus a margin, and its content scrolls inside it. No dragging, resizing or maximise in the first release. Icons stay clickable while a window is open: opening another icon replaces the window. | Decided | 2026-12-15 |
+| D53 | **Desktop view.** A top bar across the top with Riaz's name on the left. Icons in a column down the left side; if they don't fit, they wrap into more columns (D59). Behind them, a dark wallpaper with a faint, still green code pattern (no animation). | Decided | 2026-12-15 |
+| D54 | **Windows (desktop view).** A window has a title bar showing its title and a close icon (X). It opens centred horizontally at **60% of the viewport width** (value found with the prototype). Vertically it fills the space below the top bar, leaving a **24px** gap above and below. Its content scrolls inside it. No dragging, resizing or maximise in the first release. Icons stay clickable while a window is open: opening another icon replaces the window. | Decided | 2026-12-15 |
 | D21 | **One window at a time.** Closed with the close icon or the Esc key. | Decided | 2026-12-04; reworded 2026-12-15 |
-| D55 | **Phone view.** The top bar, then the icons in a grid that rearranges to fit (more per row on wider screens, never stretched). A window fills the screen below the top bar, with the same title bar and close icon. | Decided | 2026-12-15 |
+| D55 | **Phone view.** The top bar, then the icons in a grid of **88px-wide cells** with 16px side padding, as many per row as fit (more per row on wider screens, never stretched). A window fills the screen below the top bar, with the same title bar and close icon. | Decided | 2026-12-15 |
+| D74 | **Phone screens.** Heights use dynamic viewport height (dvh), so nothing is cut off when mobile toolbars expand or collapse. The viewport meta tag includes `viewport-fit=cover`, and the top bar and windows stay clear of safe areas. No view ever scrolls horizontally. | Decided | 2026-12-15 |
 | D62 | **Changing view with a window open** (e.g. a desktop window resized below 768px) keeps the same window open; only its size and position change. | Decided | 2026-12-15 |
 | D23 | Each app's content is written once and shown in a window in either view. | Decided | 2026-12-04; reworded 2026-12-15 |
 
@@ -45,8 +46,8 @@ Progress and order of work: see `docs/roadmap.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D56 | **Every window has its own address, and Back works.** About is `/`, Resume `/resume/`, Blog `/blog/`, a post `/blog/<post-id>/`, a project `/projects/<project-id>/`. Opening a window adds an entry to the browser history, so Back returns to the previous window. Closing a window shows the bare desktop at `/` and also adds a history entry. Loading `/` directly opens the About window. Every address works when loaded directly or shared. | Decided | 2026-12-15 |
-| D60 | **Each app has a permanent ID**, used in its address (D56). A project's or post's ID is set once in its content file and never changes, even if its title does. | Decided | 2026-12-15 |
+| D56 | **Every window has its own address, and Back works.** About is `/`, Resume `/resume/`, Blog `/blog/`, a post `/blog/<post-id>/`, a project `/projects/<project-id>/`. Opening a window adds an entry to the browser history, so Back returns to the previous window. Closing a window shows the bare desktop and adds a history entry at `/`, marked in the browser's history state as "closed". Back from there returns to the window that was closed. Loading or reloading `/` always opens the About window; only the in-page close shows a bare desktop. Every address works when loaded directly or shared. | Decided | 2026-12-15 |
+| D60 | **Each app has a permanent ID**, used in its address (D56). About, Resume and Blog have the fixed IDs `about`, `resume` and `blog`. A project's or post's ID is set once in its content file and never changes, even if its title does. | Decided | 2026-12-15 |
 | D61 | **Coming back from a live project** with Back returns to that project's window, at its address (D56). | Decided | 2026-12-15 |
 | D64 | **Unknown addresses** show the desktop with a "Not found" window that links to `/`. | Decided | 2026-12-15 |
 
@@ -57,11 +58,12 @@ Progress and order of work: see `docs/roadmap.md`.
 | D57 | **The icons, in order:** About, Resume, Blog, then one icon per project in Riaz's chosen order (D41). There is exactly one About, one Resume and one Blog. No dock and no folders. | Decided | 2026-12-15 |
 | D65 | **The About app** holds a short introduction to Riaz. It is the window shown at `/` (D56). | Decided | 2026-12-15 |
 | D58 | **The Blog app** opens a window listing the posts, newest first (D41), each as a link showing its title and date. Opening a post shows it in the same window, at its own address (D56). With zero posts, the Blog icon is not shown. | Decided | 2026-12-15 |
+| D75 | **Window titles and post navigation.** Window titles: About, Resume, Blog, the post's title, the project's name (D38), and Not found (D64). A post's window has an "All posts" link back to the Blog window at `/blog/`. | Decided | 2026-12-15 |
 | D59 | **Too many items.** Icons wrap into more columns (desktop view) or rows (phone view). Long lists and long content scroll inside the window. No pages and no limit. | Decided | 2026-12-15 |
 | D35 | **One kind of project.** Every project is live: anyone can view or use it, such as a website or an App Store app. | Decided | 2026-12-06 |
 | D36 | **Projects open, then launch.** A project opens in a window showing its information. Its **launch button** opens the live project in the same tab: the App Store page for an app, or the website itself. | Decided | 2026-12-06; reworded 2026-12-15 |
 | D37 | **Getting back from a project.** Visitors return with the browser's Back button or the phone's own navigation. Every website project shows a "Return to portfolio" link, which Riaz adds to each website. | Decided | 2026-12-06 |
-| D38 | **What a project shows.** Required: name, icon, one-line summary, launch button link (App Store page or website), a short write-up, and the tools used. Optional: source code link, screenshots, year. The project's name is also its icon label and window title. An optional part a project doesn't have is left out entirely, with no empty heading or placeholder. | Decided | 2026-12-06; reworded 2026-12-15 |
+| D38 | **What a project shows.** Required: name, icon, one-line summary, launch address (App Store page or website), a short write-up, and the tools used. Optional: source code link, screenshots, year. The project's name is also its icon label and window title. An optional part a project doesn't have is left out entirely, with no empty heading or placeholder. | Decided | 2026-12-06; reworded 2026-12-15 |
 | D39 | **What a post shows.** Title, date and text. | Decided | 2026-12-06; reworded 2026-12-15 |
 | D43 | **No two posts share a date.** Riaz publishes at most one post a day, so no tie-break rule is needed. Same-date posts are an accepted edge case. | Decided | 2026-12-06 |
 | D44 | **The launch button names where it goes.** It reads **View on App Store** for an App Store project and **Visit website** for a website project. There is no other marker. | Decided | 2026-12-07 |
@@ -95,8 +97,8 @@ Details and exact values live in `05-design-system.md`.
 | --- | --- | --- | --- |
 | D29 | Specs live in `docs/spec/`. The order of work lives in `docs/roadmap.md`. Retired specs move to `docs/spec/retired/`. | Decided | handoff + 2026-12-07; reworded 2026-12-15 |
 | D30 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A **council** reviews for drift: three fresh-context agents, read-only, each with one lens: **Opus = architect** (conflicts between files and decisions, one idea with two names), **Sonnet = tester** (checks that aren't single pass/fail, test-matrix gaps), **Haiku = fresh reader** (anything a builder would have to guess). Findings are merged, de-duplicated and ranked by severity. | Decided | handoff + 2026-12-04 |
-| D73 | **Build flow.** The work is split into sections (`docs/roadmap.md`), each with its own spec file. Each section is built on its own branch, named `feat/…` (new work), `bug/…` (fixes), `chore/…` (docs, setup, cleanup) or `test/…` (tests only), committed in sensible chunks. After a section: a fresh reviewer agent verifies it, every issue is fixed, then it is pushed as a pull request and merged by Claude. Before the next section starts: a council (D30) checks for documentation, spec and scope drift; findings are fixed, committed, pushed and merged. Claude stops and asks Riaz instead of guessing whenever a real decision comes up. | Decided | 2026-12-15 |
-| D31 | **Show the plan first; commits need Riaz's go.** Riaz gave a standing go (2026-12-15) for commits, pushes, pull requests and merges inside the build flow (D73). Anything outside it still needs a go. | Decided | handoff; reworded 2026-12-15 |
+| D73 | **Build flow.** The work is split into sections (`docs/roadmap.md`), each with its own spec file. Each section is built on its own branch, named `feat/…` (new work), `bug/…` (fixes), `chore/…` (docs, setup, cleanup) or `test/…` (tests only), committed in sensible chunks. The section's spec file is its plan. After a section: a fresh reviewer agent verifies it, every issue is fixed, then it is pushed as a pull request and merged by Claude. Before the next section starts: a council (D30) checks for documentation, spec and scope drift; findings are fixed, committed, pushed and merged. Claude stops and asks Riaz instead of guessing whenever a real decision comes up. Setup packages (Astro, its React integration, React, Playwright) are approved; any other package needs Riaz's go. | Decided | 2026-12-15 |
+| D31 | **Commits need Riaz's go, except inside the build flow.** Riaz gave a standing go (2026-12-15) for commits, pushes, pull requests and merges inside the build flow (D73), where each section's spec file is its plan. Anything outside the flow needs a plan shown first and Riaz's go. | Decided | handoff; reworded 2026-12-15 |
 | D32 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
 | D34 | **The glossary holds meanings only.** No decision or open-item IDs, and no rules or values; those live in this file. | Decided | 2026-12-06 |
 
@@ -144,7 +146,7 @@ None at the moment.
 | 2026-12-15 | Stage inert while an app window is open (D24) | D54 (icons stay clickable; another icon replaces the window) | Matches posthog.com |
 | 2026-12-15 | Grid, dock and Blog folder (D27, D28) | D57, D58 (icon column; Blog window lists posts) | No dock or folders in the desktop style |
 | 2026-12-15 | Mode change with an app open resets to the home screen (D25) | D62 (same window stays open) | With addresses, the window is the page; nothing needs resetting |
-| 2026-12-15 | Open items O9, O10, O13–O17, O21–O23 | D54, D64, D61, D57, D58, D59, D68, D52 | Riaz approved Claude's defaults in one table to speed up the first release |
+| 2026-12-15 | Open items O9, O10, O13, O14, O15, O16, O21, O22 | O9 → D54, O10 → D64, O13 → D61, O14 → D57, O15 → D58, O16 → D59, O21 and O22 → D68 | Riaz approved Claude's defaults in one table to speed up the first release |
 | 2026-12-15 | Open items O4, O7, O17, O23 | Dropped | They only applied to the drawn device, iPad add-on, folder panel or tablet layout |
 | 2026-12-15 | In-app browser checks (LinkedIn, Instagram) a first-release gate | D63 (not part of the first release) | Riaz isn't sharing on social media yet |
 | 2026-12-15 | Every commit needs a separate go (D31) | D31 reworded, D73 (standing go inside the build flow) | Speed: Riaz handed the build over |
@@ -159,7 +161,7 @@ Kept for history. Do not build these. Retired specs: `docs/spec/retired/`.
 | D1 | Phone or tablet vs desktop, by input type | D52 |
 | D2 | One full-screen layout with a tablet max width | D55 |
 | D3 | Small desktop windows shrink the device to a readable minimum | D52 |
-| D4 | Rotate prompt on phones and tablets held sideways | D52 (sideways phones get the phone view) |
+| D4 | Rotate prompt on phones and tablets in landscape | D52 (phones in landscape get the phone view) |
 | D5, D7, D16–D19, D45 | Rotating the device (add-on) | Dropped (D51) |
 | D6, D12, D47 | Drawn iPad and device switcher (add-on) | Dropped (D51) |
 | D8 | Re-check the mode live | D52 |

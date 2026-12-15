@@ -5,7 +5,7 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 **How to use it**
 
 - Add an entry whenever something causes friction. Keep it to 4 lines.
-- At the end of each spec or feature, review the log (5 minutes):
+- At the end of each section, review the log (5 minutes):
   - Has anything happened **twice**? Promote it to `patterns.md` and mark the entries "→ P#".
   - Anything no longer relevant? Mark it "Closed".
 
