@@ -37,9 +37,9 @@ Progress and order of work: see `docs/roadmap.md`.
 | D53 | **Desktop view.** A top bar across the top with Riaz's name on the left. Icons in a column down the left side; if they don't fit, they wrap into more columns (D59). Behind them, a dark wallpaper with a faint, still green code pattern (no animation). | Decided | 2026-12-15 |
 | D54 | **Windows (desktop view).** A window has a title bar showing its title and a close icon (X). It opens centred horizontally at **60% of the viewport width** (value found with the prototype). Vertically it fills the space below the top bar, leaving a **24px** gap above and below. Its content scrolls inside it. No dragging, resizing or maximise in the first release. Icons stay clickable while a window is open: opening another icon replaces the window. | Decided | 2026-12-15 |
 | D21 | **One window at a time.** Closed with the close icon or the Esc key. | Decided | 2026-12-04; reworded 2026-12-15 |
-| D55 | **Phone view.** The top bar, then the icons in a grid of **88px-wide cells** with 16px side padding, as many per row as fit (more per row on wider screens, never stretched). A window fills the screen below the top bar, with the same title bar and close icon. | Decided | 2026-12-15 |
+| D55 | **Phone view.** The top bar, then the icons in a grid of **88px-wide cells** (spacing between icons included in the 88px) with 16px side padding, as many per row as fit (more per row on wider screens, never stretched). A window fills the screen below the top bar, with the same title bar and close icon. | Decided | 2026-12-15 |
 | D74 | **Phone screens.** Heights use dynamic viewport height (dvh), so nothing is cut off when mobile toolbars expand or collapse. The viewport meta tag includes `viewport-fit=cover`, and the top bar and windows stay clear of safe areas. No view ever scrolls horizontally. | Decided | 2026-12-15 |
-| D62 | **Changing view with a window open** (e.g. a desktop window resized below 768px) keeps the same window open; only its size and position change. | Decided | 2026-12-15 |
+| D62 | **Changing view with a window open** (e.g. a browser window resized below 768px) keeps the same window open; only its size and position change. | Decided | 2026-12-15 |
 | D23 | Each app's content is written once and shown in a window in either view. | Decided | 2026-12-04; reworded 2026-12-15 |
 
 ## Addresses and Back
@@ -47,7 +47,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
 | D56 | **Every window has its own address, and Back works.** About is `/`, Resume `/resume/`, Blog `/blog/`, a post `/blog/<post-id>/`, a project `/projects/<project-id>/`. Opening a window adds an entry to the browser history, so Back returns to the previous window. Closing a window shows the bare desktop and adds a history entry at `/`, marked in the browser's history state as "closed". Back from there returns to the window that was closed. Loading or reloading `/` always opens the About window; only the in-page close shows a bare desktop. Every address works when loaded directly or shared. | Decided | 2026-12-15 |
-| D60 | **Each app has a permanent ID**, used in its address (D56). About, Resume and Blog have the fixed IDs `about`, `resume` and `blog`. A project's or post's ID is set once in its content file and never changes, even if its title does. | Decided | 2026-12-15 |
+| D60 | **Each app has a permanent ID**, used in its address (D56). About, Resume and Blog have the fixed IDs `about`, `resume` and `blog` (About's address is `/`, D56). A project's or post's ID is set once in its content file and never changes, even if its title does. | Decided | 2026-12-15 |
 | D61 | **Coming back from a live project** with Back returns to that project's window, at its address (D56). | Decided | 2026-12-15 |
 | D64 | **Unknown addresses** show the desktop with a "Not found" window that links to `/`. | Decided | 2026-12-15 |
 
@@ -65,7 +65,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | D37 | **Getting back from a project.** Visitors return with the browser's Back button or the phone's own navigation. Every website project shows a "Return to portfolio" link, which Riaz adds to each website. | Decided | 2026-12-06 |
 | D38 | **What a project shows.** Required: name, icon, one-line summary, launch address (App Store page or website), a short write-up, and the tools used. Optional: source code link, screenshots, year. The project's name is also its icon label and window title. An optional part a project doesn't have is left out entirely, with no empty heading or placeholder. | Decided | 2026-12-06; reworded 2026-12-15 |
 | D39 | **What a post shows.** Title, date and text. | Decided | 2026-12-06; reworded 2026-12-15 |
-| D43 | **No two posts share a date.** Riaz publishes at most one post a day, so no tie-break rule is needed. Same-date posts are an accepted edge case. | Decided | 2026-12-06 |
+| D43 | **No two posts share a date.** Riaz publishes at most one post a day, so no tie-break rule is needed. If it happens anyway, same-date posts are ordered by title, A to Z. | Decided | 2026-12-06 |
 | D44 | **The launch button names where it goes.** It reads **View on App Store** for an App Store project and **Visit website** for a website project. There is no other marker. | Decided | 2026-12-07 |
 | D40 | **What the Resume app holds.** Riaz's resume content (the resume written out as text), a "Download PDF" button, and links to GitHub, LinkedIn and email. No phone number or home address. | Decided | 2026-12-06 |
 | D41 | **Order.** Projects appear in an order Riaz chooses, strongest first. Posts appear newest first. | Decided | 2026-12-06 |
@@ -85,7 +85,7 @@ Details and exact values live in `05-design-system.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D69 | **Tech stack: Astro with React islands.** Astro builds every page to plain HTML ahead of time. React runs only in the interactive parts (the desktop, icons and windows). Navigation between windows keeps the desktop in place without a full reload. Chosen for speed: the less JavaScript a page sends, the faster it is on GitHub Pages. Details in `06-tech-stack.md`. | Decided | 2026-12-15 |
+| D69 | **Tech stack: Astro with React islands.** Astro builds every page to plain HTML ahead of time. React runs only in the interactive parts (the desktop, icons and windows). Navigation between windows keeps the desktop in place without a full reload; how (Astro's client router or a small custom one) is settled by a short test build in section 2 and recorded in `06-tech-stack.md`. Chosen for speed: the less JavaScript a page sends, the faster it is on GitHub Pages. Details in `06-tech-stack.md`. | Decided | 2026-12-15 |
 | D71 | **Speed budget.** Every page sends at most **80 KB of JavaScript** (compressed), checked by an automated test. | Proposed | 2026-12-15 |
 | D70 | **Publishing.** GitHub Actions builds the site and publishes it to GitHub Pages on every push to `main`. Only the built site is published; `docs/`, tests and tooling are not. The GitHub Pages source is set to "GitHub Actions". | Decided | 2026-12-15 |
 | D49 | **Playwright is the test tool.** Automated checks run in Playwright, in Chromium and WebKit (close to Safari, not identical), on Riaz's Mac and on GitHub Actions. Every test is proven able to fail (P6). Real-device manual checks still apply. | Decided | 2026-12-08; reworded 2026-12-15 |
@@ -114,10 +114,7 @@ None at the moment.
 
 ## Later (after the first release)
 
-- Real content for projects, the About text, the resume and posts (Riaz).
-- Dragging, resizing and maximising windows.
-- Android-specific styling (D9).
-- Checking the site inside LinkedIn and Instagram before sharing it there.
+Listed in `docs/roadmap.md` ("After the first release").
 
 ---
 
@@ -142,7 +139,7 @@ None at the moment.
 | 2026-12-08 | Readable minimum, small-window max width, app window size open | D50 | Found with the prototype |
 | 2026-12-15 | A drawn iPhone on a stage (framed mode) and a full-screen mode, chosen by device type (D1–D4, D8, D10, D13–D15, D46, D48, D50) | D51 (desktop style like posthog.com), D52 (two views by size), D53–D55 | Riaz chose the posthog.com style; it reads as a professional desktop and drops the device drawing and its sizing rules |
 | 2026-12-15 | Rotation and iPad add-ons (D5–D7, D12, D16–D19, D45, D47) | Dropped with the drawn device (D51) | There is no device to rotate or switch |
-| 2026-12-15 | Back button and addresses undecided (O1, O20, O24); apps opened without addresses | D56, D60 | Cheap now with Astro, expensive later; Back no longer leaves the site |
+| 2026-12-15 | Back button and addresses undecided (O1, O20, O24); apps opened without addresses | D56, D60 | Cheap now with Astro, expensive later; Back moves between windows instead of leaving the site |
 | 2026-12-15 | Stage inert while an app window is open (D24) | D54 (icons stay clickable; another icon replaces the window) | Matches posthog.com |
 | 2026-12-15 | Grid, dock and Blog folder (D27, D28) | D57, D58 (icon column; Blog window lists posts) | No dock or folders in the desktop style |
 | 2026-12-15 | Mode change with an app open resets to the home screen (D25) | D62 (same window stays open) | With addresses, the window is the page; nothing needs resetting |
