@@ -1,3 +1,5 @@
+> **Retired 2026-12-15 (D51).** The site switched to a desktop style with no drawn device. Kept for history only; do not build from this file. Decision IDs here may be superseded; see `decisions.md`.
+
 # 02 · Interactive 3D Devices
 
 Status: Draft · **Add-on: not in the first release (D45)** · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz

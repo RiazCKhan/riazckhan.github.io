@@ -2,11 +2,11 @@
 
 **This file is the source of truth.** If a spec file disagrees with this log, the log wins. Fix the spec file and note the mismatch in `docs/process/friction-log.md`.
 
-Each decision has an ID. Spec files refer to it (e.g. "see D1") instead of repeating the reasoning.
+Each decision has an ID. Spec files refer to it (e.g. "see D52") instead of repeating the reasoning.
 
-**Labels:** D = decision · O = open item (to decide). P labels belong to `docs/process/patterns.md`, not this file.
+**Labels:** D = decision · O = open item (to decide) · S = a size in the test matrix (`01`). P labels belong to `docs/process/patterns.md`, not this file. IDs are never reused, even when a decision is superseded or an open item is closed.
 
-Status words: **Decided** (agreed by Riaz) · **Proposed** (suggested, not yet confirmed) · **To decide** (open, must not be guessed) · **Add-on** (decided, but built after the first release; see D45).
+Status words: **Decided** (agreed by Riaz) · **Proposed** (suggested, not yet confirmed) · **To decide** (open, must not be guessed) · **Superseded** (replaced; kept at the bottom for history).
 
 ## Status
 
@@ -14,79 +14,90 @@ Progress and order of work: see `docs/roadmap.md`.
 
 ---
 
+## Direction
+
+| ID | Decision | Status | Date |
+| --- | --- | --- | --- |
+| D51 | **Desktop style, like posthog.com.** The site looks like a computer desktop: a top bar, icons on a wallpaper, and windows that open over it. There is no drawn device. This replaces the drawn iPhone on a stage and everything tied to it (see "Superseded" below). | Decided | 2026-12-15 |
+| D63 | **What the first release (MVP) is.** The desktop view (D53) and phone view (D55) with About, Resume, Blog and placeholder projects (D57, D66), each window with its own address (D56), published on GitHub Pages (D70) and passing its Playwright checks (D49). Nothing outside GitHub Pages: no LinkedIn, Instagram or other social media checks before launch. | Decided | 2026-12-15 |
+
 ## Who gets what
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D1 | **Phone or tablet vs desktop.** A visitor is on a *phone or tablet* if touch is their main input, or their device is an iPad (iPads report themselves as Macs, so they need a separate check). They always get **full-screen mode**. Everyone else is on a *desktop* (including touchscreen laptops) and gets **framed mode**. | Decided · *verify on a real iPad with a trackpad attached* | 2026-12-04 |
-| D2 | **One full-screen layout.** Everyone in full-screen mode (phones, tablets, and desktop windows below the readable minimum) gets the same layout. It is responsive: it rearranges to fit (e.g. more icons per row on wider screens) and never stretches. On large tablets it has a **maximum width**. Replaces the earlier iPhone and iPad layouts, chosen by a 600 short side. | Decided (maximum width on large tablets: to decide, see O23) | 2026-12-04; reworded 2026-12-08 |
-| D3 | **Small desktop windows.** Desktops always get framed mode. The device shrinks to fit the window, down to its **readable minimum**. Below that, the site uses full-screen mode with a **maximum width**, centred. Replaces the earlier "1024 × 700 cutoff". | Decided (values: D50) | 2026-12-04 |
-| D4 | **Rotate prompt.** Only phones and tablets held sideways see "Please turn your device upright". Desktop windows never see it. The site stays where it was underneath and carries on when turned back. | Decided | 2026-12-04 |
-| D8 | **Re-check live.** The mode is re-checked, and the full-screen layout rearranges, whenever something changes during a visit (window resized, device turned, mouse or trackpad attached). If the device is unlocked when this happens, it locks and resets first (applies once the rotation add-on is built, D45). | Decided | 2026-12-04 |
-| D9 | **Android.** Android phones and tablets get the iOS-style full-screen version for now. Android-style devices are Phase 2. | Decided | handoff |
+| D52 | **Two views, chosen by size only.** The **phone view** is used when the viewport is under **768px wide**, or under **500px tall** (a phone held sideways). Every other viewport gets the **desktop view**, including tablets. Input type (touch or mouse) is not checked. The view follows the viewport live as it is resized or turned. | Decided (768px: Riaz, 2026-12-15; the 500px height rule: Proposed) | 2026-12-15 |
+| D9 | **Android.** Android phones and tablets get the same site as everyone else. Android-specific styling is Phase 2. | Decided | handoff; reworded 2026-12-15 |
+| D11 | **Nothing is remembered between visits** (no cookies, no local or session storage). | Decided | handoff; reworded 2026-12-15 |
+| D26 | **No zoom or bounce blocking.** Pinch zoom, double-tap zoom and page bounce all behave as the browser normally does. | Decided | 2026-12-04 |
 
-## Devices on the stage (desktop)
+## The desktop and phone views
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D10 | Devices: iPhone and iPad (iOS style). The first release draws the iPhone only; the iPad is an add-on (D47). | Decided | handoff; reworded 2026-12-08 |
-| D11 | **Initial state:** every visit starts on the iPhone, facing front, locked (locked only matters once the rotation add-on is built, D45). Nothing is remembered between visits (no cookies, no storage). | Decided | handoff |
-| D12 | **iPad on desktop** changes the home screen's look and size. Apps never open inside the device (see D20). | Decided · **Add-on** (D47) | 2026-12-04 |
-| D13 | **Portrait only.** Devices are always drawn tall. (Desktop windows can be any shape.) | Decided | handoff |
-| D14 | **Stage background:** blank for now. Designed in the design system (`05`). The current site's matrix-rain background was temporary. | Decided | 2026-12-04 |
-| D15 | **Maximum iPhone frame height** about 900px. | Decided | handoff; confirmed 2026-12-08 |
-| D47 | **The drawn iPad is an add-on.** In the first release, framed mode shows one drawn device, the iPhone. The drawn iPad on the stage (D12) and the device switcher (D6) are not in the first release: with one device there is nothing to switch to. The iPad and switcher content in the specs is kept, marked add-on. D46's rules (device body and screen separate, size and shape set in one place) also keep the iPad easy to add. What happens if the iPad can't fit at its readable minimum but the iPhone can stays open for the add-on (O4). | Decided | 2026-12-08 |
+| D53 | **Desktop view.** A top bar across the top with Riaz's name on the left. Icons in a column down the left side; if they don't fit, they wrap into a second column. Behind them, a dark wallpaper with a faint, still green code pattern (no animation). | Decided | 2026-12-15 |
+| D54 | **Windows (desktop view).** A window has a title bar showing its title and a close icon (X). It opens centred below the top bar, at **60% of the viewport width** (value found with the prototype), never wider than the viewport minus a margin, and its content scrolls inside it. No dragging, resizing or maximise in the first release. Icons stay clickable while a window is open: opening another icon replaces the window. | Decided | 2026-12-15 |
+| D21 | **One window at a time.** Closed with the close icon or the Esc key. | Decided | 2026-12-04; reworded 2026-12-15 |
+| D55 | **Phone view.** The top bar, then the icons in a grid that rearranges to fit (more per row on wider screens, never stretched). A window fills the screen below the top bar, with the same title bar and close icon. | Decided | 2026-12-15 |
+| D62 | **Changing view with a window open** (e.g. a desktop window resized below 768px) keeps the same window open; only its size and position change. | Decided | 2026-12-15 |
+| D23 | Each app's content is written once and shown in a window in either view. | Decided | 2026-12-04; reworded 2026-12-15 |
 
-## Rotating the device (desktop only)
+## Addresses and Back
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D5 | **Two axes: spin (Y axis) and tilt (X axis)**, with no angle limits. Roll (Z axis) is removed for now (maybe later). | Decided · **Add-on** (D45) | 2026-12-04 |
-| D6 | **Switching device** (iPhone ⇄ iPad) always gives a fresh start: the new device faces front and is locked (facing front and locked only matter once the rotation add-on is built, D45). | Decided · **Add-on** (D47) | 2026-12-04 |
-| D7 | **Screen animation while unlocked:** matrix rain plays on the device's screen. Under reduced motion it shows a still frame. | Decided · **Add-on** (D45) | 2026-12-04 |
-| D16 | **Lock toggle.** Locked by default. Unlocking enters rotation mode: drag with mouse/trackpad only (no touch, no swipe), home screen paused (inert). Locking snaps back to front in about 0.5s. | Decided · **Add-on** (D45) | handoff |
-| D17 | **The lock toggle is the accessibility path.** Locked = fully accessible default. The toggle works with keyboard and screen readers and announces its state. No separate accessibility switch. | Decided · **Add-on** (D45) | handoff |
-| D18 | **Reduced motion:** dragging still works, snap-back is instant, screen animation is a still frame. | Decided · **Add-on** (D45) | 2026-12-04 |
-| D19 | **Renderer:** CSS 3D for the add-on's first version. WebGL later, keeping the seams listed in `02`. Browsers that can't do CSS 3D show the device facing front with no lock toggle (not a new mode). | Decided · **Add-on** (D45) | handoff + 2026-12-04 |
-| D45 | **Rotating the device is an add-on.** Spin, tilt, roll, the lock toggle, rotation mode, snap-back and the matrix-rain screen (D5, D7, D16–D19) are not in the first release. Spec `02` is kept as the ready-made spec for when the add-on is built. Until then the device is flat and always faces front, and the whole home screen is usable and accessible by default. | Decided | 2026-12-08 |
-| D46 | **Build with the rotation add-on in mind.** The first release follows four rules so rotation can be added without a rewrite: (1) the device body and the screen are separate parts, and the home screen knows nothing about the device around it; (2) the device's size and shape are set in one place; (3) nothing outside the device is positioned by measuring the device; (4) the fresh start (D8, D25, and D6 with the iPad add-on, D47) is one piece of code that rotation's "face front and lock" can join later. The first release follows these four rules only; the seams listed in `02` apply when the add-on is built. | Decided | 2026-12-08 |
+| D56 | **Every window has its own address, and Back works.** About is `/`, Resume `/resume/`, Blog `/blog/`, a post `/blog/<post-id>/`, a project `/projects/<project-id>/`. Opening a window adds an entry to the browser history, so Back returns to the previous window. Closing a window shows the bare desktop at `/` and also adds a history entry. Loading `/` directly opens the About window. Every address works when loaded directly or shared. | Decided | 2026-12-15 |
+| D60 | **Each app has a permanent ID**, used in its address (D56). A project's or post's ID is set once in its content file and never changes, even if its title does. | Decided | 2026-12-15 |
+| D61 | **Coming back from a live project** with Back returns to that project's window, at its address (D56). | Decided | 2026-12-15 |
+| D64 | **Unknown addresses** show the desktop with a "Not found" window that links to `/`. | Decided | 2026-12-15 |
 
 ## Apps
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D20 | **Framed mode:** the device is the navigation. Clicking an icon opens the app in an **app window** over the stage, larger than the device and fitting inside the browser window. | Decided | 2026-12-04; reworded 2026-12-06 |
-| D21 | **One app window at a time.** Closed with a close icon, or the Esc key. | Decided | 2026-12-04 |
-| D22 | **Full-screen mode** (phones, tablets, and desktop windows below the readable minimum): apps open as an **app page**, like a normal website. | Decided | 2026-12-04; reworded 2026-12-06 |
-| D23 | Each app's content is written once and shown in either container (app window in framed mode, app page in full-screen mode). | Decided | 2026-12-04 |
-| D24 | **While an app window is open**, the stage (device, plus the switcher once the iPad add-on is built, D47, and the lock toggle once the rotation add-on is built, D45) is covered and inert until the window is closed. | Decided | 2026-12-04 |
-| D25 | **If the mode changes while an app is open** (e.g. the window shrinks to full-screen), the site resets to the home screen: the app closes and the device is in its initial state. | Decided | 2026-12-04 |
-| D26 | **No zoom or bounce blocking.** Pinch zoom, double-tap zoom and page bounce all behave as the browser normally does. Replaces the handoff's "no pinch/double-tap zoom or rubber-band". | Decided | 2026-12-04 |
-| D27 | **Posts open like any other app.** A post opens in the app window in framed mode (D20) or as an app page in full-screen mode (D22). | Decided | 2026-12-06 |
-| D28 | **One home screen.** The grid holds projects only, one icon per project. The dock holds the Resume app and the Blog folder. The Blog folder holds one icon per post. There is exactly one Resume app and one Blog folder. | Decided | 2026-12-06 |
-| D35 | **One kind of project.** Every project is live: anyone can view or use it, such as a website or an App Store app. There is no separate "personal project" kind. | Decided | 2026-12-06 |
-| D36 | **Projects open like any other app, then launch.** A project opens in the app window in framed mode (D20) or as an app page in full-screen mode (D22), showing its information. Its **launch button** opens the live project in the same tab: the App Store page for an app, or the website itself. | Decided | 2026-12-06 |
+| D57 | **The icons, in order:** About, Resume, Blog, then one icon per project in Riaz's chosen order (D41). There is exactly one About, one Resume and one Blog. No dock and no folders. | Decided | 2026-12-15 |
+| D65 | **The About app** holds a short introduction to Riaz. It is the window shown at `/` (D56). | Decided | 2026-12-15 |
+| D58 | **The Blog app** opens a window listing the posts, newest first (D41), each as a link showing its title and date. Opening a post shows it in the same window, at its own address (D56). With zero posts, the Blog icon is not shown. | Decided | 2026-12-15 |
+| D59 | **Too many items.** Icons wrap into more columns (desktop view) or rows (phone view). Long lists and long content scroll inside the window. No pages and no limit. | Decided | 2026-12-15 |
+| D35 | **One kind of project.** Every project is live: anyone can view or use it, such as a website or an App Store app. | Decided | 2026-12-06 |
+| D36 | **Projects open, then launch.** A project opens in a window showing its information. Its **launch button** opens the live project in the same tab: the App Store page for an app, or the website itself. | Decided | 2026-12-06; reworded 2026-12-15 |
 | D37 | **Getting back from a project.** Visitors return with the browser's Back button or the phone's own navigation. Every website project shows a "Return to portfolio" link, which Riaz adds to each website. | Decided | 2026-12-06 |
-| D38 | **What a project shows.** Required: name, icon, one-line summary, launch button link (App Store page or website), a short write-up, and the tools used. Optional: source code link, screenshots, year. The project's name is also its icon label. An optional part a project doesn't have is left out entirely, with no empty heading or placeholder. | Decided | 2026-12-06 |
-| D39 | **What a post shows.** Title, date and text. Every post icon uses the same image, labelled with the post's title. | Decided | 2026-12-06 |
+| D38 | **What a project shows.** Required: name, icon, one-line summary, launch button link (App Store page or website), a short write-up, and the tools used. Optional: source code link, screenshots, year. The project's name is also its icon label and window title. An optional part a project doesn't have is left out entirely, with no empty heading or placeholder. | Decided | 2026-12-06; reworded 2026-12-15 |
+| D39 | **What a post shows.** Title, date and text. | Decided | 2026-12-06; reworded 2026-12-15 |
 | D43 | **No two posts share a date.** Riaz publishes at most one post a day, so no tie-break rule is needed. Same-date posts are an accepted edge case. | Decided | 2026-12-06 |
-| D44 | **The launch button names where it goes.** It reads **View on App Store** for an App Store project and **Visit website** for a website project. There is no other marker, either in the project info or on the home screen icon. The button's look, and whether labels use sentence or title case, are decided in `05`. | Decided | 2026-12-07 |
+| D44 | **The launch button names where it goes.** It reads **View on App Store** for an App Store project and **Visit website** for a website project. There is no other marker. | Decided | 2026-12-07 |
 | D40 | **What the Resume app holds.** Riaz's resume content (the resume written out as text), a "Download PDF" button, and links to GitHub, LinkedIn and email. No phone number or home address. | Decided | 2026-12-06 |
-| D41 | **Icon order.** Projects appear in an order Riaz chooses, strongest first. Posts appear newest first. | Decided | 2026-12-06 |
-| D42 | **Same apps everywhere.** The drawn iPhone in framed mode and the full-screen layout (D2) show the same projects, Resume app and Blog folder in the same order. With the iPad add-on (D47), the drawn iPad shows the same too; it simply fits more icons per row. | Decided | 2026-12-06; reworded 2026-12-08 |
+| D41 | **Order.** Projects appear in an order Riaz chooses, strongest first. Posts appear newest first. | Decided | 2026-12-06 |
+| D42 | **Same apps everywhere.** The desktop view and the phone view show the same icons in the same order. | Decided | 2026-12-06; reworded 2026-12-15 |
+| D66 | **Placeholder content until Riaz fills it in.** Lorem ipsum text: 3 projects (2 websites, 1 App Store app), the About text, a resume with a placeholder PDF, and 2 posts. | Decided | 2026-12-15 |
+
+## Look and feel
+
+Details and exact values live in `05-design-system.md`.
+
+| ID | Decision | Status | Date |
+| --- | --- | --- | --- |
+| D67 | **Colours: muted cyberpunk.** Dark, green, Matrix-like, professional, not neon. Background `#0B0F0C`, windows `#131A15`, raised parts `#1E2A22`, borders `#3A4F40`, accent `#6FBF7E`, text `#D6E2D8`. Text and controls meet a 4.5:1 contrast ratio against their background. | Decided | 2026-12-15 |
+| D68 | **Type, icons, text and motion.** System fonts only (nothing downloaded): the system sans-serif for text, system monospace for titles. Simple line icons drawn in code (SVG); the Resume icon is a document. Sentence case for labels and buttons. Dates read like "15 Dec 2026". Windows fade and scale in quickly; with reduced motion they appear without animation. Tap targets are at least 44px; every control has a visible focus ring. | Decided | 2026-12-15 |
+
+## Build and publish
+
+| ID | Decision | Status | Date |
+| --- | --- | --- | --- |
+| D69 | **Tech stack: Astro with React islands.** Astro builds every page to plain HTML ahead of time. React runs only in the interactive parts (the desktop, icons and windows). Navigation between windows keeps the desktop in place without a full reload. Chosen for speed: the less JavaScript a page sends, the faster it is on GitHub Pages. Details in `06-tech-stack.md`. | Decided | 2026-12-15 |
+| D71 | **Speed budget.** Every page sends at most **80 KB of JavaScript** (compressed), checked by an automated test. | Proposed | 2026-12-15 |
+| D70 | **Publishing.** GitHub Actions builds the site and publishes it to GitHub Pages on every push to `main`. Only the built site is published; `docs/`, tests and tooling are not. The GitHub Pages source is set to "GitHub Actions". | Decided | 2026-12-15 |
+| D49 | **Playwright is the test tool.** Automated checks run in Playwright, in Chromium and WebKit (close to Safari, not identical), on Riaz's Mac and on GitHub Actions. Every test is proven able to fail (P6). Real-device manual checks still apply. | Decided | 2026-12-08; reworded 2026-12-15 |
+| D72 | **The old teaser page is archived, not deleted.** The "under construction" page that was live before the new site is moved to `archive/` with its history and is not published. | Decided | 2026-12-15 |
 
 ## Process
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D29 | Specs live in `docs/spec/`. Body specs first, overview last. The order of work lives in `docs/roadmap.md`. | Decided | handoff + 2026-12-07 |
-| D30 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A **council** reviews key specs: three fresh-context agents, read-only, each with one lens: **Opus = architect** (conflicts between files and decisions, one idea with two names), **Sonnet = tester** (checks that aren't single pass/fail, test-matrix gaps), **Haiku = fresh reader** (anything a builder would have to guess, wording a beginner would misread). Findings are merged, de-duplicated and ranked by severity before Riaz sees them. | Decided | handoff + 2026-12-04 |
-| D31 | Show the plan before changing anything. Nothing committed or pushed without Riaz's go. | Decided | handoff |
+| D29 | Specs live in `docs/spec/`. The order of work lives in `docs/roadmap.md`. Retired specs move to `docs/spec/retired/`. | Decided | handoff + 2026-12-07; reworded 2026-12-15 |
+| D30 | Agents: one main builder (full context), a fresh-context reviewer, a verifier running automated checks. A **council** reviews for drift: three fresh-context agents, read-only, each with one lens: **Opus = architect** (conflicts between files and decisions, one idea with two names), **Sonnet = tester** (checks that aren't single pass/fail, test-matrix gaps), **Haiku = fresh reader** (anything a builder would have to guess). Findings are merged, de-duplicated and ranked by severity. | Decided | handoff + 2026-12-04 |
+| D73 | **Build flow.** The work is split into sections (`docs/roadmap.md`), each with its own spec file. Each section is built on its own branch, named `feat/…` (new work), `bug/…` (fixes), `chore/…` (docs, setup, cleanup) or `test/…` (tests only), committed in sensible chunks. After a section: a fresh reviewer agent verifies it, every issue is fixed, then it is pushed as a pull request and merged by Claude. Before the next section starts: a council (D30) checks for documentation, spec and scope drift; findings are fixed, committed, pushed and merged. Claude stops and asks Riaz instead of guessing whenever a real decision comes up. | Decided | 2026-12-15 |
+| D31 | **Show the plan first; commits need Riaz's go.** Riaz gave a standing go (2026-12-15) for commits, pushes, pull requests and merges inside the build flow (D73). Anything outside it still needs a go. | Decided | handoff; reworded 2026-12-15 |
 | D32 | Friction log + patterns: see `docs/process/`. | Decided | 2026-12-04 |
-| D48 | **A prototype comes before more specs.** A rough, temporary build (see `prototype.md`) tests decisions D1–D4, D8, D11, D13–D15, D20–D26, D45 and D47 on real screens. It lives at an unlinked `/prototype/` address, marked "don't index", and is removed after testing. Changes are previewed first on Riaz's Mac (and Riaz's phone on the same Wi-Fi), and published to GitHub only on Riaz's go. Its code is throwaway: only the values found and Riaz's feedback carry forward, into the specs. Riaz does the manual testing. | Decided | 2026-12-08 |
-| D49 | **Playwright is the test tool.** Automated checks run in Playwright, in Chromium and WebKit (close to Safari, not identical), on Riaz's Mac (later possibly on GitHub Actions). It tests the site in a browser, so it does not tie the site to any framework or host. Installed with npm (`package.json`); downloaded files are git-ignored and tooling is excluded from GitHub Pages (D33). Real-device manual checks still apply. Chosen ahead of `06`, which starts from it. | Decided | 2026-12-08 |
-| D50 | **Values found with the prototype.** Readable minimum: **70% of real size** (real size = the drawn screen at 390 × 844, an iPhone 14 screen). Full-screen maximum width on small desktop windows: **430px**. App window width: **60% of the browser window's width**, never narrower than the device and always inside the browser window (D20). Chosen by Riaz on a laptop with the prototype (D48). | Decided | 2026-12-08 |
-| D33 | **Project notes stay off the live site.** `_config.yml` excludes `docs/`, `CLAUDE.md`, `README.md` and the test tooling (D49) from GitHub Pages, so they return 404 on riazckhan.github.io. They are still readable in the GitHub repo, which is public. | Decided | 2026-12-04 |
 | D34 | **The glossary holds meanings only.** No decision or open-item IDs, and no rules or values; those live in this file. | Decided | 2026-12-06 |
 
 ---
@@ -95,50 +106,74 @@ Progress and order of work: see `docs/roadmap.md`.
 
 Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 
-Numbers of open items that were decided or dropped (O2, O3, O5, O6, O8, O11, O12, O18, O19) are never reused.
+Every earlier open item (O1, O4, O7, O9, O10, O13–O17, O20–O24) was decided or dropped on 2026-12-15; see "Changes". Numbers O1–O24 are never reused.
 
-| ID | Question | Where it gets decided |
-| --- | --- | --- |
-| O1 | Does the browser Back button close the app window? (Ties into URLs and shareable links.) | `04` |
-| O4 | **iPad add-on (D47).** If the iPad can't fit at its readable minimum but the iPhone can: hide or disable the iPad option? Not needed for the first release. | When the iPad add-on is built |
-| O7 | Exact test size for an unfolded foldable phone. | `01` |
-| O9 | App window style (iOS-style card or desktop-style window). Its width is decided (D50); the prototype uses a plain box (D48). | `05` |
-| O10 | **Unknown addresses.** Today they show GitHub's standard 404 page. Wanted later: send visitors back to the home page instead. May change when apps get their own addresses (`04`, `06`). | "When things go wrong" spec |
-| O13 | When a visitor comes back from a live project, does the site restart in its initial state (D11) or return to the project's app window? Ties into O1. | `04` |
-| O14 | Which comes first in the dock: the Resume app or the Blog folder? | `05` |
-| O15 | With zero posts, does the Blog folder still show? | `04` |
-| O16 | More projects than fit one screen, or more posts than fit the folder panel: scroll, pages, or a limit? | `04` |
-| O17 | What happens to an open Blog folder when the device is unlocked (rotation add-on, D45), switched (iPad add-on, D47), or the mode changes? | `04` |
-| O20 | Does each app need a permanent ID, for addresses (O1, O10) and coming back (O13)? | `04` |
-| O21 | What the Resume app's icon looks like. | `05` |
-| O22 | How a post's date is written. | `05` |
-| O23 | Maximum width of the full-screen layout on large tablets (D2). Is it the same value as the small-desktop-window maximum width (430px, D50), or separate? Found by trying the prototype's max-width slider on a real tablet (D48). | Prototype / `05` |
-| O24 | How does a visitor leave an app page in full-screen mode? (Ties into O1.) The prototype uses a plain close icon (X) as a stand-in (D48). | `04` |
+None at the moment.
 
-## Parked for later specs
+## Later (after the first release)
 
-- **`04` app behaviour:** app window vs app page (D20–D25), closing (D21), opening and closing the Blog folder, keyboard access to icons and the Blog folder, O1, O13, O15–O17, O20.
-- **`05` design system:** app window style (O9), stage background (D14), tablet full-screen max width (O23), matrix-rain screen animation (add-on, D45, D7), back-of-device logo (add-on, D45), lock toggle (add-on, D45) / switcher (add-on, D47) / app window components (contrast ≥ 4.5:1, tap targets ≥ 44px, focus ring, reduced motion), icon labels too long to fit (e.g. post titles), sentence vs title case for labels and buttons (e.g. the launch button, D44).
-- **`06` tech stack:** keeping the resume content and its PDF in step (D40). Starts from the test tool already chosen (D49).
-- **"When things go wrong" spec** (later, name agreed): unhappy paths such as unknown addresses (O10), broken links and failed loads.
-- **Testing:** check in-app browsers (LinkedIn, Instagram) by hand. This is a first-release gate, not a prototype gate (D48).
+- Real content for projects, the About text, the resume and posts (Riaz).
+- Dragging, resizing and maximising windows.
+- Android-specific styling (D9).
+- Checking the site inside LinkedIn and Instagram before sharing it there.
+
+---
 
 ## Changes to earlier decisions
 
 | Date | Was | Now | Why |
 | --- | --- | --- | --- |
-| 2026-12-04 | Framed mode needs ≥1024 wide and ≥700 tall, else full-screen | D3 (shrink to readable minimum) | Most laptop windows were losing the stage; apps now open in windows, so the device only needs readable icons |
-| 2026-12-04 | Rotate prompt for anyone in full-screen | D4 (phones/tablets only) | Desktop windows are wider than tall and would wrongly see it |
-| 2026-12-04 | "Touch-primary devices" decided by pointer type alone | D1 (touch main input, or iPad) | iPad + trackpad looks like a mouse; touchscreen laptops looked like tablets |
-| 2026-12-04 | Spin "freely in every direction" | D5 (spin and tilt only) | Roll needs its own gesture; removed to simplify |
+| 2026-12-04 | Framed mode needs ≥1024 wide and ≥700 tall, else full-screen | D3 (shrink to readable minimum) | Most laptop windows were losing the stage |
+| 2026-12-04 | Rotate prompt for anyone in full-screen | D4 (phones/tablets only) | Desktop windows are wider than tall |
+| 2026-12-04 | "Touch-primary devices" decided by pointer type alone | D1 (touch main input, or iPad) | iPad + trackpad looks like a mouse |
+| 2026-12-04 | Spin "freely in every direction" | D5 (spin and tilt only) | Roll needs its own gesture |
 | 2026-12-04 | Apps run inside the device's screen | D20–D22 | The phone screen was too small for content |
-| 2026-12-04 | No pinch/double-tap zoom, no rubber-band | D26 (block nothing) | Blocking zoom hurts low-vision visitors; iPhone Safari ignores it anyway |
-| 2026-12-06 | D20/D22 chose app window vs app page by device (desktop vs phone or tablet), while `01` chose by mode | D20, D22 reworded: by mode | A small desktop window in full-screen mode has no stage for a window to sit over |
-| 2026-12-06 | An app is "a project or post"; placeholder site had Projects and Blog category icons | D28 (projects on the grid, Resume app and Blog folder in the dock) | One screen is least confusing; projects visible with no clicks; the blog grows inside its folder |
-| 2026-12-06 | Glossary entries referenced decision IDs | D34 (meanings only) | The IDs were visual noise for Riaz |
-| 2026-12-06 | Process rules labelled P1–P6 here, clashing with P1–P4 in `patterns.md` | D29–D34 | One label, one meaning: D for decisions, P for patterns |
-| 2026-12-07 | Spec order written in CLAUDE.md, D29 and the Status table | D29 points to `docs/roadmap.md` | One home for the order; the roadmap holds milestones and status |
-| 2026-12-08 | Rotating the device (D5, D7, D16–D19) part of the first release | D45 (add-on, built later), D46 (build rules) | Rotation added complexity that slowed getting the site online; nothing else depends on it |
-| 2026-12-08 | Drawn iPad and device switcher (D6, D12) part of the first release; full-screen chose an iPhone or iPad layout by a 600 short side (D2) | D47 (drawn iPad and switcher are an add-on), D2 reworded (one responsive full-screen layout); D8, D10, D24, D42, D46 and O17 reworded to match; O4 kept open for the iPad add-on | Fewer moving parts to get online sooner; a second drawn device can return as an add-on like rotation |
-| 2026-12-08 | Maximum iPhone frame height ~900px was Proposed | D15 Decided | Riaz confirmed it while planning the prototype |
-| 2026-12-08 | Readable minimum, small-window max width and app window size were open (O2, O3, O9 size) | D50: 70%, 430px, 60% | Found by Riaz with the prototype's sliders |
+| 2026-12-04 | No pinch/double-tap zoom, no rubber-band | D26 (block nothing) | Blocking zoom hurts low-vision visitors |
+| 2026-12-06 | D20/D22 chose app window vs app page by device | D20, D22 reworded: by mode | A small desktop window had no stage |
+| 2026-12-06 | Placeholder site had Projects and Blog category icons | D28 | One screen is least confusing |
+| 2026-12-06 | Glossary entries referenced decision IDs | D34 | The IDs were visual noise for Riaz |
+| 2026-12-06 | Process rules labelled P1–P6 here, clashing with `patterns.md` | D29–D34 | One label, one meaning |
+| 2026-12-07 | Spec order written in three places | D29 points to `docs/roadmap.md` | One home for the order |
+| 2026-12-08 | Rotation part of the first release | D45, D46 | Complexity slowed getting online |
+| 2026-12-08 | Drawn iPad and switcher in the first release | D47, D2 reworded | Fewer moving parts |
+| 2026-12-08 | D15 Proposed | D15 Decided | Riaz confirmed it |
+| 2026-12-08 | Readable minimum, small-window max width, app window size open | D50 | Found with the prototype |
+| 2026-12-15 | A drawn iPhone on a stage (framed mode) and a full-screen mode, chosen by device type (D1–D4, D8, D10, D13–D15, D46, D48, D50) | D51 (desktop style like posthog.com), D52 (two views by size), D53–D55 | Riaz chose the posthog.com style; it reads as a professional desktop and drops the device drawing and its sizing rules |
+| 2026-12-15 | Rotation and iPad add-ons (D5–D7, D12, D16–D19, D45, D47) | Dropped with the drawn device (D51) | There is no device to rotate or switch |
+| 2026-12-15 | Back button and addresses undecided (O1, O20, O24); apps opened without addresses | D56, D60 | Cheap now with Astro, expensive later; Back no longer leaves the site |
+| 2026-12-15 | Stage inert while an app window is open (D24) | D54 (icons stay clickable; another icon replaces the window) | Matches posthog.com |
+| 2026-12-15 | Grid, dock and Blog folder (D27, D28) | D57, D58 (icon column; Blog window lists posts) | No dock or folders in the desktop style |
+| 2026-12-15 | Mode change with an app open resets to the home screen (D25) | D62 (same window stays open) | With addresses, the window is the page; nothing needs resetting |
+| 2026-12-15 | Open items O9, O10, O13–O17, O21–O23 | D54, D64, D61, D57, D58, D59, D68, D52 | Riaz approved Claude's defaults in one table to speed up the first release |
+| 2026-12-15 | Open items O4, O7, O17, O23 | Dropped | They only applied to the drawn device, iPad add-on, folder panel or tablet layout |
+| 2026-12-15 | In-app browser checks (LinkedIn, Instagram) a first-release gate | D63 (not part of the first release) | Riaz isn't sharing on social media yet |
+| 2026-12-15 | Every commit needs a separate go (D31) | D31 reworded, D73 (standing go inside the build flow) | Speed: Riaz handed the build over |
+| 2026-12-15 | `_config.yml` kept project notes off the live site (D33) | D70 (only the built site is published) | The site is now built by GitHub Actions; the Jekyll config no longer applies |
+
+## Superseded
+
+Kept for history. Do not build these. Retired specs: `docs/spec/retired/`.
+
+| ID | Was | Replaced by |
+| --- | --- | --- |
+| D1 | Phone or tablet vs desktop, by input type | D52 |
+| D2 | One full-screen layout with a tablet max width | D55 |
+| D3 | Small desktop windows shrink the device to a readable minimum | D52 |
+| D4 | Rotate prompt on phones and tablets held sideways | D52 (sideways phones get the phone view) |
+| D5, D7, D16–D19, D45 | Rotating the device (add-on) | Dropped (D51) |
+| D6, D12, D47 | Drawn iPad and device switcher (add-on) | Dropped (D51) |
+| D8 | Re-check the mode live | D52 |
+| D10 | Drawn devices: iPhone and iPad | D51 |
+| D13 | Devices always drawn tall | D51 |
+| D14 | Stage background blank | D53 |
+| D15 | Maximum iPhone frame height ~900px | D51 |
+| D20 | Framed mode: app window over the stage | D54 |
+| D22 | Full-screen mode: app page | D55 |
+| D24 | Stage inert while an app window is open | D54 |
+| D25 | Mode change resets to the home screen | D62 |
+| D27 | Posts open like any other app | D58 |
+| D28 | Grid, dock and Blog folder | D57 |
+| D33 | `_config.yml` exclusions | D70 |
+| D46 | Build rules for the rotation add-on | Dropped (D51) |
+| D48 | The prototype | Done; removed (D51) |
+| D50 | Prototype values: 70% readable minimum, 430px, 60% | 60% window width carried into D54; the rest dropped (D51) |

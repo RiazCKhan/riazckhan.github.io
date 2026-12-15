@@ -29,3 +29,7 @@ Before offering options, list what matters to the visitor and to Riaz. Include a
 ## P6 · Prove a test can fail
 Before trusting a new test, break the behaviour it checks (one change at a time) and confirm the test fails, then restore. A test that has never failed proves nothing.
 *From: "Tests were trusted without proving they could fail" (2026-12-08); made a rule directly by Riaz.*
+
+## P7 · Agree the first release before specifying features
+Before specifying a feature in depth, check it is part of the agreed first release (D63) and matches the reference design. Anything else goes to "After the first release" in `docs/roadmap.md` with one line, not a spec.
+*From: "A delight feature was scoped into the first release", "A second feature was scoped into the first release" (2026-12-08), "The spec process was too slow for the goal" (2026-12-15)*

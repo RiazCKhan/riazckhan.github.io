@@ -2,29 +2,44 @@
 
 The order of work and where each piece stands. Rows are worked top to bottom. Riaz can reorder, add or remove rows.
 
-_Updated 2026-12-08_
+_Updated 2026-12-15_
 
-| Milestone | Description | Status |
-| --- | --- | --- |
-| 00 Glossary | Shared vocabulary for every spec | Done (draft) |
-| 01 Viewports | Screen sizes, framed vs full-screen mode | Done (draft) |
-| 02 3D devices | Rotating the drawn device on the stage | Done (draft). Add-on, built after the first release |
-| 03 App model | What the apps are and what each one shows | Done (draft) |
-| Prototype | Rough, temporary build at `/prototype/` to test the decisions so far on real screens (`docs/spec/prototype.md`) | In progress: laptop values found (D50); tablet value (O23) and publishing still to do |
-| Prototype cleanup | Record the values found into the specs, then remove the prototype folder and its sliders | Not started |
-| 04 App behaviour | Opening, closing, Back, keyboard access | Not started |
-| 05 Design system | Look and feel: icons, type, colours | Not started |
-| 06 Tech stack | What the site is built with | Not started. Test tool already chosen (D49) |
-| When things go wrong | Errors and unknown addresses (O10) | Not started |
-| Overview | Summary spec, written last | Not started |
+## How each section is worked (D73)
 
-## Add-ons
+1. Write the section's spec file, on the section's branch.
+2. Build it, committing in sensible chunks.
+3. A fresh reviewer agent verifies it; every issue is fixed.
+4. Push, open a pull request, merge.
+5. Before the next section: a council (three fresh agents) checks for drift; fixes are committed, pushed and merged.
 
-Fully specified, but built after the first release.
+## Sections (first release)
 
-- **Rotating the device** (D45): spec `02`.
-- **Drawn iPad and device switcher** (D47): marked add-on in `01`, `02` and `03`.
+| # | Section | Branch | Spec | Description | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Docs reset | `chore/docs-reset` | `decisions.md`, `00`, `01`, `03` | Switch the docs to the desktop style (D51); retire the drawn-device specs | In progress |
+| 2 | Setup | `chore/astro-setup` | `06-tech-stack.md`, `05-design-system.md` | Astro + React islands, publish workflow, Playwright, colour and type tokens; archive the old teaser page; remove the prototype | Not started |
+| 3 | Desktop view | `feat/desktop-view` | `04-app-behaviour.md` | Top bar, icons, windows, addresses, Back, Esc, keyboard | Not started |
+| 4 | Phone view | `feat/phone-view` | `01` (phone view), `04` | Icon grid, full-screen windows, view switching | Not started |
+| 5 | Content | `feat/content` | `07-content.md` | Content files for About, Resume, Blog and projects, with placeholder text and test content | Not started |
+| 6 | Polish | `feat/polish` | `05-design-system.md` | Wallpaper, icons, motion, contrast and focus checks, speed budget | Not started |
+| 7 | Launch | `chore/launch` | `08-launch.md` | Live on GitHub Pages, final checks, README rewrite | Not started |
 
-## Small to-dos
+## Done
 
-- `README.md` still describes the old COMP213 course page. Rewrite it for the portfolio.
+| Milestone | Notes |
+| --- | --- |
+| 00 Glossary, 01 Viewports, 03 App model | First drafts for the drawn-device design; rewritten in section 1 |
+| Prototype | Found the 60% window width (D50, carried into D54). Removed in section 2 |
+
+## Retired
+
+Kept in `docs/spec/retired/` for history. Not built.
+
+- `02-3d-devices.md`: rotating the drawn device.
+- `prototype.md`: the prototype brief.
+
+## After the first release
+
+- Real content (Riaz).
+- Dragging, resizing and maximising windows.
+- Checking the site inside LinkedIn and Instagram before sharing it there.
