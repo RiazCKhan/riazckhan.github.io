@@ -4,85 +4,67 @@ Shared terms for all spec files. If a term is used in a spec, it means exactly w
 
 This file holds **meanings only**. Rules, values and open items live in `decisions.md`, and definitions here do not reference them (no D#, O# or P# IDs).
 
-## Who is visiting
+## Screens and views
 
 | Term | Meaning |
 | --- | --- |
-| **Host device** | The visitor's real device and browser (e.g. laptop Chrome, iPhone Safari). |
-| **Phone or tablet** | A host device the site treats as touch-first. |
-| **Desktop** | A host device the site treats as mouse-first. |
 | **Viewport** | The visible browser area, measured in CSS pixels (width × height). |
-| **Fine pointer** | A precise input: mouse or trackpad (CSS `pointer: fine`). |
-| **Coarse pointer** | A finger on a touchscreen (CSS `pointer: coarse`). |
-| **Safe area** | Parts of a real screen covered by hardware or system UI (notch, Dynamic Island, home indicator, rounded corners). |
-| **Dynamic viewport height (dvh)** | A CSS unit that follows the visible height as mobile browser toolbars (e.g. Safari's address bar) expand and collapse. |
+| **View** | How the site arranges itself for the viewport. There are exactly two: the **desktop view** and the **phone view**. |
+| **Desktop view** | The view that looks like a computer desktop: top bar, icons on a wallpaper, windows over it. |
+| **Phone view** | The view for small viewports: top bar, icons in a grid, windows filling the screen. |
+| **Desktop** | The area below the top bar that holds the wallpaper and the icons. |
+| **Wallpaper** | The background of the desktop. |
+| **Top bar** | The strip across the top of every page. |
+| **Icon** | A small picture with a label that opens an app. |
+| **Icon label** | The text under an icon. |
+| **Window** | The panel an app opens in. |
+| **Not found window** | The window shown for an address the site doesn't have. |
+| **Title bar** | The strip across the top of a window showing its title and the close icon. |
+| **Close icon** | The X in a window's title bar that closes it. |
+| **Responsive** | Rearranges to fit the space (e.g. more icons per row), instead of stretching. |
+| **Safe area** | Parts of a real phone screen covered by hardware or system UI (notch, Dynamic Island, home indicator, rounded corners). |
+| **Dynamic viewport height (dvh)** | A CSS unit that follows the visible height as mobile browser toolbars expand and collapse. |
+| **Portrait / Landscape** | Taller than wide / wider than tall. |
 
-## How the site presents itself
+## Addresses
 
 | Term | Meaning |
 | --- | --- |
-| **Mode** | How the site is presented. There are exactly two: **framed** and **full-screen**. |
-| **Framed mode** | The mode in which a drawn device sits on the stage and acts as the site's navigation. |
-| **Full-screen mode** | The site fills the viewport and behaves like a normal website. No drawn device, no stage. |
-| **Readable minimum** | The smallest size the drawn device may shrink to while its icon labels stay readable. |
-| **Layout** | How full-screen mode arranges the home screen. |
-| **Responsive** | Rearranges to fit the space (e.g. more icons per row), instead of stretching. |
-| **Stage** | The background area around the device in framed mode. Holds the device; with the iPad add-on, the device switcher; and, with the rotation add-on, the lock toggle. |
-| **Device** | The drawn hardware on the stage: an iPhone, or, with the iPad add-on, an iPad. |
-| **Device frame** | The drawn body of the device: bezel, edges, back. |
-| **Screen** | The live area on the front face of the device, where the home screen appears. |
-| **Home screen** | The grid, plus status bar and dock. |
-| **Icon** | A small picture on the home screen or in a folder panel that opens an app or a folder. |
-| **Icon label** | The text under an icon. |
-| **Status bar** | The strip across the top of the home screen showing time and signal, like an iPhone's. |
-| **Grid** | The main area of the home screen, arranged in rows of icons. |
-| **Dock** | The row of icons fixed at the bottom of the home screen. |
-| **Folder** | An icon that opens a small panel of more icons on the home screen, like an iPhone folder. A folder is not an app. |
-| **Folder panel** | The small panel of icons that a folder opens. |
-| **Blog folder** | The folder that holds the posts. |
-| **Post icon** | A post's icon inside the Blog folder's panel. |
-| **Device switcher** | With the iPad add-on, controls on the stage to change the device. |
-| **Initial state** | The state the site is in at the start of a visit. |
-| **Portrait / Landscape** | Taller than wide / wider than tall. |
-| **Rotate prompt** | A message asking the visitor to turn their device upright. |
+| **Address** | The part of the web address after the domain, such as `/resume/`. Each window has one. |
+| **App ID** | An app's or post's permanent short name, used in its address, such as `atlas` or `resume`. |
+| **History entry** | One step the browser's Back button can return to. |
 
 ## Apps
 
 | Term | Meaning |
 | --- | --- |
-| **App** | Anything that opens in an app window or app page: a project, a post or the Resume app. Defined in `03`. |
-| **Project** | One piece of work Riaz built. |
-| **Post** | One blog article. |
-| **App window** | Framed mode: the container an app opens in, over the stage. |
-| **App page** | Full-screen mode: the app opens in the view, like a normal web page. |
+| **App** | Anything that opens in a window from an icon: About, Resume, Blog or a project. A post also opens in a window, from the Blog app. |
+| **About app** | The app with a short introduction to Riaz. |
 | **Resume app** | The app that holds Riaz's resume and contact links. |
 | **Resume content** | Riaz's resume written out as text inside the Resume app (as opposed to the PDF file). |
+| **Blog app** | The app whose window lists the posts. |
+| **Post** | One blog article. |
+| **Post list** | The list of posts in the Blog app's window. |
+| **Project** | One piece of work Riaz built. |
 | **App Store project** | A project whose live project is an App Store page. |
 | **Website project** | A project whose live project is a website. |
-| **Optional part** | A part of a project's app that a project may leave out: source code link, screenshots or year. |
-| **Launch address** | The address the launch button links to. |
+| **Optional part** | A part of a project that it may leave out: source code link, screenshots or year. |
 | **Live project** | The real, public version of a project: its App Store page or its website. |
-| **Launch button** | The button in a project's app window or app page that opens the live project. |
+| **Launch button** | The button in a project's window that opens the live project. |
+| **Launch address** | The address the launch button links to. |
 | **Return link** | The "Return to portfolio" link on a website project, leading back to this site. |
+| **Placeholder content** | Made-up text (lorem ipsum) standing in until Riaz writes the real content. |
 
-## 3D devices (desktop only)
+## Building
 
 | Term | Meaning |
 | --- | --- |
-| **Front face** | The side of the device with the screen. |
-| **Back face** | The side opposite the screen. |
-| **Left edge / right edge** | The narrow sides, named as seen when the front faces the visitor. |
-| **Top edge / bottom edge** | The narrow ends. |
-| **Rotate** | Any turning of the device. Umbrella word for spin and tilt (two axes). |
-| **Spin** | Turning around the up-down line (Y axis), like a revolving door. |
-| **Tilt** | Tipping the top toward or away from the visitor (X axis), like nodding. |
-| **Roll** | Turning like a steering wheel (Z axis, through the screen). |
-| **Lock toggle** | The button on the stage that switches between locked and rotation mode. |
-| **Locked** | The state in which the device faces front and the home screen is usable. |
-| **Rotation mode** | The unlocked state, in which the visitor drags to rotate the device. |
-| **Inert** | A browser state that makes an area unclickable and unreachable by keyboard and screen readers. |
-| **Snap-back** | The animation that returns the device to face front when it is locked. |
-| **Renderer** | The technology that draws the device, such as CSS 3D or WebGL. |
+| **Astro** | The tool that builds the site's pages into plain HTML ahead of time. |
+| **Island** | An interactive part of a page that runs React in the browser. Everything else is plain HTML. |
+| **Build** | Turning the source files into the finished site that gets published. |
+| **Speed budget** | The most JavaScript a page may send, checked by a test. |
+| **Branch** | A separate line of work in git, merged into `main` when done. |
+| **Pull request (PR)** | A request on GitHub to merge a branch into `main`, keeping a record of the change. |
 
 ## Accessibility & motion
 
@@ -91,22 +73,26 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Reduced motion** | An operating-system setting asking sites to minimise animation (`prefers-reduced-motion`). |
 | **Focus ring** | The visible outline showing which control the keyboard is on. |
 | **Tap target** | The touchable area of a control. |
+| **Contrast ratio** | How different two colours are in brightness; higher is easier to read. |
 
 ## Specs, testing & process
 
 | Term | Meaning |
 | --- | --- |
-| **MVP** | The first release. Anything marked post-MVP, Phase 2 or add-on is out of scope for it. |
-| **Add-on** | A feature that is fully specified but built after the first release. |
-| **Prototype** | A rough, temporary build used to test decisions on real screens before the real build. |
+| **MVP** | The first release. |
+| **Section** | One division of the build work, with its own spec file and branch. |
 | **Decisions log** | `decisions.md`. The source of truth for every decision. |
-| **Manual check (MC)** | A check done by a person instead of an automated test, used when automation can't reach the result. |
-| **Test content** | The fixed, made-up projects and posts that acceptance checks run against. |
 | **Acceptance check (AC)** | A single pass/fail test of one result, with a fixed viewport, input type and expected result. |
-| **Test matrix** | The fixed list of viewport sizes and input types every AC is checked against. Lives in `01`. |
-| **Main agent** | The agent that builds, with full context of all specs. |
+| **Manual check (MC)** | A check done by a person instead of an automated test. |
+| **Test matrix** | The fixed list of viewport sizes and input types the checks run at. Lives in `01`. |
+| **Visible** | In a check: on screen and not hidden. |
+| **Absent** | In a check: not in the page at all. |
+| **Links to** | In a check: the element's link address (`href`) is exactly the value given; the link is not followed. |
+| **Test content** | The fixed, made-up projects and posts that acceptance checks run against. |
+| **Main builder** | The agent that builds, with full context of all specs. |
 | **Reviewer agent** | A fresh-context agent that checks the work against the specs. |
-| **Verifier agent** | An agent that runs the automated ACs (e.g. Playwright) across the test matrix. |
-| **Council** | A small group of models, each reviewing with a different lens. |
+| **Verifier agent** | An agent that runs the automated checks. |
+| **Council** | Three fresh-context agents, each reviewing with a different lens. |
+| **Drift** | When docs, specs or scope stop matching each other or what was decided. |
 | **Friction log** | `docs/process/friction-log.md`. Short notes on anything that slowed us down. |
 | **Pattern** | A rule we follow from now on, promoted from the friction log. Lives in `docs/process/patterns.md`. |

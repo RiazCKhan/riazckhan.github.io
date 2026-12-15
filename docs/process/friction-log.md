@@ -5,7 +5,7 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 **How to use it**
 
 - Add an entry whenever something causes friction. Keep it to 4 lines.
-- At the end of each spec or feature, review the log (5 minutes):
+- At the end of each section, review the log (5 minutes):
   - Has anything happened **twice**? Promote it to `patterns.md` and mark the entries "→ P#".
   - Anything no longer relevant? Mark it "Closed".
 
@@ -115,16 +115,22 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: three specs were written with device rotation (spin, tilt, lock toggle, matrix rain) in the first release. Planning the prototype showed it added a lot of complexity and pulled away from the main goal of getting something online.
 - Why: features were specified before asking which ones the first release actually needs; nothing had been tried on a real screen yet.
 - What we changed: rotation became an add-on (D45), with build rules to keep it easy to add later (D46), and two checks in `01` proving the first release is flat. A prototype comes before more specs.
-- Status: Open (repeated below, candidate for a pattern)
+- Status: → P7
 
 ### 2026-12-08 · A second feature was scoped into the first release, then rescoped
 - What happened: the drawn iPad, the device switcher and a separate iPad layout for real tablets were all specified for the first release. Planning showed they added moving parts without being needed to get online, so the drawn iPad and switcher became an add-on (D47) and tablets now share one full-screen layout (D2 reworded).
 - Why: same as the rotation entry above: features were specified before asking which ones the first release actually needs.
 - What we changed: the iPad content is kept and marked add-on; a check in `01` proves the first release has no switcher; the roadmap now lists add-ons.
-- Status: Open (second time, candidate for a pattern; pending Riaz)
+- Status: → P7
 
 ### 2026-12-08 · Tests were trusted without proving they could fail
 - What happened: the prototype's laptop tests were reported as passing before anyone checked they could fail. Riaz asked whether they were "useless"; a check found one that would quietly skip instead of failing.
 - Why: tests were written and run against working code only.
 - What we changed: broke the prototype 19 ways, one at a time; every break was caught. Riaz made it a rule.
 - Status: → P6
+
+### 2026-12-15 · The spec process was too slow for the goal
+- What happened: after three specs and a prototype, nothing real was online. Riaz said the pace was "defeating the purpose" of building a portfolio, then switched the design to the posthog.com desktop style, which retired most of the drawn-device work.
+- Why: every open item was asked one at a time, and features were specified in depth before a reference design was agreed. This is the third time scope was set before asking what the first release needs (see the two 2026-12-08 entries).
+- What we changed: the MVP was defined first; Claude proposed defaults for every open item in one table for Riaz to approve at once; the work is split into sections with a standing go to commit, push and merge (D73).
+- Status: → P7
