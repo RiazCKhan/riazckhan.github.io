@@ -148,7 +148,7 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 
 ## Related
 
-- `decisions.md`: D35–D44, D56–D61, D65, D66, D75.
+- `decisions.md`: D35–D44, D56–D61, D65, D66, D75, D78.
 - `01-viewports.md`: views, test matrix.
 - `04-app-behaviour.md`: opening and closing windows, addresses, Back, keyboard.
 - `05-design-system.md`: icons, labels, dates, window style.

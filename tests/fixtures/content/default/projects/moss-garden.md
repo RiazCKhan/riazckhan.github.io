@@ -2,7 +2,7 @@
 name: Moss
 order: 3
 summary: Test project with no optional parts.
-icon: ../icons/moss.svg
+icon: ../images/moss.svg
 launch: { kind: website, url: "https://moss.example.com/" }
 tools: [Astro]
 ---

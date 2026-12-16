@@ -11,7 +11,7 @@ const { Content } = await render(post);
 <Desktop title={post.data.title} app="blog">
   <article class="prose">
     <p><a href="/blog/" data-testid="all-posts-link">All posts</a></p>
-    <h2 class="post-title" data-testid="post-title" aria-hidden="true">{post.data.title}</h2>
+    <h2 data-testid="post-title" aria-hidden="true">{post.data.title}</h2>
     <p class="meta" data-testid="post-date">{formatDate(post.data.date)}</p>
     <div data-testid="post-text"><Content /></div>
   </article>

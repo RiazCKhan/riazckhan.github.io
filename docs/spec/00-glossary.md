@@ -69,6 +69,8 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Launch button** | The button in a project's window that opens the live project. |
 | **Launch address** | The address the launch button links to. |
 | **Return link** | The "Return to portfolio" link on a website project, leading back to this site. |
+| **Header** | The fields at the top of a content file, between two `---` lines (also called frontmatter). |
+| **Alt text** | The text that stands in for an image for screen readers and when it can't load. |
 | **Placeholder content** | Made-up text (lorem ipsum) standing in until Riaz writes the real content. |
 
 ## Building
@@ -79,6 +81,8 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Island** | An interactive part of a page that runs a framework such as React in the browser. |
 | **Build** | Turning the source files into the finished site that gets published. |
 | **Test build** | A build made with test content instead of the real content. The **default test build** uses the test content in `03`; the **zero-posts build** is the same without posts (and without the resume's LinkedIn and email); the **many-icons build** adds 12 more projects (`04`). |
+| **Content check** | `scripts/check-content.mjs`: before a build, checks what the content format can't (body text present, unique `order`). |
+| **Built-site check** | `scripts/check-built.mjs`: after a build, stops it if a page has more than one top-level heading (`07`). |
 | **Trial build** | A small throwaway build that tries an approach before choosing it. |
 | **Token** | A named design value (a colour, size or duration) set once in `tokens.css` and used everywhere. |
 | **Speed budget** | The most JavaScript a page may send, checked by a test. |

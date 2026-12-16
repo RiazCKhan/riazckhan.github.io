@@ -2,7 +2,7 @@
 
 Riaz Khan's portfolio: a desktop-style site with a top bar, icons on a wallpaper, and windows for About, Resume, Blog and projects. Every window has its own address, and the browser's Back button moves between them. Phones get the same apps as an icon grid, with windows filling the screen below the top bar.
 
-Live at **https://riazckhan.github.io** (GitHub Pages).
+It will be live at **https://riazckhan.github.io** (GitHub Pages) once it launches; until then that address shows the old placeholder page.
 
 ## Stack
 
@@ -24,7 +24,7 @@ npm test           # builds the test sites and runs the Playwright checks
 
 ## Add or change content
 
-Everything is Markdown in `src/content/`: `about.md`, `resume.md`, `projects/<id>.md`, `posts/<id>.md`, plus images in `src/content/images/`. The file name is the page's address. The fields and rules are in [`docs/spec/07-content.md`](docs/spec/07-content.md). Run `npm run build` to check your changes: it stops with a message if something is wrong.
+Everything is Markdown in `src/content/`: `about.md`, `resume.md`, `projects/<id>.md`, `posts/<id>.md`, plus images in `src/content/images/`. A project's or post's file name is its address (`/projects/<id>/`, `/blog/<id>/`). The fields and rules are in [`docs/spec/07-content.md`](docs/spec/07-content.md). Run `npm run build` to check your changes: it stops with a message if something is wrong.
 
 ## Docs
 

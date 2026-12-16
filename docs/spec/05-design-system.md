@@ -76,14 +76,14 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 - **Links:** `--color-accent`, underlined.
 - **Focus ring:** 2px solid `--color-accent`, 2px offset, on every focusable element when focused by keyboard (`:focus-visible`).
 - **Wallpaper (section 6):** `--color-bg` with a faint, still pattern of green code characters, under 6% opacity, drawn as a single small SVG repeated by CSS. No animation, no image download over 4 KB.
-- **Icons (section 6):** About, Resume (a document) and Blog are line icons drawn as inline SVG in `--color-accent`. Projects use their own image; dummy placeholder images until Riaz supplies real ones (D68).
+- **Icons (built in section 3):** About, Resume (a document) and Blog are line icons drawn as inline SVG in `--color-accent`. Projects use their own image; dummy placeholder images until Riaz supplies real ones (D68).
 
 ## Motion (D68)
 
 - A window appears with opacity 0 → 1 and scale 0.98 → 1 over **150ms**, `ease-out`.
 - With reduced motion, the window appears at once (no transition).
 - While a phone window opens, the icons behind it stay visible for the same 150ms, then hide (D77, `01`). With reduced motion they hide at once.
-- Nothing else animates.
+- Nothing else animates. The router's own page cross-fade (the browser's view-transition default) is switched off (section 6).
 
 ## Acceptance checks
 
@@ -105,6 +105,6 @@ Sizes from the test matrix in `01`. These run in section 6, except AC-05.9 and .
 
 ## Related
 
-- `decisions.md`: D54, D55, D67, D68, D74.
+- `decisions.md`: D54, D55, D67, D68, D74, D77.
 - `01-viewports.md`: sizes, safe-area custom properties.
 - `06-tech-stack.md`: where the token file lives.

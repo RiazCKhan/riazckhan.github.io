@@ -28,7 +28,8 @@ Packages beyond these need Riaz's go (D73).
 | `src/content.config.ts` | The content format (below). |
 | `public/` | Files served as-is, such as `resume.pdf`. |
 | `tests/e2e/` | Playwright checks. |
-| `tests/fixtures/content/default/` | Test content (`03`). One post date is unquoted on purpose, so both date styles stay tested. |
+| `scripts/` | The content check, the built-site check, the proof check, and the test-content generator. |
+| `tests/fixtures/content/default/` | Test content (`03`); its images are in `images/`, as in the real content. One post date is unquoted on purpose, so both date styles stay tested. |
 | `tests/.generated/` | The zero-posts and many-icons content, generated from the default content before each test run by `scripts/make-fixtures.mjs` (git-ignored). |
 | `archive/under-construction/` | The old teaser page (D72). Not built or published. |
 | `docs/` | Specs and process notes. Not built or published. |
@@ -37,7 +38,7 @@ Packages beyond these need Riaz's go (D73).
 
 Each content file's name is its permanent ID (D60): `src/content/projects/moss-garden.md` has the ID `moss-garden` and the address `/projects/moss-garden/`. Renaming a file changes its address, so don't.
 
-| Collection | Files | Fields (frontmatter) | Body |
+| Collection | Files | Fields (header) | Body |
 | --- | --- | --- | --- |
 | projects | `projects/<id>.md` | `name`, `order` (1 = first, D41), `summary`, `icon` (image path, e.g. `../images/<id>.png`), `launch: { kind: app-store \| website, url }` (D44), `tools` (list); optional `source` (URL), `screenshots` (list of `{ src, alt }`, `07`), `year` | The write-up |
 | posts | `posts/<id>.md` | `title`, `date` (`YYYY-MM-DD`, with or without quotes; a plain date with no time zone) | The post text |
@@ -60,6 +61,7 @@ The build checks every file against this format and stops with an error if a req
 | `npm run build:test-zero` | Generates and builds the zero-posts set into `dist-test-zero/`. |
 | `npm run build:test-many` | Generates and builds the many-icons set into `dist-test-many/`. |
 | `npm run check:content` | Runs the content script on its own (body text and `order` only; fields are checked by the build). |
+| `npm run check:proofs` | Checks that every check listed in a spec has a row in a "proven to fail" table (P10). Runs in CI on every pull request. |
 | `npm test` | Builds the three test sets fresh, serves them (ports 4401, 4402 and 4403, never reusing a running server), and runs every Playwright check in Chromium and WebKit. Both the builds and the browsers use the `America/Los_Angeles` time zone, so a date shown a day off is caught. |
 
 ## Publishing (D70)
@@ -77,11 +79,11 @@ A trial build compared approaches. **Astro's built-in client router (`<ClientRou
 - The router adds no history entry for the address it is already on, and drops the state it was given. So closing About at `/`, and opening About from the bare desktop, first add the entry themselves (`history.pushState` with the closed mark or none, in the router's state format), then call `navigate(…, { history: 'replace' })` to swap the page in. The router's private index isn't advanced, so its next entry reuses the same index; this only affects the back/forward direction it reports and its per-entry scroll memory, which nothing uses. This writes the router's private state format, so any Astro upgrade must pass AC-04.42, .43, .53 and .57 before it is merged.
 - Tested in Chromium and WebKit: load `/` → open Resume → close → Back → Forward → reload → Back → close → open About. Every step showed the right window and address.
 - Cost: about **7 KB** of JavaScript (compressed) for the router and the close script.
-- The router saves scroll positions in the browser's session storage (per tab, wiped when it closes). Riaz allowed this one use (D11, O26).
+- The router saves scroll positions in the browser's session storage (per tab, wiped when it closes). Riaz allowed this one use (D11).
 
 ## React
 
-**No React in the first release** (D69, O25). The trial build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it. Its Astro integration is switched off in `astro.config.mjs` until then, so the unused React runtime isn't published.
+**No React in the first release** (D69). The trial build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it. Its Astro integration is switched off in `astro.config.mjs` until then, so the unused React runtime isn't published.
 
 ## Checks in this section, and how each was proven to fail (P6)
 

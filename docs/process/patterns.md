@@ -41,3 +41,11 @@ A check covers each way its state is reached: a direct load and a move through t
 ## P9 · Search everywhere after a change
 After changing a value, name or rule, search `docs/`, `src/` and `tests/` for every way the old one is written, in the same commit; a fresh agent confirms before saying "none left".
 *From: "A narrow search missed leftovers" (2026-12-06), "A spec value changed but the code didn't" (2026-12-15)*
+
+## P10 · Every check has a proof
+Before a section's pull request merges, list every check ID in the specs (including test titles built in loops) and confirm each has a row in a P6 table. A missing row blocks the merge; `npm run check:proofs` does this in CI.
+*From: "Some checks had no recorded proof", "Proof rows were still missing after the last audit" (2026-12-16)*
+
+## P11 · Check the result, not a text copy
+When a check guards what a tool produces, check the real output (built pages, real workflow steps), not a text pattern over the source.
+*From: "A text-pattern check missed most of what it guarded", "A workflow check matched a comment" (2026-12-16)*

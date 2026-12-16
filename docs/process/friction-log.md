@@ -175,10 +175,22 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: the fourth council found 19 checks from sections 3 and 4 with no row in a P6 table. Proving them now, one (AC-01.3, the view stays `phone` after turning a phone) passed while broken: it read the view before the page had reacted to the resize, and a waiting check is satisfied by the old value when the expected value doesn't change.
 - Why: proofs were run per change, not checked off against the full list of checks.
 - What we changed: proved all 19; the resize helper now waits for the new size and two frames; the reviewer checks every new AC has a P6 row before merging.
-- Status: Open (first time)
+- Status: → P10
 
 ### 2026-12-16 · A text-pattern check missed most of what it guarded
 - What happened: the content check rejected `# ` headings with a pattern on the Markdown text. The reviewer found five other ways Markdown makes a top-level heading that it let through (an `===` underline, indents, tabs, quotes), and code-block cases it wrongly rejected. The same review found `06` still listing the old checks, a miss of P9.
 - Why: the check imitated the Markdown parser instead of checking its result.
 - What we changed: the rule now runs on the built pages (count of `<h1>`), which sees exactly what Markdown produced. When a check guards a tool's output, check the output, not a copy of the tool's rules.
-- Status: Open (first time)
+- Status: → P11
+
+### 2026-12-16 · A workflow check matched a comment
+- What happened: AC-07.8 (CI builds the real content) first searched the workflow file's text, so a commented-out step still passed it; its fix then also matched `npm run build:test`. Both were found by P6 proofs and the reviewer.
+- Why: a text search over the source stood in for "a real step runs this command".
+- What we changed: the check matches only real step lines running exactly `npm run build`.
+- Status: → P11 (second time: see "A text-pattern check missed most of what it guarded")
+
+### 2026-12-16 · Proof rows were still missing after the last audit
+- What happened: the fifth council found 22 more checks from sections 2–4 with no P6 row, after the fourth council had found 19. Earlier audits had matched checks to rows by eye, and loop-built test titles hid some IDs.
+- Why: no step lists every check and its proof before merging.
+- What we changed: proved all 22; P10 makes the full list a merge step.
+- Status: → P10 (second time: see "Some checks had no recorded proof")
