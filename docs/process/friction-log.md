@@ -158,3 +158,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: the desktop Back checks never closed the window shown at `/`.
 - What we changed: closing at `/` adds the entry the same way About from the bare desktop does; AC-04.57 covers it at S9 and AC-04.53 at S2.
 - Status: Open (first time)
+
+### 2026-12-16 · Router-swapped elements skip CSS transitions
+- What happened: the icons were meant to hide 150ms after a phone window opens, using a delayed `visibility` transition. It worked on a direct load, but after an icon tap the router re-inserted the persisted icons and the transition never ran, so they vanished at once. The reviewer found it with a frame-by-frame probe; no check covered the router path.
+- Why: transitions need a "before" style, which a re-inserted element doesn't have. Checks only loaded the page directly.
+- What we changed: an animation instead of a transition (animations run on inserted elements), and AC-01.42 checks the icons at the moment a router-opened window arrives. If direction-based animations are added later, note the router's index can repeat after a same-address entry (`06`).
+- Status: Open (first time)

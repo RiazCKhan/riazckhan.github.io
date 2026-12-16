@@ -85,7 +85,7 @@ test.describe('S9 view change with a window open', () => {
     await resize(page, 'S13'); await expect(apps(page)).toHaveCount(0);
     await resize(page, 'S9'); await expect(apps(page)).toHaveCount(1);
   });
-  test('AC-01.39b · S9 → S13 → S9 after a swap · data-view follows the viewport', async ({ page }) => {
+  test('AC-01.41 · S9, swap, resize to S13 · data-view follows the viewport', async ({ page }) => {
     // The router replaces <html>'s attributes on every swap; the value must survive it.
     await page.goto('/'); await icon(page, 'resume').click(); await expect(title(page)).toHaveText('Resume');
     expect(await view(page)).toBe('desktop');
@@ -99,7 +99,7 @@ test.describe('S13 view change with a window open', () => {
     await expect(page.locator('html')).toHaveAttribute('data-view', 'desktop');
     await expect(win(page)).toBeVisible();
   });
-  test('AC-01.1b · S13, open a window through the router · data-view is still phone', async ({ page }) => {
+  test('AC-01.40 · S13, open a window through the router · data-view is still phone', async ({ page }) => {
     await page.goto('/'); await page.getByTestId('window-close').click(); await expect(win(page)).toHaveCount(0);
     await icon(page, 'resume').click(); await expect(title(page)).toHaveText('Resume');
     expect(await view(page)).toBe('phone');
@@ -161,6 +161,20 @@ test.describe('S2 touch', () => {
   });
   test('AC-01.37 · icons are not in the accessibility tree', async ({ page }) => {
     await page.goto('/resume/'); await settled(page);
+    await expect(apps(page)).toHaveCount(0);
+  });
+  test('AC-01.42 · tap an icon · icons stay visible during the opening, then leave', async ({ page }) => {
+    await bareDesktop(page);
+    // Record the icons' visibility the moment the window arrives, inside the page (no round-trip delay).
+    await page.evaluate(() => {
+      new MutationObserver((_, obs) => {
+        if (!document.querySelector('.window')) return;
+        (window as any).__seen = getComputedStyle(document.querySelector('.icons')!).visibility;
+        obs.disconnect();
+      }).observe(document.body, { childList: true, subtree: true });
+    });
+    await icon(page, 'resume').tap(); await expect(title(page)).toHaveText('Resume');
+    expect(await page.evaluate(() => (window as any).__seen)).toBe('visible');
     await expect(apps(page)).toHaveCount(0);
   });
   test('AC-01.38 · after closing, every icon can take focus again', async ({ page }) => {
@@ -231,6 +245,7 @@ test.describe('S2 touch', () => {
     await page.goto('/no-such-address/'); await settled(page);
     await expect(title(page)).toHaveText('Not found');
     near((await win(page).boundingBox())!.width, 390);
+    await expect(apps(page)).toHaveCount(0);
   });
 
   // 05 at S2

@@ -1,6 +1,6 @@
 # 01 · Viewports & views
 
-Status: Draft, rewritten 2026-12-15 for the desktop style (D51) · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
+Status: Draft, rewritten 2026-12-15 for the desktop style (D51); desktop view built in section 3, phone view in section 4 · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
 
 ## Summary
 
@@ -90,6 +90,8 @@ Checks wait for the window's 150ms animation to finish before measuring it. Resi
 - [ ] AC-01.3 · S2, touch, resize to S4 without reloading · `data-view` stays `phone`.
 - [ ] AC-01.4 · S17, mouse, resize to S16 without reloading · `data-view` changes from `desktop` to `phone`.
 - [ ] AC-01.5 · S16, mouse, resize to S17 without reloading · `data-view` changes from `phone` to `desktop`.
+- [ ] AC-01.40 · S13, load `/`, close, click the Resume icon · `data-view` is still `phone` after the router's swap.
+- [ ] AC-01.41 · S9, load `/`, click the Resume icon, resize to S13 · `data-view` changes to `phone` (the listener survives the swap).
 
 **Desktop view** · the window checks load `/resume/`
 - [ ] AC-01.6 · S6–S12, S14, S17 · `top-bar`'s top edge is at 0.
@@ -119,6 +121,7 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 - [ ] AC-01.36 · S2, load `/resume/` · calling `focus()` on each `icon` leaves it without focus (they can't be reached with Tab). Checked by script, because WebKit's phone emulation never moves Tab to links, so a Tab check would pass without proving anything.
 - [ ] AC-01.37 · S2, load `/resume/` · the "Apps" navigation is not in the accessibility tree (Playwright's `getByRole`).
 - [ ] AC-01.38 · S2, load `/resume/`, close the window · calling `focus()` on each `icon` gives it focus.
+- [ ] AC-01.42 · S2, load `/`, close, tap the Resume icon · at the moment the window arrives, `icons` is still visible (it hides after the opening); once Resume is open, the "Apps" navigation is not in the accessibility tree.
 - [ ] AC-01.39 · S9, load `/resume/`, resize to S13 · the "Apps" navigation is not in the accessibility tree; resize back to S9 · it is.
 
 **View change with a window open (D62)**
@@ -146,7 +149,9 @@ Section 4. Each change was made alone, the matching checks run in Chromium and W
 | Check | Broken by |
 | --- | --- |
 | AC-01.1 | Always writing `desktop` to `data-view` |
-| AC-01.1b (S13: still `phone` after a router swap) | Not setting `data-view` on the incoming page |
+| AC-01.40 | Not setting `data-view` on the incoming page |
+| AC-01.41 | Setting `data-view` only once, with no listener for view changes |
+| AC-01.42 | Hiding the icons with a delayed transition (hides at once after a router swap); never hiding them |
 | AC-01.2, .4, .5 | Removing the listener for view changes |
 | AC-01.12 | A 90%-wide phone window |
 | AC-01.13, .32 | 6px of padding below or above the phone window |

@@ -66,7 +66,10 @@ const { title, app, id, tabTitle } = Astro.props;
   }
 
   // The router never adds a history entry for the address it is already on (and drops the state it was
-  // given), so add one in its own format (index + 1), then let it swap the page in place (D56).
+  // given), so add one with the right address and state, then let it swap the page in place (D56).
+  // The router's own index counter can't be advanced from here, so its next entry reuses this index:
+  // the transition direction (back/forward) and per-entry scroll memory may be off. Nothing uses either
+  // today (no direction-based animation; the page never scrolls).
   function goSameAddress(href: string, state: object, info?: object) {
     const st = history.state ?? {};
     history.pushState({ ...state, index: (st.index ?? 0) + 1, sequence: st.sequence, scrollX: 0, scrollY: 0 }, '', href);

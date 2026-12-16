@@ -155,7 +155,7 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 - [ ] AC-04.53 · load `/`, close, tap the Resume icon, press Back · `window` is absent; press Forward · `window-title` reads "Resume".
 - [ ] AC-04.54 · load `/resume/`, press Esc · the Resume icon has focus (the icons are usable again the moment the window closes, D77).
 - [ ] AC-04.55 · load `/blog/`, tap the first `post-link`, then tap `all-posts-link` · `window-title` reads "Blog".
-- [ ] AC-04.56 · load `/no-such-address/` · `window-title` reads "Not found" and `window` fills the width of the viewport.
+- [ ] AC-04.56 · load `/no-such-address/` · `window-title` reads "Not found", `window` fills the width of the viewport, and the "Apps" navigation is not in the accessibility tree (D77).
 
 **Manual checks**
 - [ ] MC-04.1 · Riaz uses the site with only the keyboard on a Mac (Safari and Chrome): every icon and window can be reached, opened and closed.
@@ -163,7 +163,7 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 
 ## How each check was proven to fail (P6)
 
-Each change was made alone, the matching check run in Chromium, then the change undone. Every one failed as it should.
+Each change was made alone, the matching check run in Chromium (from section 4, in Chromium and WebKit), then the change undone. Every one failed as it should.
 
 | Check | Broken by |
 | --- | --- |
@@ -211,7 +211,7 @@ Each change was made alone, the matching check run in Chromium, then the change 
 | AC-03.11, AC-04.50, .51 (S2) | Letting the empty window area catch taps on the icons |
 | AC-04.53, .57 | Closing About at `/` without its own history entry |
 | AC-04.54, AC-01.38 | Hiding the icons whether a window is open or not |
-| AC-04.56, AC-01.12 | A 90%-wide phone window |
+| AC-04.56, AC-01.12 | A 90%-wide phone window; AC-04.56 also by leaving the icons visible behind the window |
 | AC-05.10 | 40px-tall icons |
 | AC-05.11 | A 40px close button |
 
