@@ -80,7 +80,7 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 - **Links:** `--color-accent`, underlined.
 - **Focus ring:** 2px solid `--color-accent`, 2px offset, on every focusable element when focused by keyboard (`:focus-visible`).
 - **Wallpaper (section 6):** `--color-bg` with a faint, still pattern of code characters in `--color-accent` at `--wallpaper-opacity`, drawn as a small SVG written into the CSS (no extra download, under 4 KB) and repeated. It sits on a layer behind the icons and windows, below the top bar. No animation.
-- **Code blocks (section 6):** the code highlighter's `css-variables` theme, with its colours set from the tokens: background `--color-bg`, text `--color-text`, comments and punctuation `--color-text-muted`, keywords, functions, constants and links `--color-accent`.
+- **Code blocks (section 6):** the code highlighter's `css-variables` theme, with its colours set from the tokens: background `--color-bg`, text `--color-text`, comments and punctuation `--color-text-muted`, keywords, functions, constants and links `--color-accent`. Code blocks have `--space-3` padding, `--radius-small` corners and `--font-mono` at `--size-small`.
 - **Favicon (section 6, D79):** "RK" drawn as accent-green strokes on a `--color-raised` rounded square. Files in `public/`: `favicon.svg`, `favicon.ico` (32px) and `apple-touch-icon.png` (180px), linked from `Base.astro`. The PNG and ICO are made once from the SVG by `scripts/make-favicons.mjs` and committed.
 - **Icons (built in section 3):** About, Resume (a document) and Blog are line icons drawn as inline SVG in `--color-accent`. Projects use their own image; dummy placeholder images until Riaz supplies real ones (D68).
 
@@ -106,17 +106,41 @@ Sizes from the test matrix in `01`. Default test build. These run in section 6, 
 - [ ] AC-05.9 · S9, load `/` · no request is made for a font file (`.woff`, `.woff2`, `.ttf`, `.otf`). *Runs in section 2.*
 - [ ] AC-05.10 · S2 · every `icon`'s height is at least 44px.
 - [ ] AC-05.11 · S2, load `/resume/` · `window-close`'s width and height are each at least 44px.
-- [ ] AC-05.12 · S9 · every `icon-label` is at most 2 lines tall (height ≤ 2 × its computed line height + 1px).
+- [ ] AC-05.12 · many-icons build, S9 · every `icon-label` is at most 2 lines tall (the long label needs more unclamped) (height ≤ 2 × its computed line height + 1px).
 - [ ] AC-05.13 · S9 · `--color-bg` on `html` computes to `#0B0F0C`. *Runs in section 2.*
 - [ ] AC-05.14 · S9, load `/`, close, click the Resume icon · while the window opens, no running animation belongs to a view-transition pseudo-element (only the window's runs).
-- [ ] AC-05.15 · S9 · the wallpaper layer's background image is an inline SVG (`data:image/svg+xml`) under 4 KB.
+- [ ] AC-05.15 · S9 · the wallpaper layer's pattern (`mask-image`) is an inline SVG (`data:image/svg+xml`) under 4 KB.
 - [ ] AC-05.16 · S9 · `--wallpaper-opacity` is above 0 and under 0.06, and the wallpaper layer's computed opacity equals it.
 - [ ] AC-05.17 · S9, load `/`, close · every `icon-label`'s colour against `--color-bg` blended with `--color-accent` at `--wallpaper-opacity` is at least 4.5:1 (the worst spot of the wallpaper).
 - [ ] AC-05.18 · S9, load the newest post · every coloured piece of text in its code block has at least 4.5:1 contrast against the code block's background.
 - [ ] AC-05.19 · S9 · the `theme-color` meta tag equals `--color-bg` (the one value not read from a token, `05` summary).
 - [ ] AC-05.20 · S9, load `/` · the page links an SVG icon (`rel="icon"`, `type="image/svg+xml"`) and an `apple-touch-icon`, and both answer 200.
 - [ ] AC-05.21 · S9 · `/favicon.ico` answers 200 with an image.
+- [ ] AC-05.23 · S9, load `/`, close · a 600 × 400 screenshot of the empty desktop right of the icons has more than 500 pixels that differ from `--color-bg` (the pattern really draws; AC-05.15 and .16 only read the CSS).
 - [ ] AC-05.22 · every `.astro` and `.css` file in `src/` outside `tokens.css` · no colour literal (`#rgb`, `#rrggbb`, `rgb(`) and no `border-radius` or `box-shadow` with a pixel value; each uses a token.
+
+## How each check was proven to fail (P6)
+
+Section 6. Each change was made alone, the matching check run in Chromium and WebKit, then the change undone. Every one failed as it should. AC-05.9 and .13 are proven in `06`; AC-05.10 and .11 in `04`.
+
+| Check | Broken by |
+| --- | --- |
+| AC-05.1 | Window title in `--color-border` |
+| AC-05.2, .3 | Post text in `--color-border`; dates in `--color-border` |
+| AC-05.4 | Launch button text in `--color-text` |
+| AC-05.5, .6 | A 1px focus ring; a focus ring in `--color-border` |
+| AC-05.7, .8 | No window animation; no reduced-motion rule |
+| AC-05.12 | Clamping labels at 4 lines (this check first ran on labels too short to wrap, so it could never fail; it now uses the many-icons build's long label) |
+| AC-05.14 | Removing the rule that switches off the router's cross-fade |
+| AC-05.15 | Loading the pattern from an outside file |
+| AC-05.16 | `--wallpaper-opacity` at 0.1 |
+| AC-05.17 | Icon labels in `--color-border` |
+| AC-05.18 | Code comments in `--color-border` |
+| AC-05.19 | `theme-color` set to `#000000` |
+| AC-05.20 | Linking a missing home-screen icon |
+| AC-05.21 | Building the test sites without `favicon.ico` |
+| AC-05.22 | A pixel shadow in a component; a colour literal in a component |
+| AC-05.23 | The original bug: an unescaped `</>` in the pattern, which makes the SVG invalid |
 
 ## Related
 

@@ -194,3 +194,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: no step lists every check and its proof before merging.
 - What we changed: proved all 22; P10 makes the full list a merge step.
 - Status: → P10 (second time: see "Some checks had no recorded proof")
+
+### 2026-12-16 · The wallpaper passed its checks without drawing
+- What happened: the wallpaper's checks read its CSS (an inline SVG, the right opacity) and passed, but nothing showed: one pattern character, `</>`, made the SVG invalid, and browsers drop an invalid image without an error. A screenshot showed plain background.
+- Why: the checks read the CSS that asks for the pattern, not the pixels it produces. This is P11 again.
+- What we changed: fixed the escape; AC-05.23 counts real screenshot pixels that differ from the background. For anything visual, at least one check looks at the rendered result.
+- Status: → P11 (applied)

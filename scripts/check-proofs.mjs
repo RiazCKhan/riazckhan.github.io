@@ -26,7 +26,8 @@ for (const text of specs) {
 }
 
 // Checks planned for a later section are listed in specs but not yet built.
-const planned = new Set(['AC-05.1', 'AC-05.2', 'AC-05.3', 'AC-05.4', 'AC-05.5', 'AC-05.6', 'AC-05.7', 'AC-05.8', 'AC-05.12']);
+// Add an ID here only while its section is being built; none are planned now.
+const planned = new Set([]);
 const missing = [...listed].filter((id) => !proven.has(id) && !planned.has(id));
 if (missing.length) {
   console.error(`Checks with no proof row (P10):\n- ${missing.join('\n- ')}`);
