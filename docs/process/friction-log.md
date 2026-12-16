@@ -134,3 +134,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: every open item was asked one at a time, and features were specified in depth before a reference design was agreed. This is the third time scope was set before asking what the first release needs (see the two 2026-12-08 entries).
 - What we changed: the MVP was defined first; Claude proposed defaults for every open item in one table for Riaz to approve at once; the work is split into sections with a standing go to commit, push and merge (D73).
 - Status: → P7
+
+### 2026-12-15 · A test build was trusted without checking every rule
+- What happened: the router test build checked addresses, Back and reload, and the router was chosen. The section reviewer then found the router writes to session storage, which breaks the "nothing stored" rule (D11).
+- Why: the test build checked only the behaviour being compared, not every decision the choice touches.
+- What we changed: opened O26 for Riaz; when testing a tool or library, check it against every decision it touches (storage, size, accessibility), not just the feature.
+- Status: Open (first time)

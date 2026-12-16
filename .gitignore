@@ -9,3 +9,6 @@ dist/
 dist-test/
 dist-test-zero/
 .astro/
+
+# Local secrets (never commit)
+.env*

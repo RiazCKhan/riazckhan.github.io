@@ -28,7 +28,7 @@ Packages beyond these need Riaz's go (D73).
 | `src/content.config.ts` | The content format (below). |
 | `public/` | Files served as-is, such as `resume.pdf`. |
 | `tests/e2e/` | Playwright checks. |
-| `tests/fixtures/content/default/` | Test content (`03`). |
+| `tests/fixtures/content/default/` | Test content (`03`). One post date is unquoted on purpose, so both date styles stay tested. |
 | `tests/fixtures/content/zero-posts/` | The zero-posts build: same as default, no posts. |
 | `archive/under-construction/` | The old teaser page (D72). Not built or published. |
 | `docs/` | Specs and process notes. Not built or published. |
@@ -40,11 +40,11 @@ Each content file's name is its permanent ID (D60): `src/content/projects/moss-g
 | Collection | Files | Fields (frontmatter) | Body |
 | --- | --- | --- | --- |
 | projects | `projects/<id>.md` | `name`, `order` (1 = first, D41), `summary`, `icon` (image path), `launch: { kind: app-store \| website, url }` (D44), `tools` (list); optional `source` (URL), `screenshots` (list of image paths), `year` | The write-up |
-| posts | `posts/<id>.md` | `title`, `date` (`YYYY-MM-DD`, a plain date with no time zone) | The post text |
+| posts | `posts/<id>.md` | `title`, `date` (`YYYY-MM-DD`, with or without quotes; a plain date with no time zone) | The post text |
 | about | `about.md` | `title: About` | The About text |
 | resume | `resume.md` | `pdf`, `github`, `linkedin`, `email` (D40) | The resume content |
 
-The build checks every file against this format and stops with an error if a required field is missing or wrong.
+The build checks every file against this format and stops with an error if a required field is missing or wrong. A small script (`scripts/check-content.mjs`, run before every build) also stops it if a project, post, About or resume file has no body text, or two projects share the same `order`.
 
 **Which content is built:** the `CONTENT_DIR` setting picks the folder. Unset, it's `src/content`. The test builds set it to a fixtures folder. Each content set keeps its own cache, so builds never mix.
 
@@ -56,7 +56,8 @@ The build checks every file against this format and stops with an error if a req
 | `npm run build` | Builds the real site into `dist/`. |
 | `npm run build:test` | Builds with the test content into `dist-test/`. |
 | `npm run build:test-zero` | Builds the zero-posts set into `dist-test-zero/`. |
-| `npm test` | Builds both test sets, serves them (ports 4321 and 4322), and runs every Playwright check in Chromium and WebKit, in the `America/Los_Angeles` time zone. |
+| `npm run check:content` | Runs the content script on its own. |
+| `npm test` | Builds both test sets fresh, serves them (ports 4401 and 4402, never reusing a running server), and runs every Playwright check in Chromium and WebKit, in the `America/Los_Angeles` time zone. |
 
 ## Publishing (D70)
 
@@ -72,6 +73,7 @@ A short test build compared approaches. **Astro's built-in client router (`<Clie
 - Closing a window calls the router's `navigate('/', { state: { closed: true }, info: { closed: true } })`. Before the swap, a listener removes the About window from the incoming page when `info.closed` is set (a close), or when `history.state.closed` is set on a Back or Forward. A full reload ignores the closed mark, so `/` shows About again (D56).
 - Tested in Chromium and WebKit: load `/` → open Resume → close → Back → Forward → reload → Back → close → open About. Every step showed the right window and address.
 - Cost: about **7 KB** of JavaScript (compressed) for the router and the close script.
+- **Problem found in review:** the router saves scroll positions in the browser's session storage on every navigation, which breaks D11 (nothing stored). To decide (O26).
 
 ## React
 

@@ -5,7 +5,12 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const base = process.env.CONTENT_DIR ?? 'src/content';
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD');
+// A date may be written with or without quotes. Unquoted, YAML reads it as midnight UTC,
+// so it is turned back into the same YYYY-MM-DD text in UTC.
+const isoDate = z.union([
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD'),
+  z.date().transform((d) => d.toISOString().slice(0, 10)),
+]);
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: `${base}/projects` }),

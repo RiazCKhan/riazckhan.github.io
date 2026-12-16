@@ -4,7 +4,7 @@ Status: Draft · Decisions live in `decisions.md` (this file applies them) · Ow
 
 ## Summary
 
-The look of the site: muted cyberpunk, dark and green, professional (D67). Everything here is a **token**: a named value in one CSS file (`src/styles/tokens.css`) that every component uses, so the look can be changed in one place.
+The look of the site: muted cyberpunk, dark and green, professional (D67). Everything here is a **token**: a named value in one CSS file (`src/styles/tokens.css`) that every component uses, so the look can be changed in one place. One exception: the `theme-color` meta tag in `Base.astro` repeats `--color-bg`, because meta tags can't read CSS.
 
 ## Colours (D67)
 
@@ -63,6 +63,7 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 | `--radius-window` | 10px | Desktop window corners (phone-view windows are square) |
 | `--radius-icon` | 12px | Icon picture corners |
 | `--tap-min` | 44px | Smallest tap target (D68) |
+| `--motion-window` | 150ms | Window appear time (D68) |
 
 ## Components
 
@@ -97,7 +98,7 @@ Sizes from the test matrix in `01`. These run in section 6 except where noted.
 - [ ] AC-05.10 · S2 · every `icon`'s height is at least 44px.
 - [ ] AC-05.11 · S2, load `/resume/` · `window-close`'s width and height are each at least 44px.
 - [ ] AC-05.12 · S9 · every `icon-label` is at most 2 lines tall (height ≤ 2 × its computed line height + 1px).
-- [ ] AC-05.13 · S9 · the page loads `tokens.css` once and `--color-bg` on `html` computes to `#0B0F0C`. *Runs in section 2.*
+- [ ] AC-05.13 · S9 · `--color-bg` on `html` computes to `#0B0F0C`. *Runs in section 2.*
 
 ## Related
 
