@@ -13,6 +13,19 @@ const { title } = Astro.props;
     <meta name="theme-color" content="#0B0F0C" />
     <meta name="description" content="Riaz Khan: portfolio, resume and blog." />
     <title>{title === 'Riaz Khan' ? title : `${title} · Riaz Khan`}</title>
+    <script is:inline>
+      // 01: data-view mirrors the layout's media query, for tests and scripts. The router replaces <html>'s
+      // attributes on every swap, so it is also set on the incoming page and whenever the query changes.
+      (() => {
+        const q = matchMedia('(width < 768px), (height < 500px)');
+        const set = (d) => { d.documentElement.dataset.view = q.matches ? 'phone' : 'desktop'; };
+        set(document);
+        if (window.__view) return;
+        window.__view = true;
+        q.addEventListener('change', () => set(document));
+        document.addEventListener('astro:before-swap', (e) => set(e.newDocument));
+      })();
+    </script>
     <slot name="head" />
   </head>
   <body>

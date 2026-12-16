@@ -41,6 +41,11 @@ const { title, app, id, tabTitle } = Astro.props;
     width: var(--w);
     margin-left: max(var(--window-gap), calc((100vw - var(--w)) / 2 - (100vw - 100%)));
   }
+  /* Phone view (D55, 01): the window covers the icon grid, from the top bar to the viewport's bottom. */
+  @media (width < 768px), (height < 500px) {
+    .window-area { position: absolute; inset: 0; padding: 0; pointer-events: none; }
+    .window-area > :global(.window) { width: 100%; margin: 0; pointer-events: auto; }
+  }
 </style>
 
 <script>
@@ -60,11 +65,24 @@ const { title, app, id, tabTitle } = Astro.props;
     );
   }
 
+  // The router never adds a history entry for the address it is already on (and drops the state it was
+  // given), so add one with the right address and state, then let it swap the page in place (D56).
+  // The router's own index counter can't be advanced from here, so its next entry reuses this index:
+  // the transition direction (back/forward) and per-entry scroll memory may be off. Nothing uses either
+  // today (no direction-based animation; the page never scrolls).
+  function goSameAddress(href: string, state: object, info?: object) {
+    const st = history.state ?? {};
+    history.pushState({ ...state, index: (st.index ?? 0) + 1, sequence: st.sequence, scrollX: 0, scrollY: 0 }, '', href);
+    navigate(href, { history: 'replace', info });
+  }
+
   function closeWindow() {
     const w = win();
     if (!w) return;
-    // D56: the bare desktop at "/", marked closed in the history state.
-    navigate('/', { state: { closed: true }, info: { closed: true, app: w.dataset.app ?? 'none', id: w.dataset.id } });
+    // D56: the bare desktop at "/", marked closed in the history state, as a new history entry.
+    const info = { closed: true, app: w.dataset.app ?? 'none', id: w.dataset.id };
+    if (new URL('/', location.href).href === location.href) goSameAddress('/', { closed: true }, info);
+    else navigate('/', { state: { closed: true }, info });
   }
 
   // Remove the About window from the incoming "/" page when this is a close, or Back/Forward to a closed entry.
@@ -104,12 +122,9 @@ const { title, app, id, tabTitle } = Astro.props;
       e.preventDefault();
       document.querySelector<HTMLElement>('[data-testid="window-title"]')?.focus();
     } else if (samePage) {
-      // About from the bare desktop (same address "/"). The router never adds an entry for the address
-      // it is already on, so add one in its own format (index + 1), then let it swap About in (D56).
+      // About from the bare desktop (same address "/"): a new history entry, with About swapped in (D56).
       e.preventDefault();
-      const st = history.state ?? {};
-      history.pushState({ index: (st.index ?? 0) + 1, sequence: st.sequence, scrollX: 0, scrollY: 0 }, '', icon.href);
-      navigate(icon.href, { history: 'replace' });
+      goSameAddress(icon.href, {});
     }
   });
 

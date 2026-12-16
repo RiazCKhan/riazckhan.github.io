@@ -1,6 +1,6 @@
 # 01 · Viewports & views
 
-Status: Draft, rewritten 2026-12-15 for the desktop style (D51) · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
+Status: Draft, rewritten 2026-12-15 for the desktop style (D51); desktop view built in section 3, phone view in section 4 · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
 
 ## Summary
 
@@ -26,6 +26,7 @@ The site looks like a computer desktop (D51). Large viewports get the **desktop 
 
 - Top bar, icon grid and windows that fill the space below the top bar: D55.
 - Dynamic viewport height, `viewport-fit=cover` and safe areas: D74.
+- While a window is open, the icons behind it can't be reached with Tab or by screen readers (D77).
 
 **How it is built** (so the phone view works before any script runs, and survives the router):
 - The layout switches with a CSS media query, `(width < 768px), (height < 500px)` (D52). Nothing in the layout reads `data-view`.
@@ -33,6 +34,7 @@ The site looks like a computer desktop (D51). Large viewports get the **desktop 
 - The icon grid replaces the desktop's icon column: normal (horizontal) writing, rows of 88px cells, centred, with 16px side padding (`--icon-area-pad`), rows `--icon-cell-height` tall, and it scrolls vertically if the icons don't fit (D59).
 - The window is placed over the icon grid (not beside it), from the top bar's bottom edge to the viewport's bottom edge, full width, with square corners, no outline and no shadow. Its desktop width, margin and gaps don't apply.
 - Safe areas are **padding inside** the top bar, the title bar and the window body (`--safe-*`), never margins, so the window still spans the full width and height. The top bar grows by the top safe area: its height is `--top-bar-height` plus `--safe-top`.
+- While a window is open, the icon grid is hidden (`visibility: hidden`, chosen in CSS with `:has()`, so it needs no script and follows the view live, D62). Hidden elements leave the Tab order and the accessibility tree (D77). It hides only after the window's 150ms opening, so the wallpaper never shows through, and shows again at once when the window closes.
 - The space below the top bar is set with fixed positioning to the viewport's edges, which follows the visible height the same way dvh does (D74).
 
 ## Everywhere
@@ -76,7 +78,7 @@ Input: **Touch** = Playwright `hasTouch: true, isMobile: true`. **Mouse** = defa
 
 ## Acceptance checks
 
-Selectors: the page root (`<html>`) carries `data-view="desktop|phone"`. Elements use `data-testid`: `top-bar`, `desktop`, `icons`, `window`, `window-title`, `window-close`.
+Selectors: the page root (`<html>`) carries `data-view="desktop|phone"`. Elements use `data-testid`: `top-bar`, `desktop`, `icons`, `window`, `window-title`, `window-close`, `window-body` (the window's scrolling content area).
 
 Each check names its sizes; the input is the one the matrix gives each size. Icon clicks, keyboard, addresses and Back are checked in `04`.
 
@@ -88,6 +90,8 @@ Checks wait for the window's 150ms animation to finish before measuring it. Resi
 - [ ] AC-01.3 · S2, touch, resize to S4 without reloading · `data-view` stays `phone`.
 - [ ] AC-01.4 · S17, mouse, resize to S16 without reloading · `data-view` changes from `desktop` to `phone`.
 - [ ] AC-01.5 · S16, mouse, resize to S17 without reloading · `data-view` changes from `phone` to `desktop`.
+- [ ] AC-01.40 · S13, load `/`, close, click the Resume icon · `data-view` is still `phone` after the router's swap.
+- [ ] AC-01.41 · S9, load `/`, click the Resume icon, resize to S13 · `data-view` changes to `phone` (the listener survives the swap).
 
 **Desktop view** · the window checks load `/resume/`
 - [ ] AC-01.6 · S6–S12, S14, S17 · `top-bar`'s top edge is at 0.
@@ -111,7 +115,14 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 - [ ] AC-01.17 · S4 · the first row of `icons` holds 6 icons.
 - [ ] AC-01.33 · S18 · the first row of `icons` holds 4 icons.
 - [ ] AC-01.34 · S2 · neighbouring icons in the first row are 88px apart (±1), so the grid doesn't stretch.
-- [ ] AC-01.35 · many-icons build, S1 · the last `icon` can be scrolled into view inside `icons`.
+- [ ] AC-01.35 · many-icons build, S1 · `icons` overflows and is a scroll box (computed `overflow-y` is `auto` or `scroll`), and the last `icon` can be scrolled into view inside it.
+
+**Icons behind a phone window (D77)**
+- [ ] AC-01.36 · S2, load `/resume/` · calling `focus()` on each `icon` leaves it without focus (they can't be reached with Tab). Checked by script, because WebKit's phone emulation never moves Tab to links, so a Tab check would pass without proving anything.
+- [ ] AC-01.37 · S2, load `/resume/` · the "Apps" navigation is not in the accessibility tree (Playwright's `getByRole`).
+- [ ] AC-01.38 · S2, load `/resume/`, close the window · calling `focus()` on each `icon` gives it focus.
+- [ ] AC-01.42 · S2, load `/`, close, tap the Resume icon · at the moment the window arrives, `icons` is still visible (it hides after the opening); once Resume is open, the "Apps" navigation is not in the accessibility tree.
+- [ ] AC-01.39 · S9, load `/resume/`, resize to S13 · the "Apps" navigation is not in the accessibility tree; resize back to S9 · it is.
 
 **View change with a window open (D62)**
 - [ ] AC-01.18 · S9, mouse, resize to S13 · `window` is visible.
@@ -126,14 +137,42 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 - [ ] AC-01.25 · S2 · `body`'s computed `touch-action` is `auto` and `overscroll-behavior` is `auto`.
 - [ ] AC-01.26 · All sizes (S1–S18), on `/` and on `/resume/` · `document.documentElement.scrollWidth <= clientWidth`.
 - [ ] AC-01.27 · All sizes (S1–S18) · `html` and `body` computed `overflow-x` are not `hidden` (so AC-01.26 can't be passed by hiding overflow).
-- [ ] AC-01.28 · S1, load the newest post (test content, `03`, which includes a long unbroken address, a code block and a table) · every rendered element inside `window` has a right edge at most the viewport width. Not counted: elements that aren't displayed, and the contents of a code block or table, which scroll sideways inside their own box.
+- [ ] AC-01.28 · S1, load the newest post (test content, `03`, which includes a long unbroken address, a code block and a table) · every rendered element inside `window` has a right edge at most the viewport width. Not counted: elements that aren't displayed, and the contents of a code block or table, which scroll sideways inside their own box. Also, `window-body` doesn't scroll sideways (`scrollWidth <= clientWidth`).
 
 **Nothing remembered (D11)**
 - [ ] AC-01.29 · S9, open and close a window, then reload · `localStorage` and cookies are empty, and `sessionStorage` holds only the router's keys (starting `astro:`), as D11 allows.
 
+## How each check was proven to fail (P6)
+
+Section 4. Each change was made alone, the matching checks run in Chromium and WebKit, then the change undone. Every one failed as it should. Desktop-view checks are proven in `04`.
+
+| Check | Broken by |
+| --- | --- |
+| AC-01.1 | Always writing `desktop` to `data-view` |
+| AC-01.40 | Not setting `data-view` on the incoming page |
+| AC-01.41 | Setting `data-view` only once, with no listener for view changes |
+| AC-01.42 | Hiding the icons with a delayed transition (hides at once after a router swap); never hiding them |
+| AC-01.2, .4, .5 | Removing the listener for view changes |
+| AC-01.12 | A 90%-wide phone window |
+| AC-01.13, .32 | 6px of padding below or above the phone window |
+| AC-01.14 | 80px cells |
+| AC-01.15, .33 | 100px cells |
+| AC-01.16, .17 | 140px cells |
+| AC-01.34 | Spreading the cells across the row |
+| AC-01.35 | An icon grid that can't be scrolled (`overflow: hidden`) |
+| AC-01.36, .37, .39 | Leaving the icons visible behind the window |
+| AC-01.38 | Hiding the icons whether a window is open or not |
+| AC-01.23 | Dropping the top safe area from the top bar |
+| AC-01.25 | `touch-action: none` on `body` |
+| AC-01.26 | A 2000px-wide element in the page |
+| AC-01.27 | `overflow-x: hidden` on `body` |
+| AC-01.28 | Removing the table scroll box; removing `overflow-wrap`; a code block that doesn't scroll |
+
+The 03 and 04 checks at S2, and AC-05.10/.11, are proven in `04`.
+
 ## Related
 
-- `decisions.md`: D11, D26, D51–D55, D59, D62, D74, D75.
+- `decisions.md`: D11, D26, D51–D55, D59, D62, D74, D75, D77.
 - `03-app-model.md`: which icons and windows exist.
 - `04-app-behaviour.md`: opening, closing, addresses and Back.
 - `05-design-system.md`: colours, type, icon size, focus rings.

@@ -72,6 +72,7 @@ A trial build compared approaches. **Astro's built-in client router (`<ClientRou
 
 - Clicking an icon fetches the next page and swaps it in. The top bar and icons are kept with `transition:persist`, so it never reloads.
 - Closing a window calls the router's `navigate('/', { state: { closed: true }, info: { closed: true } })`. Before the swap, a listener removes the About window from the incoming page when `info.closed` is set (a close), or when `history.state.closed` is set on a Back or Forward. A full reload ignores the closed mark, so `/` shows About again (D56).
+- The router adds no history entry for the address it is already on, and drops the state it was given. So closing About at `/`, and opening About from the bare desktop, first add the entry themselves (`history.pushState` with the closed mark or none, in the router's state format), then call `navigate(…, { history: 'replace' })` to swap the page in. The router's private index isn't advanced, so its next entry reuses the same index; this only affects the back/forward direction it reports and its per-entry scroll memory, which nothing uses.
 - Tested in Chromium and WebKit: load `/` → open Resume → close → Back → Forward → reload → Back → close → open About. Every step showed the right window and address.
 - Cost: about **7 KB** of JavaScript (compressed) for the router and the close script.
 - The router saves scroll positions in the browser's session storage (per tab, wiped when it closes). Riaz allowed this one use (D11, O26).

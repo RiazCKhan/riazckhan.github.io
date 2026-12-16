@@ -27,4 +27,26 @@ const hasPosts = (await getPosts()).length > 0;
     overflow: hidden;
   }
   .icons > :global(.icon) { writing-mode: horizontal-tb; height: var(--icon-cell-height); }
+
+  /* Phone view (D55, 01): a centred grid of 88px cells, as many per row as fit, scrolling down (D59).
+     auto-fit collapses empty tracks, so a short row of icons stays centred instead of stretching. */
+  @media (width < 768px), (height < 500px) {
+    .icons {
+      flex: 1; writing-mode: horizontal-tb;
+      display: grid; grid-template-columns: repeat(auto-fit, var(--icon-cell));
+      grid-auto-rows: var(--icon-cell-height); justify-content: center; align-content: start;
+      padding: var(--icon-area-pad) calc(var(--icon-area-pad) + var(--safe-right))
+        calc(var(--icon-area-pad) + var(--safe-bottom)) calc(var(--icon-area-pad) + var(--safe-left));
+      overflow: hidden auto;
+    }
+    /* D77: the open window covers the icons, so take them out of the Tab order and the accessibility
+       tree. Hide only after the window's opening animation; show again at once when it closes.
+       An animation, not a transition: the router re-inserts the persisted icons on every swap, which
+       loses the style a transition starts from, so a transition would hide them at once. */
+    :global(html:has(.window)) .icons { visibility: hidden; animation: icons-linger var(--motion-window) step-end; }
+  }
+  @keyframes icons-linger { from { visibility: visible; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html:has(.window)) .icons { animation: none; }
+  }
 </style>

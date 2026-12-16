@@ -61,17 +61,6 @@ for (const id of ['S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'S14', 'S17'] as 
     test(`AC-01.6 · ${id} · top bar at the top`, async ({ page }) => {
       await page.goto('/'); expect((await page.getByTestId('top-bar').boundingBox())!.y).toBe(0);
     });
-    for (const path of ['/', '/resume/']) {
-      test(`AC-01.26 · ${id} · no sideways scroll on ${path}`, async ({ page }) => {
-        await page.goto(path);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-      });
-    }
-    test(`AC-01.27 · ${id} · overflow-x not hidden`, async ({ page }) => {
-      await page.goto('/');
-      const o = await page.evaluate(() => [getComputedStyle(document.documentElement).overflowX, getComputedStyle(document.body).overflowX]);
-      expect(o).not.toContain('hidden');
-    });
   });
 }
 

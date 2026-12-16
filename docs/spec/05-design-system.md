@@ -1,6 +1,6 @@
 # 05 · Design system
 
-Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 2 (tokens) and section 6 (polish)
+Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 2 (tokens), section 4 (phone window, AC-05.10/.11) and section 6 (polish)
 
 ## Summary
 
