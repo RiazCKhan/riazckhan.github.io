@@ -1,5 +1,5 @@
-// Content checks the schema can't do (06): every file needs body text (D38, D39, D40, D65),
-// and no two projects may share an `order` (D41). Exits with an error so the build stops.
+// Content checks the schema can't do (06, 07): every file needs body text (D38, D39, D40, D65),
+// and no two projects may share an `order` (D41). Headings are checked after the build (check-built.mjs, 07). Exits with an error so the build stops.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 

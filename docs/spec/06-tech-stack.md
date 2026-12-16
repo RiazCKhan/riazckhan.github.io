@@ -39,12 +39,14 @@ Each content file's name is its permanent ID (D60): `src/content/projects/moss-g
 
 | Collection | Files | Fields (frontmatter) | Body |
 | --- | --- | --- | --- |
-| projects | `projects/<id>.md` | `name`, `order` (1 = first, D41), `summary`, `icon` (image path), `launch: { kind: app-store \| website, url }` (D44), `tools` (list); optional `source` (URL), `screenshots` (list of image paths), `year` | The write-up |
+| projects | `projects/<id>.md` | `name`, `order` (1 = first, D41), `summary`, `icon` (image path, e.g. `../images/<id>.png`), `launch: { kind: app-store \| website, url }` (D44), `tools` (list); optional `source` (URL), `screenshots` (list of `{ src, alt }`, `07`), `year` | The write-up |
 | posts | `posts/<id>.md` | `title`, `date` (`YYYY-MM-DD`, with or without quotes; a plain date with no time zone) | The post text |
 | about | `about.md` | `title: About` | The About text |
-| resume | `resume.md` | `pdf`, `github`, `linkedin`, `email` (D40) | The resume content |
+| resume | `resume.md` | `pdf`, `github`; optional `linkedin`, `email` (D40, D78) | The resume content |
 
-The build checks every file against this format and stops with an error if a required field is missing or wrong. A small script (`scripts/check-content.mjs`, run before every build) also stops it if a project, post, About or resume file has no body text, or two projects share the same `order`.
+Images live in `src/content/images/`. How Riaz adds content: `07`.
+
+The build checks every file against this format and stops with an error if a required field is missing or wrong. A small script (`scripts/check-content.mjs`, run before every build) also stops it if a project, post, About or resume file has no body text, or two projects share the same `order`. After every build, `scripts/check-built.mjs` stops it if a page has more than one top-level heading (content headings start at `##`, `07`).
 
 **Which content is built:** the `CONTENT_DIR` setting picks the folder. Unset, it's `src/content`. The test builds set it to a fixtures folder. Each content set keeps its own cache, so builds never mix.
 
@@ -53,11 +55,11 @@ The build checks every file against this format and stops with an error if a req
 | Command | Does |
 | --- | --- |
 | `npm run dev` | Local preview with live reload. |
-| `npm run build` | Builds the real site into `dist/`. |
+| `npm run build` | Checks the content, builds the real site into `dist/`, then checks the built pages. |
 | `npm run build:test` | Builds with the test content into `dist-test/`. |
 | `npm run build:test-zero` | Generates and builds the zero-posts set into `dist-test-zero/`. |
 | `npm run build:test-many` | Generates and builds the many-icons set into `dist-test-many/`. |
-| `npm run check:content` | Runs the content script on its own. |
+| `npm run check:content` | Runs the content script on its own (body text and `order` only; fields are checked by the build). |
 | `npm test` | Builds the three test sets fresh, serves them (ports 4401, 4402 and 4403, never reusing a running server), and runs every Playwright check in Chromium and WebKit. Both the builds and the browsers use the `America/Los_Angeles` time zone, so a date shown a day off is caught. |
 
 ## Publishing (D70)
@@ -96,6 +98,6 @@ A check that the zero-posts build is served was dropped: breaking it went unnoti
 
 ## Related
 
-- `decisions.md`: D11, D26, D40, D41, D44, D49, D56, D60, D64, D66, D69–D74.
+- `decisions.md`: D11, D26, D40, D41, D44, D49, D56, D60, D64, D66, D69–D74, D78.
 - `05-design-system.md`: tokens.
 - `03-app-model.md`: test content.

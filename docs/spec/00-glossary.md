@@ -78,7 +78,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Astro** | The tool that builds the site's pages into plain HTML ahead of time. |
 | **Island** | An interactive part of a page that runs a framework such as React in the browser. |
 | **Build** | Turning the source files into the finished site that gets published. |
-| **Test build** | A build made with test content instead of the real content. The **default test build** uses the test content in `03`; the **zero-posts build** is the same without posts; the **many-icons build** adds 12 more projects (`04`). |
+| **Test build** | A build made with test content instead of the real content. The **default test build** uses the test content in `03`; the **zero-posts build** is the same without posts (and without the resume's LinkedIn and email); the **many-icons build** adds 12 more projects (`04`). |
 | **Trial build** | A small throwaway build that tries an approach before choosing it. |
 | **Token** | A named design value (a colour, size or duration) set once in `tokens.css` and used everywhere. |
 | **Speed budget** | The most JavaScript a page may send, checked by a test. |

@@ -9,12 +9,12 @@
   "scripts": {
     "dev": "astro dev",
     "check:content": "node scripts/check-content.mjs",
-    "build": "node scripts/check-content.mjs && astro build",
+    "build": "node scripts/check-content.mjs && astro build && node scripts/check-built.mjs dist",
     "preview": "astro preview",
-    "build:test": "CONTENT_DIR=tests/fixtures/content/default node scripts/check-content.mjs && CONTENT_DIR=tests/fixtures/content/default astro build --outDir dist-test",
-    "build:test-zero": "node scripts/make-fixtures.mjs zero-posts && CONTENT_DIR=tests/.generated/zero-posts node scripts/check-content.mjs && CONTENT_DIR=tests/.generated/zero-posts astro build --outDir dist-test-zero",
+    "build:test": "CONTENT_DIR=tests/fixtures/content/default node scripts/check-content.mjs && CONTENT_DIR=tests/fixtures/content/default astro build --outDir dist-test && node scripts/check-built.mjs dist-test",
+    "build:test-zero": "node scripts/make-fixtures.mjs zero-posts && CONTENT_DIR=tests/.generated/zero-posts node scripts/check-content.mjs && CONTENT_DIR=tests/.generated/zero-posts astro build --outDir dist-test-zero && node scripts/check-built.mjs dist-test-zero",
     "test": "playwright test",
-    "build:test-many": "node scripts/make-fixtures.mjs many-icons && CONTENT_DIR=tests/.generated/many-icons node scripts/check-content.mjs && CONTENT_DIR=tests/.generated/many-icons astro build --outDir dist-test-many"
+    "build:test-many": "node scripts/make-fixtures.mjs many-icons && CONTENT_DIR=tests/.generated/many-icons node scripts/check-content.mjs && CONTENT_DIR=tests/.generated/many-icons astro build --outDir dist-test-many && node scripts/check-built.mjs dist-test-many"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

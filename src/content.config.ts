@@ -26,7 +26,7 @@ const projects = defineCollection({
       }),
       tools: z.array(z.string()).min(1),
       source: z.string().url().optional(),
-      screenshots: z.array(image()).min(1).optional(),
+      screenshots: z.array(z.object({ src: image(), alt: z.string().min(1) })).min(1).optional(),
       year: z.number().int().optional(),
     }),
 });
@@ -46,8 +46,8 @@ const resume = defineCollection({
   schema: z.object({
     pdf: z.string().endsWith('.pdf'),
     github: z.string().startsWith('https://github.com/'),
-    linkedin: z.string().startsWith('https://www.linkedin.com/'),
-    email: z.string().email(),
+    linkedin: z.string().startsWith('https://www.linkedin.com/').optional(), // D78: left out until set
+    email: z.string().email().optional(),
   }),
 });
 
