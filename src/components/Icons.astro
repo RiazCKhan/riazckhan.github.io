@@ -16,14 +16,15 @@ const hasPosts = (await getPosts()).length > 0;
 
 <style>
   /* Desktop view (D53): a column down the left that wraps into more columns (D59). */
+  /* Vertical writing mode makes a wrapping flex row run top to bottom, so the area grows a column
+     at a time and re-measures on resize (a column-flow grid doesn't resize in Chromium). */
   .icons {
     flex: none; align-self: stretch;
-    display: grid; grid-auto-flow: column;
-    grid-template-rows: repeat(auto-fill, var(--icon-cell-height));
-    grid-auto-columns: var(--icon-cell);
-    align-content: start;
+    writing-mode: vertical-lr;
+    display: flex; flex-wrap: wrap; align-content: flex-start;
     padding: var(--icon-area-pad);
     padding-left: calc(var(--icon-area-pad) + var(--safe-left));
     overflow: hidden;
   }
+  .icons > :global(.icon) { writing-mode: horizontal-tb; height: var(--icon-cell-height); }
 </style>

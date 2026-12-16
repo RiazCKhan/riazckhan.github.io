@@ -46,8 +46,10 @@ const { title, app, id, tabTitle } = Astro.props;
 <script>
   import { navigate } from 'astro:transitions/client';
 
-  // Where focus goes after the next page swap (D76).
-  let focusAfterSwap: { kind: 'window' } | { kind: 'icon'; app: string; id?: string } | null = null;
+  // Where focus goes after a swap (D76). Set from each navigation's own info in before-swap,
+  // so a quick Esc during an opening can't pick up the wrong target.
+  type Target = { app: string; id?: string } | null;
+  let focusTarget: Target = null;
 
   const win = () => document.querySelector<HTMLElement>('[data-testid="window"]');
 
@@ -61,42 +63,54 @@ const { title, app, id, tabTitle } = Astro.props;
   function closeWindow() {
     const w = win();
     if (!w) return;
-    focusAfterSwap = { kind: 'icon', app: w.dataset.app ?? 'none', id: w.dataset.id };
     // D56: the bare desktop at "/", marked closed in the history state.
-    navigate('/', { state: { closed: true }, info: { closed: true } });
+    navigate('/', { state: { closed: true }, info: { closed: true, app: w.dataset.app ?? 'none', id: w.dataset.id } });
   }
 
   // Remove the About window from the incoming "/" page when this is a close, or Back/Forward to a closed entry.
   document.addEventListener('astro:before-swap', (e) => {
-    const closed = (e.info as { closed?: boolean } | undefined)?.closed ||
-      (e.navigationType === 'traverse' && history.state?.closed);
+    const info = e.info as { closed?: boolean; app?: string; id?: string } | undefined;
+    focusTarget = info?.closed ? { app: info.app ?? 'none', id: info.id } : null;
+    const closed = info?.closed || (e.navigationType === 'traverse' && history.state?.closed);
     if (closed) {
       e.newDocument.querySelector('[data-testid="window"]')?.remove();
       e.newDocument.title = 'Riaz Khan';
     }
   });
 
+  // D76: after any move between windows, focus goes into the window that opened, or, with no window
+  // (a close, or Back/Forward to the bare desktop), to the icon of the closed window or the first icon.
+  // A direct load (no swap) leaves focus where the browser puts it.
+  let swapped = false;
+  document.addEventListener('astro:after-swap', () => { swapped = true; });
   document.addEventListener('astro:page-load', () => {
-    const f = focusAfterSwap;
-    focusAfterSwap = null;
-    if (!f) return;
-    if (f.kind === 'window') document.querySelector<HTMLElement>('[data-testid="window-title"]')?.focus();
-    else iconFor(f.app, f.id)?.focus();
+    if (!swapped) return;
+    swapped = false;
+    const title = document.querySelector<HTMLElement>('[data-testid="window-title"]');
+    if (title) title.focus();
+    else iconFor(focusTarget?.app ?? 'none', focusTarget?.id)?.focus();
   });
 
   document.addEventListener('click', (e) => {
     const t = e.target as Element;
     if (t.closest('[data-close]')) { closeWindow(); return; }
+    // Let the browser handle new-tab clicks (Cmd/Ctrl/Shift, middle button).
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const icon = t.closest<HTMLAnchorElement>('[data-testid="icon"]');
     if (!icon) return;
-    const w = win();
-    if (w && new URL(icon.href).pathname === location.pathname) {
+    const samePage = new URL(icon.href).pathname === location.pathname;
+    if (samePage && win()) {
       // The icon of the window already open: no new history entry; focus the window.
       e.preventDefault();
       document.querySelector<HTMLElement>('[data-testid="window-title"]')?.focus();
-      return;
+    } else if (samePage) {
+      // About from the bare desktop (same address "/"). The router never adds an entry for the address
+      // it is already on, so add one in its own format (index + 1), then let it swap About in (D56).
+      e.preventDefault();
+      const st = history.state ?? {};
+      history.pushState({ index: (st.index ?? 0) + 1, sequence: st.sequence, scrollX: 0, scrollY: 0 }, '', icon.href);
+      navigate(icon.href, { history: 'replace' });
     }
-    focusAfterSwap = { kind: 'window' };
   });
 
   document.addEventListener('keydown', (e) => {
@@ -105,7 +119,7 @@ const { title, app, id, tabTitle } = Astro.props;
     const t = e.target as Element;
     if ((e.key === ' ' || e.key === 'Spacebar') && t instanceof HTMLElement && t.dataset.testid === 'icon') {
       e.preventDefault();
-      t.click();
+      if (!e.repeat) t.click();
     }
   });
 </script>

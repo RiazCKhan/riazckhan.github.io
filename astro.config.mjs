@@ -1,6 +1,8 @@
 // Astro config. Decisions: D56 (addresses with trailing slashes), D69 (Astro + React islands), D70 (GitHub Pages).
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
+// React stays installed (D69) but its integration is off: the first release ships no React,
+// and with it on, Astro would publish the unused React runtime. Re-enable when a part needs it.
+// import react from '@astrojs/react';
 
 // Each content set (real, test, zero-posts) gets its own content cache,
 // so one build can never pick up another's entries.
@@ -13,5 +15,5 @@ export default defineConfig({
   cacheDir,
   site: 'https://riazckhan.github.io',
   trailingSlash: 'always',
-  integrations: [react()],
+  integrations: [],
 });
