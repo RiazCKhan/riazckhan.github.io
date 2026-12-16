@@ -1,4 +1,4 @@
-// 03 · App model checks at S9 (desktop view). The S2 checks run in section 4 (phone view).
+// 03 · App model checks at S9 (desktop view). The S2 checks are in phone.spec.ts.
 import { test, expect, type Page } from '@playwright/test';
 import { use, ZERO } from './sizes';
 

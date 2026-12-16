@@ -5,7 +5,12 @@ a { color: var(--color-accent); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 /* Window content (05). */
-.prose { max-width: 68ch; }
+.prose { max-width: 68ch; overflow-wrap: anywhere; }
+/* Wide tables scroll inside their own box (D74) rather than squeezing cells to a letter wide.
+   Code blocks already scroll: Astro's highlighter sets overflow-x. */
+.prose table { display: block; max-width: 100%; overflow-x: auto; }
+.prose th, .prose td { overflow-wrap: normal; }
+.prose img { max-width: 100%; height: auto; }
 .prose h2 { font: 600 var(--size-h1)/1.25 var(--font-mono); margin: 0 0 var(--space-2); }
 .prose h3 { font: 600 var(--size-small)/1.4 var(--font-mono); color: var(--color-text-muted); margin: var(--space-5) 0 var(--space-2); }
 .prose p { margin: 0 0 var(--space-4); }

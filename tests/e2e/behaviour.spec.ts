@@ -55,6 +55,12 @@ test.describe('S9', () => {
     await page.goBack(); await expect(win(page)).toHaveCount(0);
     await page.goForward(); await expect(title(page)).toHaveText('About');
   });
+  test('AC-04.57 · close About at /, open Resume, Back · bare desktop', async ({ page }) => {
+    await page.goto('/'); await closeAndWait(page);
+    await icon(page, 'resume').click(); await expect(title(page)).toHaveText('Resume');
+    await page.goBack(); await expect(win(page)).toHaveCount(0);
+    await page.goForward(); await expect(title(page)).toHaveText('Resume');
+  });
   test('AC-04.44 · resizing smaller keeps every icon inside the icon area', async ({ page }) => {
     await page.goto('/resume/'); await page.setViewportSize({ width: 800, height: 500 }); await page.waitForTimeout(200);
     const navRight = (await page.getByTestId('icons').boundingBox())!;
