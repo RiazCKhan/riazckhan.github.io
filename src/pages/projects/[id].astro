@@ -35,7 +35,7 @@ const launchLabel = p.launch.kind === 'app-store' ? 'View on App Store' : 'Visit
     {p.screenshots && (
       <section data-testid="project-screenshots">
         <h3>Screenshots</h3>
-        <div class="shots">{p.screenshots.map((s, i) => <Image src={s} alt={`${p.name} screenshot ${i + 1}`} width={480} />)}</div>
+        <div class="shots">{p.screenshots.map((s) => <Image src={s.src} alt={s.alt} width={480} densities={[1, 2]} />)}</div>
       </section>
     )}
     {p.year && (

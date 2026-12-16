@@ -14,8 +14,8 @@ const r = resume.data;
     </p>
     <ul class="links">
       <li><a href={r.github} data-testid="resume-link-github">GitHub</a></li>
-      <li><a href={r.linkedin} data-testid="resume-link-linkedin">LinkedIn</a></li>
-      <li><a href={`mailto:${r.email}`} data-testid="resume-link-email">Email</a></li>
+      {r.linkedin && <li><a href={r.linkedin} data-testid="resume-link-linkedin">LinkedIn</a></li>}
+      {r.email && <li><a href={`mailto:${r.email}`} data-testid="resume-link-email">Email</a></li>}
     </ul>
     <article data-testid="resume-content"><Content /></article>
   </div>

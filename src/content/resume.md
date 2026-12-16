@@ -1,7 +1,20 @@
 ---
 pdf: /resume.pdf
 github: https://github.com/RiazCKhan
-linkedin: https://www.linkedin.com/in/placeholder
-email: placeholder@example.com
 ---
-Lorem ipsum dolor sit amet. Placeholder resume content until Riaz supplies the real resume (D66).
+## Experience
+
+### Lorem ipsum · 2024 to now
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.
+
+### Dolor sit amet · 2021 to 2024
+Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+
+## Skills
+
+Lorem, ipsum, dolor, sit, amet, consectetur.
+
+## Education
+
+### Adipiscing elit · 2021
+Fusce nec tellus sed augue semper porta. Mauris massa.
