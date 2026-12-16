@@ -3,4 +3,9 @@
 node_modules/
 test-results/
 playwright-report/
-prototype/screenshots/
+
+# Astro build output and caches
+dist/
+dist-test/
+dist-test-zero/
+.astro/
