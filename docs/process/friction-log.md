@@ -146,3 +146,15 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: spec-only fixes were merged without searching the code for the same value.
 - What we changed: fixed the token; when a council or review changes a value in a spec, search `src/` for it in the same commit.
 - Status: Open (first time)
+
+### 2026-12-16 · A keyboard check would have passed without testing anything
+- What happened: the phone check "Tab never reaches an icon behind the window" passed in WebKit, but only because WebKit's phone emulation never moves Tab to links at all. A second check (Tab back to an icon after closing) failed in WebKit for the same reason.
+- Why: the check assumed every browser moves Tab the same way.
+- What we changed: the phone checks focus each icon by script instead, which works the same in both browsers; P6 proofs run in both browsers for these checks.
+- Status: Open (first time)
+
+### 2026-12-16 · A Back bug the desktop checks missed
+- What happened: closing About at `/` added no history entry, because the router ignores a move to the address it is already on. Back from the next window then showed About instead of the bare desktop (D56). The phone checks found it because they always close About first; every desktop Back check started from a different window.
+- Why: the desktop Back checks never closed the window shown at `/`.
+- What we changed: closing at `/` adds the entry the same way About from the bare desktop does; AC-04.57 covers it at S9 and AC-04.53 at S2.
+- Status: Open (first time)

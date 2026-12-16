@@ -78,7 +78,7 @@ Input: **Touch** = Playwright `hasTouch: true, isMobile: true`. **Mouse** = defa
 
 ## Acceptance checks
 
-Selectors: the page root (`<html>`) carries `data-view="desktop|phone"`. Elements use `data-testid`: `top-bar`, `desktop`, `icons`, `window`, `window-title`, `window-close`.
+Selectors: the page root (`<html>`) carries `data-view="desktop|phone"`. Elements use `data-testid`: `top-bar`, `desktop`, `icons`, `window`, `window-title`, `window-close`, `window-body` (the window's scrolling content area).
 
 Each check names its sizes; the input is the one the matrix gives each size. Icon clicks, keyboard, addresses and Back are checked in `04`.
 
@@ -113,12 +113,12 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 - [ ] AC-01.17 · S4 · the first row of `icons` holds 6 icons.
 - [ ] AC-01.33 · S18 · the first row of `icons` holds 4 icons.
 - [ ] AC-01.34 · S2 · neighbouring icons in the first row are 88px apart (±1), so the grid doesn't stretch.
-- [ ] AC-01.35 · many-icons build, S1 · the last `icon` can be scrolled into view inside `icons`.
+- [ ] AC-01.35 · many-icons build, S1 · `icons` overflows and is a scroll box (computed `overflow-y` is `auto` or `scroll`), and the last `icon` can be scrolled into view inside it.
 
 **Icons behind a phone window (D77)**
-- [ ] AC-01.36 · S2, load `/resume/`, press Tab 15 times · no `icon` has focus after any press.
+- [ ] AC-01.36 · S2, load `/resume/` · calling `focus()` on each `icon` leaves it without focus (they can't be reached with Tab). Checked by script, because WebKit's phone emulation never moves Tab to links, so a Tab check would pass without proving anything.
 - [ ] AC-01.37 · S2, load `/resume/` · the "Apps" navigation is not in the accessibility tree (Playwright's `getByRole`).
-- [ ] AC-01.38 · S2, load `/resume/`, close the window, press Tab · the first `icon` has focus.
+- [ ] AC-01.38 · S2, load `/resume/`, close the window · calling `focus()` on each `icon` gives it focus.
 - [ ] AC-01.39 · S9, load `/resume/`, resize to S13 · the "Apps" navigation is not in the accessibility tree; resize back to S9 · it is.
 
 **View change with a window open (D62)**
@@ -134,10 +134,36 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 - [ ] AC-01.25 · S2 · `body`'s computed `touch-action` is `auto` and `overscroll-behavior` is `auto`.
 - [ ] AC-01.26 · All sizes (S1–S18), on `/` and on `/resume/` · `document.documentElement.scrollWidth <= clientWidth`.
 - [ ] AC-01.27 · All sizes (S1–S18) · `html` and `body` computed `overflow-x` are not `hidden` (so AC-01.26 can't be passed by hiding overflow).
-- [ ] AC-01.28 · S1, load the newest post (test content, `03`, which includes a long unbroken address, a code block and a table) · every rendered element inside `window` has a right edge at most the viewport width. Not counted: elements that aren't displayed, and the contents of a code block or table, which scroll sideways inside their own box.
+- [ ] AC-01.28 · S1, load the newest post (test content, `03`, which includes a long unbroken address, a code block and a table) · every rendered element inside `window` has a right edge at most the viewport width. Not counted: elements that aren't displayed, and the contents of a code block or table, which scroll sideways inside their own box. Also, `window-body` doesn't scroll sideways (`scrollWidth <= clientWidth`).
 
 **Nothing remembered (D11)**
 - [ ] AC-01.29 · S9, open and close a window, then reload · `localStorage` and cookies are empty, and `sessionStorage` holds only the router's keys (starting `astro:`), as D11 allows.
+
+## How each check was proven to fail (P6)
+
+Section 4. Each change was made alone, the matching checks run in Chromium and WebKit, then the change undone. Every one failed as it should. Desktop-view checks are proven in `04`.
+
+| Check | Broken by |
+| --- | --- |
+| AC-01.1 | Always writing `desktop` to `data-view` |
+| AC-01.1b (S13: still `phone` after a router swap) | Not setting `data-view` on the incoming page |
+| AC-01.2, .4, .5 | Removing the listener for view changes |
+| AC-01.12 | A 90%-wide phone window |
+| AC-01.13, .32 | 6px of padding below or above the phone window |
+| AC-01.14 | 80px cells |
+| AC-01.15, .33 | 100px cells |
+| AC-01.16, .17 | 140px cells |
+| AC-01.34 | Spreading the cells across the row |
+| AC-01.35 | An icon grid that can't be scrolled (`overflow: hidden`) |
+| AC-01.36, .37, .39 | Leaving the icons visible behind the window |
+| AC-01.38 | Hiding the icons whether a window is open or not |
+| AC-01.23 | Dropping the top safe area from the top bar |
+| AC-01.25 | `touch-action: none` on `body` |
+| AC-01.26 | A 2000px-wide element in the page |
+| AC-01.27 | `overflow-x: hidden` on `body` |
+| AC-01.28 | Removing the table scroll box; removing `overflow-wrap`; a code block that doesn't scroll |
+
+The 03 and 04 checks at S2, and AC-05.10/.11, are proven in `04`.
 
 ## Related
 

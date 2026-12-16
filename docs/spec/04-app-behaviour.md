@@ -88,6 +88,7 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 - [ ] AC-04.9 · load `/blog/`, click the first `post-link` · the address is `/blog/newest-post/`.
 - [ ] AC-04.42 · load `/resume/`, close, click the About icon, press Back · `window` is absent.
 - [ ] AC-04.43 · load `/resume/`, close, click the About icon, press Back, then Forward · `window-title` reads "About".
+- [ ] AC-04.57 · load `/`, close, click the Resume icon, press Back · `window` is absent (closing About at `/` adds its own closed entry).
 
 **Back and Forward (D56)**
 - [ ] AC-04.10 · load `/`, click the Resume icon, press Back · `window-title` reads "About".
@@ -206,6 +207,13 @@ Each change was made alone, the matching check run in Chromium, then the change 
 | AC-03.14 | Pointing the icon image at a missing file |
 | AC-03.35–.38 | Breaking each resume link's address one at a time |
 | AC-03.41, .42 | Pointing "All posts" at `/`; titling Resume "CV" |
+| AC-03.4 (S2) | Swapping the About and Resume icons |
+| AC-03.11, AC-04.50, .51 (S2) | Letting the empty window area catch taps on the icons |
+| AC-04.53, .57 | Closing About at `/` without its own history entry |
+| AC-04.54, AC-01.38 | Hiding the icons whether a window is open or not |
+| AC-04.56, AC-01.12 | A 90%-wide phone window |
+| AC-05.10 | 40px-tall icons |
+| AC-05.11 | A 40px close button |
 
 ## Related
 
