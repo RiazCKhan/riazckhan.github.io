@@ -82,11 +82,12 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 
 - A window appears with opacity 0 → 1 and scale 0.98 → 1 over **150ms**, `ease-out`.
 - With reduced motion, the window appears at once (no transition).
+- While a phone window opens, the icons behind it stay visible for the same 150ms, then hide (D77, `01`). With reduced motion they hide at once.
 - Nothing else animates.
 
 ## Acceptance checks
 
-Sizes from the test matrix in `01`. These run in section 6 except where noted.
+Sizes from the test matrix in `01`. These run in section 6, except AC-05.9 and .13 (section 2) and AC-05.10 and .11 (section 4).
 
 - [ ] AC-05.1 · S9 · `window-title`'s computed colour against `window`'s title bar background has a contrast ratio of at least 4.5.
 - [ ] AC-05.2 · S9, load the newest post · `post-text`'s computed colour against `window`'s background is at least 4.5:1.

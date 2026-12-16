@@ -50,7 +50,13 @@ for (const id of ALL) {
 }
 
 // View changes without reloading (D52, D62)
-const resize = async (page: Page, to: SizeId) => page.setViewportSize({ width: S[to].width, height: S[to].height });
+// Resize, then wait until the page has seen the new size and rendered twice, so media-query listeners have
+// run. Without the wait, a check that the view stays the same passes before the page has reacted.
+const resize = async (page: Page, to: SizeId) => {
+  await page.setViewportSize({ width: S[to].width, height: S[to].height });
+  await page.waitForFunction(([w, h]) => innerWidth === w && innerHeight === h, [S[to].width, S[to].height]);
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+};
 for (const [from, to, before, after] of [
   ['S9', 'S13', 'desktop', 'phone'], ['S2', 'S4', 'phone', 'phone'],
   ['S17', 'S16', 'desktop', 'phone'], ['S16', 'S17', 'phone', 'desktop'],
@@ -62,7 +68,7 @@ for (const [from, to, before, after] of [
       await page.goto('/'); await mark(page);
       expect(await view(page)).toBe(before);
       await resize(page, to);
-      await expect(page.locator('html')).toHaveAttribute('data-view', after);
+      expect(await view(page)).toBe(after);
       expect(await marked(page)).toBe('kept');
     });
   });
