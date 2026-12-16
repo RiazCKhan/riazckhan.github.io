@@ -224,6 +224,21 @@ Each change was made alone, the matching check run in Chromium (from section 4, 
 | AC-04.15 | Opening the live project with `location.replace` (no history entry) |
 | AC-04.26, .27 | Moving the window 400px left over the icons |
 | AC-04.37 | Focusing the second icon instead of the first |
+| AC-03.1, AC-04.25 | Leaving out the last project icon |
+| AC-03.2 | Swapping the About and Resume icons |
+| AC-03.8 | Listing only two posts |
+| AC-03.13, AC-04.16 | Window titles in capitals |
+| AC-03.24, .25 | A wrong website launch address; "Visit site" as the label |
+| AC-03.26, .27, .28 | Giving Moss a source link; a screenshot; a year (one at a time) |
+| AC-03.30, AC-04.17 | Showing the post's ID as its title; as its window title |
+| AC-03.31 | Showing the raw date (`2026-11-01`) |
+| AC-04.1 | Pointing the Resume icon at `/resume/?from=icon` |
+| AC-04.2 | Titling Resume "CV" |
+| AC-04.4 | Closing to `/?closed` |
+| AC-04.9 | Oldest post first |
+| AC-04.18, .19 | Titling About "Home"; titling Blog "Posts" |
+| AC-04.21 | Tab title "Home" on `/` |
+| AC-04.32 | Ignoring Enter on icons |
 
 ## Related
 
@@ -231,3 +246,4 @@ Each change was made alone, the matching check run in Chromium (from section 4, 
 - `01-viewports.md`: sizes, window position checks.
 - `03-app-model.md`: window contents and their checks.
 - `06-tech-stack.md`: the router and the closed mark.
+- `07-content.md`: the zero-posts build's resume.

@@ -24,7 +24,7 @@ if (set === 'many-icons') for (let i = 1; i <= 12; i++) {
   const name = i === 1 ? 'A project name long enough to need two lines and then some' : `Extra ${i}`;
   writeFileSync(
     `${out}/many-icons/projects/extra-${i}.md`,
-    `---\nname: ${name}\norder: ${100 + i}\nsummary: Extra project for the many-icons build.\nicon: ../icons/moss.svg\nlaunch: { kind: website, url: "https://extra-${i}.example.com/" }\ntools: [Astro]\n---\nExtra project ${i}.\n`,
+    `---\nname: ${name}\norder: ${100 + i}\nsummary: Extra project for the many-icons build.\nicon: ../images/moss.svg\nlaunch: { kind: website, url: "https://extra-${i}.example.com/" }\ntools: [Astro]\n---\nExtra project ${i}.\n`,
   );
 }
 console.log(`Generated ${set} test content in ${out}/${set}/`);

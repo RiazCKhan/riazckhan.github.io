@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "check:content": "node scripts/check-content.mjs",
+    "check:proofs": "node scripts/check-proofs.mjs",
     "build": "node scripts/check-content.mjs && astro build && node scripts/check-built.mjs dist",
     "preview": "astro preview",
     "build:test": "CONTENT_DIR=tests/fixtures/content/default node scripts/check-content.mjs && CONTENT_DIR=tests/fixtures/content/default astro build --outDir dist-test && node scripts/check-built.mjs dist-test",

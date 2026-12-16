@@ -50,7 +50,7 @@ The real content the first release ships with, and how Riaz replaces it. Until R
 
 ## Test content
 
-- The default test content (`03`) keeps LinkedIn and email, and its newest post has `# a shell comment` inside a code block (AC-07.2), so AC-03.35–.38 still check them. Atlas's screenshot has the alt text "Atlas home screen". Zephyr's icon is a PNG, so the 2x image is really made.
+- The default test content (`03`) keeps LinkedIn and email (AC-03.37 and .38 check them), and its newest post has `# a shell comment` inside a code block (AC-07.2),  Atlas's screenshot has the alt text "Atlas home screen". Zephyr's icon is a PNG, so the 2x image is really made.
 - The zero-posts build (`04`) also drops LinkedIn and email from the resume, to check they're left out.
 
 ## Acceptance checks
@@ -64,9 +64,9 @@ Default test build at S9 unless named. AC-07.3–.7, .9 and .10 load pages direc
 - [ ] AC-07.5 · zero-posts build, load `/resume/` · `resume-link-github` is visible (the page did render its links).
 - [ ] AC-07.6 · load `/projects/atlas/` · the screenshot's `alt` is "Atlas home screen".
 - [ ] AC-07.7 · load `/` · the Zephyr icon's image has a `srcset` with a `2x` candidate.
+- [ ] AC-07.8 · `.github/workflows/test.yml` runs `npm run build` (not a test build) before `npx playwright test`.
 - [ ] AC-07.9 · load `/projects/zephyr/` · `project-icon-image` has a `srcset` with a `2x` candidate.
 - [ ] AC-07.10 · load `/` · the Atlas icon (an SVG) has no `srcset` (no duplicate copy).
-- [ ] AC-07.8 · `.github/workflows/test.yml` runs `npm run build` (not a test build) before `npx playwright test`.
 
 ## How each check was proven to fail (P6)
 
@@ -86,7 +86,7 @@ Each change was made alone, the matching check run in Chromium and WebKit, then 
 | CI build of the real content | Misspelling `name` in a real project file: `npm run build` fails. A real post with a `===`-underlined heading: `npm run build` fails, naming the page |
 
 **Manual checks**
-- [ ] MC-07.1 · Before launch, Riaz reads the live About, Resume, posts and projects and confirms nothing fake looks real (no stranger's profile, no fake contact details).
+- [ ] MC-07.1 · Right after the first publish, Riaz reads the live About, Resume, posts and projects and confirms nothing fake looks real (no stranger's profile, no fake contact details).
 
 ## Related
 
