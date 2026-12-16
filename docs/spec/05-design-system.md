@@ -66,6 +66,10 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 | `--radius-icon` | 12px | Icon picture corners |
 | `--tap-min` | 44px | Smallest tap target (D68) |
 | `--motion-window` | 150ms | Window appear time (D68) |
+| `--radius-small` | 6px | Small controls: the close button, tags, screenshots |
+| `--radius-button` | 8px | Buttons (the launch and Download PDF buttons) |
+| `--shadow-window` | `0 12px 40px rgb(0 0 0 / 45%)` | Desktop window shadow |
+| `--wallpaper-opacity` | 0.05 | The wallpaper pattern's strength (under 6%) |
 
 ## Components
 
@@ -75,7 +79,9 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 - **Launch button:** `--color-accent` background, `--color-bg` text, `--tap-min` tall.
 - **Links:** `--color-accent`, underlined.
 - **Focus ring:** 2px solid `--color-accent`, 2px offset, on every focusable element when focused by keyboard (`:focus-visible`).
-- **Wallpaper (section 6):** `--color-bg` with a faint, still pattern of green code characters, under 6% opacity, drawn as a single small SVG repeated by CSS. No animation, no image download over 4 KB.
+- **Wallpaper (section 6):** `--color-bg` with a faint, still pattern of code characters in `--color-accent` at `--wallpaper-opacity`, drawn as a small SVG written into the CSS (no extra download, under 4 KB) and repeated. It sits on a layer behind the icons and windows, below the top bar. No animation.
+- **Code blocks (section 6):** the code highlighter's `css-variables` theme, with its colours set from the tokens: background `--color-bg`, text `--color-text`, comments and punctuation `--color-text-muted`, keywords, functions, constants and links `--color-accent`.
+- **Favicon (section 6, D79):** "RK" drawn as accent-green strokes on a `--color-raised` rounded square. Files in `public/`: `favicon.svg`, `favicon.ico` (32px) and `apple-touch-icon.png` (180px), linked from `Base.astro`. The PNG and ICO are made once from the SVG by `scripts/make-favicons.mjs` and committed.
 - **Icons (built in section 3):** About, Resume (a document) and Blog are line icons drawn as inline SVG in `--color-accent`. Projects use their own image; dummy placeholder images until Riaz supplies real ones (D68).
 
 ## Motion (D68)
@@ -83,11 +89,11 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 - A window appears with opacity 0 → 1 and scale 0.98 → 1 over **150ms**, `ease-out`.
 - With reduced motion, the window appears at once (no transition).
 - While a phone window opens, the icons behind it stay visible for the same 150ms, then hide (D77, `01`). With reduced motion they hide at once.
-- Nothing else animates. The router's own page cross-fade (the browser's view-transition default) is switched off (section 6).
+- Nothing else animates. The router's page cross-fade (the browser's default view-transition animation) is switched off for every part of the page (section 6).
 
 ## Acceptance checks
 
-Sizes from the test matrix in `01`. These run in section 6, except AC-05.9 and .13 (section 2) and AC-05.10 and .11 (section 4).
+Sizes from the test matrix in `01`. Default test build. These run in section 6, except AC-05.9 and .13 (section 2) and AC-05.10 and .11 (section 4).
 
 - [ ] AC-05.1 · S9 · `window-title`'s computed colour against `window`'s title bar background has a contrast ratio of at least 4.5.
 - [ ] AC-05.2 · S9, load the newest post · `post-text`'s computed colour against `window`'s background is at least 4.5:1.
@@ -102,9 +108,18 @@ Sizes from the test matrix in `01`. These run in section 6, except AC-05.9 and .
 - [ ] AC-05.11 · S2, load `/resume/` · `window-close`'s width and height are each at least 44px.
 - [ ] AC-05.12 · S9 · every `icon-label` is at most 2 lines tall (height ≤ 2 × its computed line height + 1px).
 - [ ] AC-05.13 · S9 · `--color-bg` on `html` computes to `#0B0F0C`. *Runs in section 2.*
+- [ ] AC-05.14 · S9, load `/`, close, click the Resume icon · while the window opens, no running animation belongs to a view-transition pseudo-element (only the window's runs).
+- [ ] AC-05.15 · S9 · the wallpaper layer's background image is an inline SVG (`data:image/svg+xml`) under 4 KB.
+- [ ] AC-05.16 · S9 · `--wallpaper-opacity` is above 0 and under 0.06, and the wallpaper layer's computed opacity equals it.
+- [ ] AC-05.17 · S9, load `/`, close · every `icon-label`'s colour against `--color-bg` blended with `--color-accent` at `--wallpaper-opacity` is at least 4.5:1 (the worst spot of the wallpaper).
+- [ ] AC-05.18 · S9, load the newest post · every coloured piece of text in its code block has at least 4.5:1 contrast against the code block's background.
+- [ ] AC-05.19 · S9 · the `theme-color` meta tag equals `--color-bg` (the one value not read from a token, `05` summary).
+- [ ] AC-05.20 · S9, load `/` · the page links an SVG icon (`rel="icon"`, `type="image/svg+xml"`) and an `apple-touch-icon`, and both answer 200.
+- [ ] AC-05.21 · S9 · `/favicon.ico` answers 200 with an image.
+- [ ] AC-05.22 · every `.astro` and `.css` file in `src/` outside `tokens.css` · no colour literal (`#rgb`, `#rrggbb`, `rgb(`) and no `border-radius` or `box-shadow` with a pixel value; each uses a token.
 
 ## Related
 
-- `decisions.md`: D54, D55, D67, D68, D74, D77.
+- `decisions.md`: D53, D54, D55, D67, D68, D71, D74, D77, D79.
 - `01-viewports.md`: sizes, safe-area custom properties.
 - `06-tech-stack.md`: where the token file lives.
