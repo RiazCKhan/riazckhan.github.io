@@ -72,7 +72,7 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 
 ### Selectors
 
-`icons`, `icon` (with `data-app`), `icon-label` (inside each `icon`), `window`, `window-title`, `about-content`, `post-list`, `post-link`, `project-name`, `project-icon-image`, `project-summary`, `project-writeup`, `project-tools`, `project-source-link`, `project-screenshots`, `project-year`, `launch-button`, `post-title`, `post-date`, `post-text`, `all-posts-link`, `resume-content`, `resume-pdf`, `resume-link-github`, `resume-link-linkedin`, `resume-link-email`. Each optional project part's `data-testid` wraps both the part and its heading.
+`icons`, `icon` (with `data-app`), `icon-label` (inside each `icon`), `window`, `window-title`, `about-content`, `post-list`, `post-link` (with `post-link-title` and `post-link-date` inside), `project-name`, `project-icon-image`, `project-summary`, `project-writeup`, `project-tools`, `project-source-link`, `project-screenshots`, `project-year` (with `project-year-value` inside, holding only the year), `launch-button`, `post-title`, `post-date`, `post-text`, `all-posts-link`, `resume-content`, `resume-pdf`, `resume-link-github`, `resume-link-linkedin`, `resume-link-email`. Each optional project part's `data-testid` wraps both the part and its heading.
 
 ### Icons
 
@@ -90,21 +90,21 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 ### Blog
 
 - [ ] AC-03.8 · S9, mouse · open Blog · `post-list` contains 3 `post-link` elements.
-- [ ] AC-03.9 · S9, mouse · open Blog · the `post-link` titles read, in order: Newest post with a long title that needs to wrap, Middle post, Oldest post.
-- [ ] AC-03.10 · S9, mouse · open Blog · the `post-link` dates read, in order: 1 Nov 2026, 1 Jun 2026, 15 Jan 2026.
+- [ ] AC-03.9 · S9, mouse · open Blog · the `post-link-title` texts read, in order: Newest post with a long title that needs to wrap, Middle post, Oldest post.
+- [ ] AC-03.10 · S9, mouse · open Blog · the `post-link-date` texts read, in order: 1 Nov 2026, 1 Jun 2026, 15 Jan 2026.
 - [ ] AC-03.11 · S2, touch · open Blog · `post-list` contains 3 `post-link` elements.
 
 ### Project
 
 - [ ] AC-03.12 · S9, mouse · open Zephyr · `project-name` inside `window` reads "Zephyr".
 - [ ] AC-03.13 · S9, mouse · open Zephyr · `window-title` reads "Zephyr".
-- [ ] AC-03.14 · S9, mouse · open Zephyr · `project-icon-image` has a `naturalWidth` above 0 (the image loaded).
+- [ ] AC-03.14 · S9, mouse · open Zephyr · `project-icon-image` has a `naturalWidth` above 0 (the image loaded; icon pictures are never lazy-loaded).
 - [ ] AC-03.15 · S9, mouse · open Zephyr · `project-summary` is visible inside `window`.
 - [ ] AC-03.16 · S9, mouse · open Zephyr · `project-writeup` is visible inside `window`.
 - [ ] AC-03.17 · S9, mouse · open Zephyr · `project-tools` is visible inside `window`.
 - [ ] AC-03.18 · S9, mouse · open Zephyr · `project-source-link` is visible inside `window`.
 - [ ] AC-03.19 · S9, mouse · open Zephyr · `project-screenshots` is visible inside `window`.
-- [ ] AC-03.20 · S9, mouse · open Zephyr · `project-year` inside `window` reads "2026".
+- [ ] AC-03.20 · S9, mouse · open Zephyr · `project-year-value` inside `window` reads "2026".
 - [ ] AC-03.21 · S9, mouse · open Zephyr · `launch-button` links to `https://apps.apple.com/app/id0000000001`.
 - [ ] AC-03.22 · S9, mouse · open Zephyr · `launch-button` has no `target` attribute, or `target="_self"`.
 - [ ] AC-03.23 · S9, mouse · open Zephyr · `launch-button` reads "View on App Store".

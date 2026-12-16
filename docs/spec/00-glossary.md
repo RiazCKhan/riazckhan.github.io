@@ -17,13 +17,16 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Top bar** | The strip across the top of every page. |
 | **Icon** | A small picture with a label that opens an app. |
 | **Icon label** | The text under an icon. |
+| **Icon picture** | The image or drawing of an icon, without its label. A project's icon picture is its own image. |
 | **Window** | The panel an app opens in. |
 | **Not found window** | The window shown for an address the site doesn't have. |
 | **Title bar** | The strip across the top of a window showing its title and the close icon. |
 | **Window title** | The text in a window's title bar. |
 | **Icon column** | The desktop view's arrangement of icons down the left side. |
 | **Icon grid** | The phone view's arrangement of icons in rows. |
-| **Close icon** | The X in a window's title bar that closes it. |
+| **Close icon** | The X button in a window's title bar that closes it. |
+| **Bare desktop** | The desktop with no window open. |
+| **Focus** | Which control the keyboard is on; pressing Enter acts on it. |
 | **Responsive** | Rearranges to fit the space (e.g. more icons per row), instead of stretching. |
 | **Safe area** | Parts of a real phone screen covered by hardware or system UI (notch, Dynamic Island, home indicator, rounded corners). |
 | **Dynamic viewport height (dvh)** | A CSS unit that follows the visible height as mobile browser toolbars expand and collapse. |
@@ -37,6 +40,9 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **ID** | The permanent short name of an app or post, used to build its address, such as `atlas` or `resume`. |
 | **Back** | The browser's Back button, or the phone's back gesture, which returns to the previous history entry. |
 | **History state** | A small note the site stores with a history entry, read when Back or Forward returns to it. |
+| **Closed mark** | The history state that says a history entry is the bare desktop, not the About window. |
+| **Direct load** | Opening an address by typing it, following a link from elsewhere, or reloading, as opposed to moving between windows inside the site. |
+| **Router** | The script that swaps one window for another without reloading the page, and keeps the address and history in step. |
 | **History entry** | One step the browser's Back button can return to. |
 
 ## Apps
@@ -69,6 +75,9 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Astro** | The tool that builds the site's pages into plain HTML ahead of time. |
 | **Island** | An interactive part of a page that runs React in the browser. Everything else is plain HTML. |
 | **Build** | Turning the source files into the finished site that gets published. |
+| **Test build** | A build made with test content instead of the real content. The **zero-posts build** is a test build with no posts. |
+| **Trial build** | A small throwaway build that tries an approach before choosing it. |
+| **Token** | A named design value (a colour, size or duration) set once in `tokens.css` and used everywhere. |
 | **Speed budget** | The most JavaScript a page may send, checked by a test. |
 | **Branch** | A separate line of work in git, merged into `main` when done. |
 | **Pull request (PR)** | A request on GitHub to merge a branch into `main`, keeping a record of the change. |

@@ -57,7 +57,7 @@ The build checks every file against this format and stops with an error if a req
 | `npm run build:test` | Builds with the test content into `dist-test/`. |
 | `npm run build:test-zero` | Builds the zero-posts set into `dist-test-zero/`. |
 | `npm run check:content` | Runs the content script on its own. |
-| `npm test` | Builds both test sets fresh, serves them (ports 4401 and 4402, never reusing a running server), and runs every Playwright check in Chromium and WebKit, in the `America/Los_Angeles` time zone. |
+| `npm test` | Builds both test sets fresh, serves them (ports 4401 and 4402, never reusing a running server), and runs every Playwright check in Chromium and WebKit. Both the builds and the browsers use the `America/Los_Angeles` time zone, so a date shown a day off is caught. |
 
 ## Publishing (D70)
 
@@ -67,9 +67,9 @@ The build checks every file against this format and stops with an error if a req
 
 ## Switching windows without a reload (D69)
 
-A short test build compared approaches. **Astro's built-in client router (`<ClientRouter />`) is the choice:**
+A trial build compared approaches. **Astro's built-in client router (`<ClientRouter />`) is the proposed choice, pending O26:**
 
-- Clicking an icon fetches the next page and swaps it in. The desktop (top bar, icons) is kept with `transition:persist`, so it never reloads.
+- Clicking an icon fetches the next page and swaps it in. The top bar and icons are kept with `transition:persist`, so it never reloads.
 - Closing a window calls the router's `navigate('/', { state: { closed: true }, info: { closed: true } })`. Before the swap, a listener removes the About window from the incoming page when `info.closed` is set (a close), or when `history.state.closed` is set on a Back or Forward. A full reload ignores the closed mark, so `/` shows About again (D56).
 - Tested in Chromium and WebKit: load `/` → open Resume → close → Back → Forward → reload → Back → close → open About. Every step showed the right window and address.
 - Cost: about **7 KB** of JavaScript (compressed) for the router and the close script.
@@ -77,7 +77,7 @@ A short test build compared approaches. **Astro's built-in client router (`<Clie
 
 ## React
 
-To decide (O25). The test build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it.
+To decide (O25). The trial build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it.
 
 ## Checks in this section, and how each was proven to fail (P6)
 
@@ -95,6 +95,6 @@ A check that the zero-posts build is served was dropped: breaking it went unnoti
 
 ## Related
 
-- `decisions.md`: D49, D56, D60, D69–D73; open item O25.
+- `decisions.md`: D49, D56, D60, D69–D73; open items O25, O26.
 - `05-design-system.md`: tokens.
 - `03-app-model.md`: test content.

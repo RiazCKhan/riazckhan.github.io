@@ -15,12 +15,14 @@ export default defineConfig({
     {
       command: 'npm run build:test && npx astro preview --outDir dist-test --port 4401 --ignore-lock',
       url: 'http://localhost:4401/',
+      env: { TZ: 'America/Los_Angeles' },
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
       command: 'npm run build:test-zero && npx astro preview --outDir dist-test-zero --port 4402 --ignore-lock',
       url: `${ZERO_POSTS_URL}/`,
+      env: { TZ: 'America/Los_Angeles' },
       reuseExistingServer: false,
       timeout: 120_000,
     },
