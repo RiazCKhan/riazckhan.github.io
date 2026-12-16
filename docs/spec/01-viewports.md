@@ -26,6 +26,7 @@ The site looks like a computer desktop (D51). Large viewports get the **desktop 
 
 - Top bar, icon grid and windows that fill the space below the top bar: D55.
 - Dynamic viewport height, `viewport-fit=cover` and safe areas: D74.
+- While a window is open, the icons behind it can't be reached with Tab or by screen readers (D77).
 
 **How it is built** (so the phone view works before any script runs, and survives the router):
 - The layout switches with a CSS media query, `(width < 768px), (height < 500px)` (D52). Nothing in the layout reads `data-view`.
@@ -33,6 +34,7 @@ The site looks like a computer desktop (D51). Large viewports get the **desktop 
 - The icon grid replaces the desktop's icon column: normal (horizontal) writing, rows of 88px cells, centred, with 16px side padding (`--icon-area-pad`), rows `--icon-cell-height` tall, and it scrolls vertically if the icons don't fit (D59).
 - The window is placed over the icon grid (not beside it), from the top bar's bottom edge to the viewport's bottom edge, full width, with square corners, no outline and no shadow. Its desktop width, margin and gaps don't apply.
 - Safe areas are **padding inside** the top bar, the title bar and the window body (`--safe-*`), never margins, so the window still spans the full width and height. The top bar grows by the top safe area: its height is `--top-bar-height` plus `--safe-top`.
+- While a window is open, the icon grid is hidden (`visibility: hidden`, chosen in CSS with `:has()`, so it needs no script and follows the view live, D62). Hidden elements leave the Tab order and the accessibility tree (D77). It hides only after the window's 150ms opening, so the wallpaper never shows through, and shows again at once when the window closes.
 - The space below the top bar is set with fixed positioning to the viewport's edges, which follows the visible height the same way dvh does (D74).
 
 ## Everywhere
@@ -113,6 +115,12 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 - [ ] AC-01.34 · S2 · neighbouring icons in the first row are 88px apart (±1), so the grid doesn't stretch.
 - [ ] AC-01.35 · many-icons build, S1 · the last `icon` can be scrolled into view inside `icons`.
 
+**Icons behind a phone window (D77)**
+- [ ] AC-01.36 · S2, load `/resume/`, press Tab 15 times · no `icon` has focus after any press.
+- [ ] AC-01.37 · S2, load `/resume/` · the "Apps" navigation is not in the accessibility tree (Playwright's `getByRole`).
+- [ ] AC-01.38 · S2, load `/resume/`, close the window, press Tab · the first `icon` has focus.
+- [ ] AC-01.39 · S9, load `/resume/`, resize to S13 · the "Apps" navigation is not in the accessibility tree; resize back to S9 · it is.
+
 **View change with a window open (D62)**
 - [ ] AC-01.18 · S9, mouse, resize to S13 · `window` is visible.
 - [ ] AC-01.19 · S9, mouse, resize to S13 · the address is `/resume/`.
@@ -133,7 +141,7 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 
 ## Related
 
-- `decisions.md`: D11, D26, D51–D55, D59, D62, D74, D75.
+- `decisions.md`: D11, D26, D51–D55, D59, D62, D74, D75, D77.
 - `03-app-model.md`: which icons and windows exist.
 - `04-app-behaviour.md`: opening, closing, addresses and Back.
 - `05-design-system.md`: colours, type, icon size, focus rings.

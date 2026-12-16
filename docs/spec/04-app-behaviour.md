@@ -1,6 +1,6 @@
 # 04 · App behaviour
 
-Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 3 (desktop view); the phone view (section 4) uses the same behaviour
+Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 3 (desktop view); the phone view (section 4) uses the same behaviour, plus D77
 
 ## Summary
 
@@ -41,7 +41,7 @@ The bare desktop has the tab title "Riaz Khan". Every page has the same top bar 
 
 ## Keyboard (D76)
 
-- The top bar's name is plain text and not focusable. Tab moves through the icons in order (D57), then into the window.
+- The top bar's name is plain text and not focusable. Tab moves through the icons in order (D57), then into the window. In the phone view the open window covers the icons, so Tab moves only through the window (D77).
 - Enter opens a focused icon (links do this natively). Space also opens it: icons have a small Space key handler, because links ignore Space.
 - Whenever a window opens by moving inside the site (an icon, a link in a window, Back or Forward), focus moves to its title (`window-title`, which can take focus but is not in the Tab order). A direct load leaves focus where the browser puts it.
 - When a window closes, focus goes to the icon of the app the window belonged to: the Blog icon for a post or the post list, the project's icon for a project, About's icon for About. For the Not found window, and after Back or Forward to the bare desktop, focus goes to the first icon.
@@ -49,7 +49,7 @@ The bare desktop has the tab title "Riaz Khan". Every page has the same top bar 
 
 ## The window
 
-- The window is a non-modal dialog: `role="dialog"`, `aria-modal="false"`, labelled by its title. There is no focus trap, because the icons stay usable (D54).
+- The window is a non-modal dialog: `role="dialog"`, `aria-modal="false"`, labelled by its title. There is no focus trap, because the icons stay usable (D54). In the phone view the icons are hidden while it is open (D77), which keeps focus out of them without a trap.
 - Size and position: D54, including moving right of wrapped icons and narrowing when needed (`01`).
 - Content scrolls inside the window; the page itself never scrolls (D59, D74).
 
@@ -147,6 +147,15 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 **Touch in the desktop view**
 - [ ] AC-04.49 · S6, touch, load `/blog/`, tap the Resume icon · `window-title` reads "Resume".
 
+**Phone view (section 4)** · S2, touch. Loading `/` opens About over the icons, so checks that tap an icon first load `/` and close the window (`03`).
+- [ ] AC-04.50 · load `/`, close, tap the Resume icon · the address is `/resume/` and `window-title` reads "Resume".
+- [ ] AC-04.51 · load `/`, mark `top-bar`, close, tap the Resume icon · `top-bar` still carries the mark (no reload).
+- [ ] AC-04.52 · load `/resume/`, tap `window-close` · the address is `/` and `window` is absent.
+- [ ] AC-04.53 · load `/`, close, tap the Resume icon, press Back · `window` is absent; press Forward · `window-title` reads "Resume".
+- [ ] AC-04.54 · load `/resume/`, press Esc · the Resume icon has focus (the icons are usable again the moment the window closes, D77).
+- [ ] AC-04.55 · load `/blog/`, tap the first `post-link`, then tap `all-posts-link` · `window-title` reads "Blog".
+- [ ] AC-04.56 · load `/no-such-address/` · `window-title` reads "Not found" and `window` fills the width of the viewport.
+
 **Manual checks**
 - [ ] MC-04.1 · Riaz uses the site with only the keyboard on a Mac (Safari and Chrome): every icon and window can be reached, opened and closed.
 - [ ] MC-04.2 · Riaz uses the site with VoiceOver: icons are announced by their labels, the window by its title.
@@ -200,7 +209,7 @@ Each change was made alone, the matching check run in Chromium, then the change 
 
 ## Related
 
-- `decisions.md`: D21, D38–D41, D54, D56–D61, D64, D65, D69, D71, D75, D76.
+- `decisions.md`: D21, D38–D41, D54, D56–D61, D64, D65, D69, D71, D75–D77.
 - `01-viewports.md`: sizes, window position checks.
 - `03-app-model.md`: window contents and their checks.
 - `06-tech-stack.md`: the router and the closed mark.
