@@ -12,7 +12,7 @@ const pages = (dir: string, base = ''): string[] =>
     return f === 'index.html' ? [`${base}/`] : [];
   });
 
-for (const path of pages('dist-test')) {
+for (const path of [...pages('dist-test'), '/no-such-address/']) {
   test(`AC-04.41 · ${path} sends at most 80 KB of JavaScript`, async ({ page }) => {
     let total = 0;
     const bodies: Promise<void>[] = [];

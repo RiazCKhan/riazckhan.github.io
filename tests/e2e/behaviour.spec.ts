@@ -40,8 +40,31 @@ test.describe('S9', () => {
   });
   test('AC-04.7 · Esc on the bare desktop does nothing', async ({ page }) => {
     await page.goto('/resume/'); await closeAndWait(page);
+    const before = await page.evaluate(() => history.length);
     await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-    await expect(page).toHaveURL(/:\d+\/$/);
+    expect(await page.evaluate(() => history.length)).toBe(before);
+  });
+  test('AC-04.42 · About from the bare desktop, then Back · bare desktop', async ({ page }) => {
+    await page.goto('/resume/'); await closeAndWait(page);
+    await icon(page, 'about').click(); await expect(title(page)).toHaveText('About');
+    await page.goBack(); await expect(win(page)).toHaveCount(0);
+  });
+  test('AC-04.43 · About from the bare desktop, Back, Forward · About', async ({ page }) => {
+    await page.goto('/resume/'); await closeAndWait(page);
+    await icon(page, 'about').click(); await expect(title(page)).toHaveText('About');
+    await page.goBack(); await expect(win(page)).toHaveCount(0);
+    await page.goForward(); await expect(title(page)).toHaveText('About');
+  });
+  test('AC-04.44 · resizing smaller keeps every icon inside the icon area', async ({ page }) => {
+    await page.goto('/resume/'); await page.setViewportSize({ width: 800, height: 500 }); await page.waitForTimeout(200);
+    const navRight = (await page.getByTestId('icons').boundingBox())!;
+    const rights = await page.getByTestId('icon').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().right));
+    expect(Math.max(...rights)).toBeLessThanOrEqual(navRight.x + navRight.width + 0.5);
+  });
+  test('AC-04.45 · resizing smaller keeps the window clear of the icons', async ({ page }) => {
+    await page.goto('/resume/'); await page.setViewportSize({ width: 800, height: 500 }); await page.waitForTimeout(200);
+    const rights = await page.getByTestId('icon').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().right));
+    expect((await win(page).boundingBox())!.x).toBeGreaterThanOrEqual(Math.max(...rights) + 24 - 1);
   });
   test('AC-04.8 · clicking the open window\'s icon adds no history entry', async ({ page }) => {
     await page.goto('/'); await icon(page, 'resume').click(); await expect(title(page)).toHaveText('Resume');
@@ -153,6 +176,19 @@ test.describe('S9', () => {
     await expect(page.getByTestId('icon').first()).toBeFocused();
   });
 
+  test('AC-04.46 · a post link moves focus to the window title', async ({ page }) => {
+    await page.goto('/blog/'); await page.getByTestId('post-link').first().click();
+    await expect(page).toHaveURL(/newest-post/); await expect(title(page)).toBeFocused();
+  });
+  test('AC-04.47 · Back moves focus to the window title', async ({ page }) => {
+    await page.goto('/'); await icon(page, 'resume').click(); await expect(title(page)).toHaveText('Resume');
+    await page.goBack(); await expect(title(page)).toHaveText('About'); await expect(title(page)).toBeFocused();
+  });
+  test('AC-04.48 · Back after closing Not found shows Not found', async ({ page }) => {
+    await page.goto('/no-such-address/'); await closeAndWait(page);
+    await page.goBack(); await expect(title(page)).toHaveText('Not found');
+  });
+
   // The window as a dialog
   test('AC-04.38 · window role is dialog', async ({ page }) => {
     await page.goto('/resume/'); await expect(win(page)).toHaveAttribute('role', 'dialog');
@@ -167,12 +203,26 @@ test.describe('S9', () => {
   });
 });
 
+for (const id of ['S12', 'S14'] as const) {
+  test.describe(id, () => {
+    test.use(use(id));
+    test(`AC-04.26 · ${id} · every icon can be clicked with a window open`, async ({ page }) => {
+      await page.goto('/resume/');
+      for (const i of await page.getByTestId('icon').all()) await i.click({ trial: true, timeout: 2000 });
+    });
+  });
+}
+
+test.describe('S6 touch', () => {
+  test.use(use('S6'));
+  test('AC-04.49 · S6 · tapping an icon opens it', async ({ page }) => {
+    await page.goto('/blog/'); await icon(page, 'resume').tap();
+    await expect(title(page)).toHaveText('Resume');
+  });
+});
+
 test.describe('S12', () => {
   test.use(use('S12'));
-  test('AC-04.26 · every icon can be clicked with a window open', async ({ page }) => {
-    await page.goto('/resume/');
-    for (const i of await page.getByTestId('icon').all()) await i.click({ trial: true, timeout: 2000 });
-  });
   test('AC-04.27 · many icons · window is 24px right of the icons', async ({ page }) => {
     await page.goto(`${MANY}/resume/`);
     await win(page).evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));

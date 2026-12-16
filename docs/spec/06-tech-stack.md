@@ -78,7 +78,7 @@ A trial build compared approaches. **Astro's built-in client router (`<ClientRou
 
 ## React
 
-**No React in the first release** (D69, O25). The trial build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it.
+**No React in the first release** (D69, O25). The trial build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it. Its Astro integration is switched off in `astro.config.mjs` until then, so the unused React runtime isn't published.
 
 ## Checks in this section, and how each was proven to fail (P6)
 

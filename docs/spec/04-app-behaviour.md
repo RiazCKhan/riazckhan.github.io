@@ -23,6 +23,8 @@ The bare desktop has the tab title "Riaz Khan". Every page has the same top bar 
 
 - An icon is a link to its app's address (it works with JavaScript off). Clicking it, or tapping it, opens that window through the router and adds a history entry (D56).
 - Clicking the icon of the window that is already open adds no history entry; focus moves to the window (D76).
+- Clicking About on the bare desktop opens About and adds a history entry, even though both are at `/` (D56).
+- Cmd-, Ctrl- or Shift-clicking an icon is left to the browser (new tab or window).
 - A post opens from a `post-link` in the Blog window; the post window has an "All posts" link back to `/blog/` (D75).
 
 ## Closing
@@ -41,8 +43,9 @@ The bare desktop has the tab title "Riaz Khan". Every page has the same top bar 
 
 - The top bar's name is plain text and not focusable. Tab moves through the icons in order (D57), then into the window.
 - Enter opens a focused icon (links do this natively). Space also opens it: icons have a small Space key handler, because links ignore Space.
-- When a window opens from an icon, focus moves to its title (`window-title`, which can take focus but is not in the Tab order).
-- When a window closes, focus goes to the icon of the app the window belonged to: the Blog icon for a post or the post list, the project's icon for a project, About's icon for About. For the Not found window, focus goes to the first icon.
+- Whenever a window opens by moving inside the site (an icon, a link in a window, Back or Forward), focus moves to its title (`window-title`, which can take focus but is not in the Tab order). A direct load leaves focus where the browser puts it.
+- When a window closes, focus goes to the icon of the app the window belonged to: the Blog icon for a post or the post list, the project's icon for a project, About's icon for About. For the Not found window, and after Back or Forward to the bare desktop, focus goes to the first icon.
+- Holding Space down opens the icon once, not repeatedly.
 
 ## The window
 
@@ -80,9 +83,11 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 - [ ] AC-04.4 · load `/resume/`, click `window-close` · the address is `/`.
 - [ ] AC-04.5 · load `/resume/`, click `window-close` · `window` is absent.
 - [ ] AC-04.6 · load `/resume/`, press Esc · `window` is absent.
-- [ ] AC-04.7 · load `/resume/`, close it, press Esc · the address is `/`.
+- [ ] AC-04.7 · load `/resume/`, close it, press Esc · `history.length` is unchanged by the Esc.
 - [ ] AC-04.8 · load `/`, click the Resume icon, click the Resume icon again · `history.length` is unchanged by the second click.
 - [ ] AC-04.9 · load `/blog/`, click the first `post-link` · the address is `/blog/newest-post/`.
+- [ ] AC-04.42 · load `/resume/`, close, click the About icon, press Back · `window` is absent.
+- [ ] AC-04.43 · load `/resume/`, close, click the About icon, press Back, then Forward · `window-title` reads "About".
 
 **Back and Forward (D56)**
 - [ ] AC-04.10 · load `/`, click the Resume icon, press Back · `window-title` reads "About".
@@ -109,7 +114,9 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 - [ ] AC-04.25 · load `/no-such-address/` · `icons` holds 6 `icon` elements.
 
 **Icons never covered (D54)**
-- [ ] AC-04.26 · S12, load `/resume/` · every `icon` can be clicked (Playwright's trial click finds nothing covering it).
+- [ ] AC-04.26 · S12 and S14, load `/resume/` · every `icon` can be clicked (Playwright's trial click finds nothing covering it).
+- [ ] AC-04.44 · S9, load `/resume/`, resize to S12 · every `icon`'s right edge is inside `icons` (none cut off).
+- [ ] AC-04.45 · S9, load `/resume/`, resize to S12 · `window`'s left edge is at least 24px right of the rightmost `icon`.
 - [ ] AC-04.27 · many-icons build, S12, load `/resume/` · `window`'s left edge is at least 24px right of the rightmost `icon`.
 - [ ] AC-04.28 · many-icons build, S12, load `/resume/` · `window`'s right edge is at least 24px inside the viewport.
 - [ ] AC-04.29 · many-icons build, S12 · the `icon` elements sit in more than one column (more than one distinct left edge).
@@ -125,6 +132,9 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 - [ ] AC-04.35 · focus the Resume icon, press Enter, then Esc · the Resume icon has focus.
 - [ ] AC-04.36 · load `/blog/newest-post/`, press Esc · the Blog icon has focus.
 - [ ] AC-04.37 · load `/no-such-address/`, press Esc · the first `icon` has focus.
+- [ ] AC-04.46 · load `/blog/`, click the first `post-link` · `window-title` has focus.
+- [ ] AC-04.47 · load `/`, click the Resume icon, press Back · `window-title` has focus.
+- [ ] AC-04.48 · load `/no-such-address/`, close, press Back · `window-title` reads "Not found".
 
 **The window as a dialog**
 - [ ] AC-04.38 · load `/resume/` · `window` has `role="dialog"`.
@@ -132,7 +142,10 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 - [ ] AC-04.40 · load `/resume/` · `window`'s `aria-labelledby` names the id of `window-title`.
 
 **Speed budget (D71)**
-- [ ] AC-04.41 · every page of the default test build · the JavaScript files it loads, gzip-compressed, add up to at most 80 KB.
+- [ ] AC-04.41 · every page of the default test build, including the Not found page · the JavaScript it loads, gzip-compressed, adds up to at most 80 KB.
+
+**Touch in the desktop view**
+- [ ] AC-04.49 · S6, touch, load `/blog/`, tap the Resume icon · `window-title` reads "Resume".
 
 **Manual checks**
 - [ ] MC-04.1 · Riaz uses the site with only the keyboard on a Mac (Safari and Chrome): every icon and window can be reached, opened and closed.
@@ -171,6 +184,14 @@ Each change was made alone, the matching check run in Chromium, then the change 
 | AC-01.29 | Writing to local storage |
 | AC-01.30 | Removing the rule that moves the window right of the icons |
 | AC-04.22 | Adding a real page at `/no-such-address/` (answers 200) |
+| AC-04.7 | Making Esc on the bare desktop add a history entry |
+| AC-04.42, .43 | Not adding the history entry for About from the bare desktop (both fail) |
+| AC-04.44, .45 | The earlier column-grid icon layout, which Chromium doesn't re-measure on resize |
+| AC-04.46, .47 | Not focusing the window title after a move |
+| AC-04.48 | Treating every Back/Forward as a close |
+| AC-04.49 | Blocking taps on icons for touch screens |
+| AC-01.31 | A 300px icon-area padding |
+| AC-04.41 (Not found page) | 160 KB of random script on the 404 page only |
 | AC-03.7, .15–.19, .32, .34 | Hiding each part (`hidden`) one at a time |
 | AC-03.12, .20, .21 | Showing the summary as the name; year + 1; a wrong launch address |
 | AC-03.14 | Pointing the icon image at a missing file |

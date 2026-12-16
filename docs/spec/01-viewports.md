@@ -83,6 +83,7 @@ Each check names its sizes; the input is the one the matrix gives each size. Ico
 - [ ] AC-01.6 · S6–S12, S14, S17 · `top-bar`'s top edge is at 0.
 - [ ] AC-01.7 · S8, S9, S12, S14 · `window` width is 60% of the viewport width, ±2px.
 - [ ] AC-01.8 · S9 · `window` is horizontally centred, ±2px (one column of icons leaves room to centre).
+- [ ] AC-01.31 · S9 · every `icon` sits in the left 25% of the viewport (one column at laptop size).
 - [ ] AC-01.30 · S8, S9, S12, S14 · `window`'s left edge is at least 24px right of the rightmost `icon`'s right edge (D54: never covers icons).
 - [ ] AC-01.9 · S8, S9, S12, S14 · `window` top edge is 24px below `top-bar`'s bottom edge, ±2px.
 - [ ] AC-01.10 · S8, S9, S12, S14 · `window` bottom edge is 24px above the viewport bottom, ±2px.

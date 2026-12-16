@@ -94,8 +94,8 @@ Sizes from the test matrix in `01`. These run in section 6 except where noted.
 - [ ] AC-05.4 · S9, load Atlas · `launch-button`'s text colour against its background is at least 4.5:1.
 - [ ] AC-05.5 · S9, press Tab until the first `icon` is focused · its computed `outline-width` is 2px.
 - [ ] AC-05.6 · S9, focus the first `icon` with Tab · the outline colour against `--color-bg` is at least 3:1.
-- [ ] AC-05.7 · S9, open a window by clicking an icon · `window`'s computed `transition-duration` includes `0.15s`.
-- [ ] AC-05.8 · S9, reduced motion on, open a window · `window`'s computed `transition-duration` is `0s`.
+- [ ] AC-05.7 · S9, click an icon · `window` has a running animation lasting 150ms (`getAnimations()`), so the animation really runs.
+- [ ] AC-05.8 · S9, reduced motion on, click an icon · `window` has no running animation.
 - [ ] AC-05.9 · S9, load `/` · no request is made for a font file (`.woff`, `.woff2`, `.ttf`, `.otf`). *Runs in section 2.*
 - [ ] AC-05.10 · S2 · every `icon`'s height is at least 44px.
 - [ ] AC-05.11 · S2, load `/resume/` · `window-close`'s width and height are each at least 44px.

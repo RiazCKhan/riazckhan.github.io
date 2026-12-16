@@ -38,7 +38,7 @@ test.describe('S9', () => {
     await openResume(page); const b = (await page.getByTestId('window').boundingBox())!;
     near(b.x + b.width / 2, 1280 / 2);
   });
-  test('AC-01.5 · S9 · icons sit in the left 25%', async ({ page }) => {
+  test('AC-01.31 · S9 · icons sit in the left 25%', async ({ page }) => {
     await page.goto('/');
     const rights = await page.getByTestId('icon').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().right));
     expect(Math.max(...rights)).toBeLessThanOrEqual(1280 * 0.25);
