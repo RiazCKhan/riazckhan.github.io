@@ -72,7 +72,7 @@ A trial build compared approaches. **Astro's built-in client router (`<ClientRou
 
 - Clicking an icon fetches the next page and swaps it in. The top bar and icons are kept with `transition:persist`, so it never reloads.
 - Closing a window calls the router's `navigate('/', { state: { closed: true }, info: { closed: true } })`. Before the swap, a listener removes the About window from the incoming page when `info.closed` is set (a close), or when `history.state.closed` is set on a Back or Forward. A full reload ignores the closed mark, so `/` shows About again (D56).
-- The router adds no history entry for the address it is already on, and drops the state it was given. So closing About at `/`, and opening About from the bare desktop, first add the entry themselves (`history.pushState` with the closed mark or none, in the router's state format), then call `navigate(…, { history: 'replace' })` to swap the page in. The router's private index isn't advanced, so its next entry reuses the same index; this only affects the back/forward direction it reports and its per-entry scroll memory, which nothing uses.
+- The router adds no history entry for the address it is already on, and drops the state it was given. So closing About at `/`, and opening About from the bare desktop, first add the entry themselves (`history.pushState` with the closed mark or none, in the router's state format), then call `navigate(…, { history: 'replace' })` to swap the page in. The router's private index isn't advanced, so its next entry reuses the same index; this only affects the back/forward direction it reports and its per-entry scroll memory, which nothing uses. This writes the router's private state format, so any Astro upgrade must pass AC-04.42, .43, .53 and .57 before it is merged.
 - Tested in Chromium and WebKit: load `/` → open Resume → close → Back → Forward → reload → Back → close → open About. Every step showed the right window and address.
 - Cost: about **7 KB** of JavaScript (compressed) for the router and the close script.
 - The router saves scroll positions in the browser's session storage (per tab, wiped when it closes). Riaz allowed this one use (D11, O26).
@@ -91,12 +91,11 @@ A trial build compared approaches. **Astro's built-in client router (`<ClientRou
 | AC-01.22 `viewport-fit=cover` | Removing it | Failed |
 | AC-01.24 zoom not blocked | Adding `maximum-scale=1` | Failed |
 | AC-03.43 PDF served | Renaming `resume.pdf` | Failed |
-| Unknown address → 404 page | Removing `404.astro` | Failed |
 
 A check that the zero-posts build is served was dropped: breaking it went unnoticed, because an older build was still served. AC-03.6 (no Blog icon with zero posts, section 3) covers that build properly.
 
 ## Related
 
-- `decisions.md`: D11, D49, D56, D60, D69–D73.
+- `decisions.md`: D11, D26, D40, D41, D44, D49, D56, D60, D64, D66, D69–D74.
 - `05-design-system.md`: tokens.
 - `03-app-model.md`: test content.

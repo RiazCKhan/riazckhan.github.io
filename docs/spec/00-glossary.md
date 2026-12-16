@@ -20,10 +20,12 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Icon picture** | The image or drawing of an icon, without its label. A project's icon picture is its own image. |
 | **Window** | The panel an app opens in. |
 | **Not found window** | The window shown for an address the site doesn't have. |
+| **Window body** | The part of a window below the title bar, holding its content; it scrolls (`window-body`). |
 | **Title bar** | The strip across the top of a window showing its title and the close icon. |
 | **Window title** | The text in a window's title bar. |
 | **Icon column** | The desktop view's arrangement of icons down the left side. |
 | **Icon grid** | The phone view's arrangement of icons in rows. |
+| **Icon area** | The icon column or icon grid as one element (`icons`). Screen readers know it as the navigation named "Apps". |
 | **Cell** | The space one icon takes in the icon column or grid, including the spacing around it. |
 | **Close icon** | The X button in a window's title bar that closes it. |
 | **Bare desktop** | The desktop with no window open. |
@@ -74,9 +76,9 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | Term | Meaning |
 | --- | --- |
 | **Astro** | The tool that builds the site's pages into plain HTML ahead of time. |
-| **Island** | An interactive part of a page that runs a framework such as React in the browser. The first release has none. |
+| **Island** | An interactive part of a page that runs a framework such as React in the browser. |
 | **Build** | Turning the source files into the finished site that gets published. |
-| **Test build** | A build made with test content instead of the real content. The **zero-posts build** is a test build with no posts. |
+| **Test build** | A build made with test content instead of the real content. The **default test build** uses the test content in `03`; the **zero-posts build** is the same without posts; the **many-icons build** adds 12 more projects (`04`). |
 | **Trial build** | A small throwaway build that tries an approach before choosing it. |
 | **Token** | A named design value (a colour, size or duration) set once in `tokens.css` and used everywhere. |
 | **Speed budget** | The most JavaScript a page may send, checked by a test. |

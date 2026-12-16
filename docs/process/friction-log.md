@@ -109,7 +109,7 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: after rewording D20/D22 by mode, Riaz was told no device-based wording was left. The fresh check then found it in D23, O1 and `01`.
 - Why: the search looked for one exact phrasing ("on desktop … app window") instead of the idea.
 - What we changed: after a rename or reword, search for every way the old idea could be phrased, and let a fresh agent confirm before saying "none left".
-- Status: Open (first time)
+- Status: → P9
 
 ### 2026-12-08 · A delight feature was scoped into the first release
 - What happened: three specs were written with device rotation (spin, tilt, lock toggle, matrix rain) in the first release. Planning the prototype showed it added a lot of complexity and pulled away from the main goal of getting something online.
@@ -145,22 +145,34 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: the council changed the title bar height to 44px in `05`, but `tokens.css` kept 40px. The 44px close button stuck out of the bar, and no check noticed, because AC-05.11 measures the button, not the bar.
 - Why: spec-only fixes were merged without searching the code for the same value.
 - What we changed: fixed the token; when a council or review changes a value in a spec, search `src/` for it in the same commit.
-- Status: Open (first time)
+- Status: → P9
 
 ### 2026-12-16 · A keyboard check would have passed without testing anything
 - What happened: the phone check "Tab never reaches an icon behind the window" passed in WebKit, but only because WebKit's phone emulation never moves Tab to links at all. A second check (Tab back to an icon after closing) failed in WebKit for the same reason.
 - Why: the check assumed every browser moves Tab the same way.
 - What we changed: the phone checks focus each icon by script instead, which works the same in both browsers; P6 proofs run in both browsers for these checks.
-- Status: Open (first time)
+- Status: → P6 (added: prove in every browser)
 
 ### 2026-12-16 · A Back bug the desktop checks missed
 - What happened: closing About at `/` added no history entry, because the router ignores a move to the address it is already on. Back from the next window then showed About instead of the bare desktop (D56). The phone checks found it because they always close About first; every desktop Back check started from a different window.
 - Why: the desktop Back checks never closed the window shown at `/`.
 - What we changed: closing at `/` adds the entry the same way About from the bare desktop does; AC-04.57 covers it at S9 and AC-04.53 at S2.
-- Status: Open (first time)
+- Status: → P8
 
 ### 2026-12-16 · Router-swapped elements skip CSS transitions
 - What happened: the icons were meant to hide 150ms after a phone window opens, using a delayed `visibility` transition. It worked on a direct load, but after an icon tap the router re-inserted the persisted icons and the transition never ran, so they vanished at once. The reviewer found it with a frame-by-frame probe; no check covered the router path.
 - Why: transitions need a "before" style, which a re-inserted element doesn't have. Checks only loaded the page directly.
 - What we changed: an animation instead of a transition (animations run on inserted elements), and AC-01.42 checks the icons at the moment a router-opened window arrives. If direction-based animations are added later, note the router's index can repeat after a same-address entry (`06`).
+- Status: → P8
+
+### 2026-12-16 · A decision's wording fell behind an agreed change
+- What happened: the council found D76 still said focus returns to "the icon that opened it", while `04`, its checks and the code send it to the icon of the window's app. The change was agreed with the second council's recommendations but only written into `04`.
+- Why: approved recommendations were applied to the spec file, not back to `decisions.md`.
+- What we changed: D76 reworded and logged under "Changes". When an approved recommendation changes a rule, update `decisions.md` first (P3).
+- Status: Open (first time)
+
+### 2026-12-16 · Some checks had no recorded proof
+- What happened: the fourth council found 19 checks from sections 3 and 4 with no row in a P6 table. Proving them now, one (AC-01.3, the view stays `phone` after turning a phone) passed while broken: it read the view before the page had reacted to the resize, and a waiting check is satisfied by the old value when the expected value doesn't change.
+- Why: proofs were run per change, not checked off against the full list of checks.
+- What we changed: proved all 19; the resize helper now waits for the new size and two frames; the reviewer checks every new AC has a P6 row before merging.
 - Status: Open (first time)

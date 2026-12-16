@@ -155,7 +155,7 @@ Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the
 - [ ] AC-04.53 · load `/`, close, tap the Resume icon, press Back · `window` is absent; press Forward · `window-title` reads "Resume".
 - [ ] AC-04.54 · load `/resume/`, press Esc · the Resume icon has focus (the icons are usable again the moment the window closes, D77).
 - [ ] AC-04.55 · load `/blog/`, tap the first `post-link`, then tap `all-posts-link` · `window-title` reads "Blog".
-- [ ] AC-04.56 · load `/no-such-address/` · `window-title` reads "Not found", `window` fills the width of the viewport, and the "Apps" navigation is not in the accessibility tree (D77).
+- [ ] AC-04.56 · load `/no-such-address/` · `window-title` reads "Not found", `window` fills the width of the viewport, and `icons` is not in the accessibility tree (D77).
 
 **Manual checks**
 - [ ] MC-04.1 · Riaz uses the site with only the keyboard on a Mac (Safari and Chrome): every icon and window can be reached, opened and closed.
@@ -214,10 +214,20 @@ Each change was made alone, the matching check run in Chromium (from section 4, 
 | AC-04.56, AC-01.12 | A 90%-wide phone window; AC-04.56 also by leaving the icons visible behind the window |
 | AC-05.10 | 40px-tall icons |
 | AC-05.11 | A 40px close button |
+| AC-03.5 (S2) | Reversing project order |
+| AC-03.29 (S2) | A wrong launch address |
+| AC-03.33, .40 (S2) | Hiding the post title; hiding the resume content |
+| AC-04.52 | Closing without the closed mark |
+| AC-04.55 | Pointing "All posts" at `/` |
+| AC-04.10, .11 | Reversing the closed-mark test on Back/Forward |
+| AC-04.13 | Removing the window on load when the history entry is marked closed |
+| AC-04.15 | Opening the live project with `location.replace` (no history entry) |
+| AC-04.26, .27 | Moving the window 400px left over the icons |
+| AC-04.37 | Focusing the second icon instead of the first |
 
 ## Related
 
-- `decisions.md`: D21, D38–D41, D54, D56–D61, D64, D65, D69, D71, D75–D77.
+- `decisions.md`: D21, D38–D42, D54, D56–D61, D64, D65, D69, D71, D74–D77.
 - `01-viewports.md`: sizes, window position checks.
 - `03-app-model.md`: window contents and their checks.
 - `06-tech-stack.md`: the router and the closed mark.

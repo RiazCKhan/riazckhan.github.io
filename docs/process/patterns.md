@@ -27,9 +27,17 @@ Before offering options, list what matters to the visitor and to Riaz. Include a
 *From: "Assumptions narrowed the options too early" (2026-12-04), "Riaz's ideas fell outside the offered options" (2026-12-06)*
 
 ## P6 · Prove a test can fail
-Before trusting a new test, break the behaviour it checks (one change at a time) and confirm the test fails, then restore. A test that has never failed proves nothing.
+Before trusting a new test, break the behaviour it checks (one change at a time) and confirm the test fails, then restore. A test that has never failed proves nothing. Prove it in every browser it runs in: a check can pass in one browser without testing anything.
 *From: "Tests were trusted without proving they could fail" (2026-12-08); made a rule directly by Riaz.*
 
 ## P7 · Agree the first release before specifying features
 Before specifying a feature in depth, check it is part of the agreed first release (D63) and matches the reference design. Anything else goes to "After the first release" in `docs/roadmap.md` with one line, not a spec.
 *From: "A delight feature was scoped into the first release", "A second feature was scoped into the first release" (2026-12-08), "The spec process was too slow for the goal" (2026-12-15)*
+
+## P8 · Check every way into a state
+A check covers each way its state is reached: a direct load and a move through the router, and every starting window, including the one at `/`. A check that only loads pages directly doesn't test the router.
+*From: "A Back bug the desktop checks missed", "Router-swapped elements skip CSS transitions" (2026-12-16)*
+
+## P9 · Search everywhere after a change
+After changing a value, name or rule, search `docs/`, `src/` and `tests/` for every way the old one is written, in the same commit; a fresh agent confirms before saying "none left".
+*From: "A narrow search missed leftovers" (2026-12-06), "A spec value changed but the code didn't" (2026-12-15)*

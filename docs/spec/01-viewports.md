@@ -29,7 +29,7 @@ The site looks like a computer desktop (D51). Large viewports get the **desktop 
 - While a window is open, the icons behind it can't be reached with Tab or by screen readers (D77).
 
 **How it is built** (so the phone view works before any script runs, and survives the router):
-- The layout switches with a CSS media query, `(width < 768px), (height < 500px)` (D52). Nothing in the layout reads `data-view`.
+- The layout switches with a CSS media query, `(width < 768px), (height < 500px)` (D52). Nothing in the layout reads `data-view`. The query is written in four places, which must change together: `Base.astro` (the `data-view` script), `Desktop.astro`, `Icons.astro` and `Window.astro`.
 - `data-view` on `<html>` mirrors the same query for tests and scripts. It is set three ways, because the router replaces `<html>`'s attributes on every swap: by a small inline script in `<head>` before the first paint, on the incoming page in the router's before-swap step, and by a listener when the query's result changes.
 - The icon grid replaces the desktop's icon column: normal (horizontal) writing, rows of 88px cells, centred, with 16px side padding (`--icon-area-pad`), rows `--icon-cell-height` tall, and it scrolls vertically if the icons don't fit (D59).
 - The window is placed over the icon grid (not beside it), from the top bar's bottom edge to the viewport's bottom edge, full width, with square corners, no outline and no shadow. Its desktop width, margin and gaps don't apply.
@@ -119,10 +119,10 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 
 **Icons behind a phone window (D77)**
 - [ ] AC-01.36 · S2, load `/resume/` · calling `focus()` on each `icon` leaves it without focus (they can't be reached with Tab). Checked by script, because WebKit's phone emulation never moves Tab to links, so a Tab check would pass without proving anything.
-- [ ] AC-01.37 · S2, load `/resume/` · the "Apps" navigation is not in the accessibility tree (Playwright's `getByRole`).
+- [ ] AC-01.37 · S2, load `/resume/` · `icons` is not in the accessibility tree (Playwright's `getByRole`).
 - [ ] AC-01.38 · S2, load `/resume/`, close the window · calling `focus()` on each `icon` gives it focus.
-- [ ] AC-01.42 · S2, load `/`, close, tap the Resume icon · at the moment the window arrives, `icons` is still visible (it hides after the opening); once Resume is open, the "Apps" navigation is not in the accessibility tree.
-- [ ] AC-01.39 · S9, load `/resume/`, resize to S13 · the "Apps" navigation is not in the accessibility tree; resize back to S9 · it is.
+- [ ] AC-01.42 · S2, load `/`, close, tap the Resume icon · at the moment the window arrives, `icons` is still visible (it hides after the opening); once Resume is open, `icons` is not in the accessibility tree.
+- [ ] AC-01.39 · S9, load `/resume/`, resize to S13 · `icons` is not in the accessibility tree; resize back to S9 · it is.
 
 **View change with a window open (D62)**
 - [ ] AC-01.18 · S9, mouse, resize to S13 · `window` is visible.
@@ -144,7 +144,16 @@ Icon-grid checks load `/`, close the About window, then measure. "First row" mea
 
 ## How each check was proven to fail (P6)
 
-Section 4. Each change was made alone, the matching checks run in Chromium and WebKit, then the change undone. Every one failed as it should. Desktop-view checks are proven in `04`.
+Section 4. Each change was made alone, the matching checks run in Chromium and WebKit, then the change undone. Every one failed as it should. Desktop-view checks are proven in `04`, except these, proven in section 4 by the council's audit:
+
+| Check | Broken by |
+| --- | --- |
+| AC-01.8 | Moving the window 20px right of centre |
+| AC-01.11 | Blocking taps on icons for touch screens |
+| AC-01.18, .20 | Closing the window when the view changes |
+| AC-01.19 | Changing the address to `/` when the view changes |
+
+Section 4's own checks:
 
 | Check | Broken by |
 | --- | --- |
@@ -153,6 +162,7 @@ Section 4. Each change was made alone, the matching checks run in Chromium and W
 | AC-01.41 | Setting `data-view` only once, with no listener for view changes |
 | AC-01.42 | Hiding the icons with a delayed transition (hides at once after a router swap); never hiding them |
 | AC-01.2, .4, .5 | Removing the listener for view changes |
+| AC-01.3 | Choosing the view by width only (S4, a phone in landscape, turns desktop). This first passed while broken: the check read the view before the page had reacted to the resize; it now waits for the new size and two frames |
 | AC-01.12 | A 90%-wide phone window |
 | AC-01.13, .32 | 6px of padding below or above the phone window |
 | AC-01.14 | 80px cells |
@@ -172,7 +182,7 @@ The 03 and 04 checks at S2, and AC-05.10/.11, are proven in `04`.
 
 ## Related
 
-- `decisions.md`: D11, D26, D51–D55, D59, D62, D74, D75, D77.
+- `decisions.md`: D9, D11, D26, D51–D55, D59, D62, D74, D75, D77.
 - `03-app-model.md`: which icons and windows exist.
 - `04-app-behaviour.md`: opening, closing, addresses and Back.
 - `05-design-system.md`: colours, type, icon size, focus rings.
