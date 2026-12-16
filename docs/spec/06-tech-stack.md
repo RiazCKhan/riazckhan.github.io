@@ -39,10 +39,12 @@ Each content file's name is its permanent ID (D60): `src/content/projects/moss-g
 
 | Collection | Files | Fields (frontmatter) | Body |
 | --- | --- | --- | --- |
-| projects | `projects/<id>.md` | `name`, `order` (1 = first, D41), `summary`, `icon` (image path), `launch: { kind: app-store \| website, url }` (D44), `tools` (list); optional `source` (URL), `screenshots` (list of image paths), `year` | The write-up |
+| projects | `projects/<id>.md` | `name`, `order` (1 = first, D41), `summary`, `icon` (image path, e.g. `../images/<id>.png`), `launch: { kind: app-store \| website, url }` (D44), `tools` (list); optional `source` (URL), `screenshots` (list of `{ src, alt }`, `07`), `year` | The write-up |
 | posts | `posts/<id>.md` | `title`, `date` (`YYYY-MM-DD`, with or without quotes; a plain date with no time zone) | The post text |
 | about | `about.md` | `title: About` | The About text |
-| resume | `resume.md` | `pdf`, `github`, `linkedin`, `email` (D40) | The resume content |
+| resume | `resume.md` | `pdf`, `github`; optional `linkedin`, `email` (D40, D78) | The resume content |
+
+Images live in `src/content/images/`. How Riaz adds content: `07`.
 
 The build checks every file against this format and stops with an error if a required field is missing or wrong. A small script (`scripts/check-content.mjs`, run before every build) also stops it if a project, post, About or resume file has no body text, or two projects share the same `order`.
 
@@ -96,6 +98,6 @@ A check that the zero-posts build is served was dropped: breaking it went unnoti
 
 ## Related
 
-- `decisions.md`: D11, D26, D40, D41, D44, D49, D56, D60, D64, D66, D69–D74.
+- `decisions.md`: D11, D26, D40, D41, D44, D49, D56, D60, D64, D66, D69–D74, D78.
 - `05-design-system.md`: tokens.
 - `03-app-model.md`: test content.

@@ -67,7 +67,7 @@ From `01` and `03`, plus: `top-bar-name`, `title-bar`, `not-found-home-link`. Ea
 | Build | Port | Made from |
 | --- | --- | --- |
 | Default test build | 4401 | `tests/fixtures/content/default` |
-| Zero-posts build | 4402 | Default without posts |
+| Zero-posts build | 4402 | Default without posts, and without the resume's LinkedIn and email (`07`) |
 | Many-icons build | 4403 | Default plus 12 more projects, one with a long name ("A project name long enough to need two lines and then some") |
 
 The zero-posts and many-icons content is generated from the default content before each test run (`scripts/make-fixtures.mjs`), so the three can't drift apart.

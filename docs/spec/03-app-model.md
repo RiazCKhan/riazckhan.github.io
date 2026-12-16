@@ -66,9 +66,9 @@ Posts. Their file names sort alphabetically as middle, newest, oldest, which is 
 | oldest-post | Oldest post | 2026-01-15 |
 | newest-post | Newest post with a long title that needs to wrap | 2026-11-01 |
 
-The newest post's text includes a long unbroken address, a code block and a table, for AC-01.28.
+The newest post's text includes a long unbroken address (no hyphens, so it can't wrap at them), a code block and a wide table, for AC-01.28. Zephyr's icon is a PNG (so a 2x image is really made, AC-07.7); Zephyr's and Atlas's screenshots have alt text (Atlas: "Atlas home screen", AC-07.6).
 
-A second test build, the **zero-posts build**, has the same projects and no posts (how it is made: `06`). Playwright runs with the time zone `America/Los_Angeles`, so a date read as midnight UTC would show the wrong day.
+A second test build, the **zero-posts build**, has the same projects and no posts, and its resume has no LinkedIn or email (D78; how it is made: `06`). Playwright runs with the time zone `America/Los_Angeles`, so a date read as midnight UTC would show the wrong day.
 
 Newest first, the posts read: Newest post with a long title that needs to wrap, Middle post, Oldest post.
 
