@@ -111,7 +111,9 @@ Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 
 Every earlier open item (O1, O4, O7, O9, O10, O13–O17, O20–O24) was decided or dropped on 2026-12-15; see "Changes". Numbers O1–O24 are never reused.
 
-None at the moment.
+| ID | Question | Where it gets decided |
+| --- | --- | --- |
+| O25 | **React in the first release.** The desktop's interactive parts need only Astro's router and a few lines of plain script (about 7 KB). Making them a React island adds 69 KB, leaving a page at about 76 KB of the 80 KB budget (D71). Use React for the desktop and windows anyway (as D69 says), or ship no React in the first release and keep it installed for later parts that need it? Measured in `06`. | Before section 3 |
 
 ## Later (after the first release)
 
