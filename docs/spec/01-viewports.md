@@ -112,7 +112,7 @@ Each check names its sizes; the input is the one the matrix gives each size. Ico
 - [ ] AC-01.28 · S1, load the newest post (test content, `03`) · every element inside `window` has a right edge at most the viewport width.
 
 **Nothing remembered (D11)**
-- [ ] AC-01.29 · S9, open and close a window, then reload · `localStorage`, `sessionStorage` and cookies are empty.
+- [ ] AC-01.29 · S9, open and close a window, then reload · `localStorage` and cookies are empty, and `sessionStorage` holds only the router's keys (starting `astro:`), as D11 allows.
 
 ## Related
 

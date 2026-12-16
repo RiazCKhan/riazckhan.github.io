@@ -56,6 +56,7 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 | `--space-1` … `--space-6` | 4, 8, 12, 16, 24, 32px | All gaps and padding |
 | `--top-bar-height` | 40px | Top bar |
 | `--icon-cell` | 88px | One icon with its spacing (D55) |
+| `--icon-cell-height` | 104px | One icon's height with its spacing: picture, gap and two label lines |
 | `--icon-area-pad` | 16px | Gap between the icons and the edges of the desktop |
 | `--icon-size` | 56px | The icon picture (the image or drawing, without its label) |
 | `--window-gap` | 24px | Gap above and below a desktop window (D54) |
