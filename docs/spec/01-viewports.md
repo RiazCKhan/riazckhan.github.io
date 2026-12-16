@@ -11,7 +11,7 @@ The site looks like a computer desktop (D51). Large viewports get the **desktop 
 | Viewport | View |
 | --- | --- |
 | Under 768px wide | Phone view |
-| Under 500px tall (a phone in landscape) | Phone view (Proposed: D52) |
+| Under 500px tall (a phone in landscape) | Phone view |
 | Everything else, including tablets 768px wide or more | Desktop view |
 
 - Input type is never checked, and the view follows the viewport live (D52).
@@ -42,7 +42,7 @@ Input: **Touch** = Playwright `hasTouch: true, isMobile: true`. **Mouse** = defa
 | S1 | 375 × 667 | Touch | iPhone SE | Phone |
 | S2 | 390 × 844 | Touch | iPhone 14 | Phone |
 | S3 | 430 × 932 | Touch | iPhone Pro Max | Phone |
-| S4 | 844 × 390 | Touch | iPhone in landscape | Phone (under 500 tall; Proposed, D52) |
+| S4 | 844 × 390 | Touch | iPhone in landscape | Phone (under 500 tall) |
 | S5 | 744 × 1133 | Touch | iPad mini, portrait | Phone (under 768 wide) |
 | S6 | 820 × 1180 | Touch | iPad Air, portrait | Desktop |
 | S7 | 1180 × 820 | Touch | iPad Air, landscape | Desktop |
@@ -54,7 +54,7 @@ Input: **Touch** = Playwright `hasTouch: true, isMobile: true`. **Mouse** = defa
 | S13 | 700 × 800 | Mouse | Narrow window | Phone |
 | S14 | 768 × 1024 | Mouse | Window exactly at the cutoff | Desktop |
 | S15 | 767 × 1024 | Mouse | Window just under the cutoff | Phone |
-| S16 | 1000 × 499 | Mouse | Short window, just under the height cutoff | Phone (Proposed, D52) |
+| S16 | 1000 × 499 | Mouse | Short window, just under the height cutoff | Phone |
 | S17 | 1000 × 500 | Mouse | Short window, exactly at the height cutoff | Desktop |
 | S18 | 412 × 915 | Touch | Android phone (D9) | Phone |
 
@@ -75,14 +75,15 @@ Each check names its sizes; the input is the one the matrix gives each size. Ico
 **View**
 - [ ] AC-01.1 · All sizes · `data-view` equals the matrix's expected view.
 - [ ] AC-01.2 · S9, mouse, resize to S13 without reloading · `data-view` changes from `desktop` to `phone`.
-- [ ] AC-01.3 · S2, touch, resize to S4 without reloading · `data-view` stays `phone` (Proposed, D52).
-- [ ] AC-01.4 · S17, mouse, resize to S16 without reloading · `data-view` changes from `desktop` to `phone` (Proposed, D52).
+- [ ] AC-01.3 · S2, touch, resize to S4 without reloading · `data-view` stays `phone`.
+- [ ] AC-01.4 · S17, mouse, resize to S16 without reloading · `data-view` changes from `desktop` to `phone`.
 - [ ] AC-01.5 · S16, mouse, resize to S17 without reloading · `data-view` changes from `phone` to `desktop`.
 
 **Desktop view** · the window checks load `/resume/`
 - [ ] AC-01.6 · S6–S12, S14, S17 · `top-bar`'s top edge is at 0.
 - [ ] AC-01.7 · S8, S9, S12, S14 · `window` width is 60% of the viewport width, ±2px.
-- [ ] AC-01.8 · S8, S9, S12, S14 · `window` is horizontally centred, ±2px.
+- [ ] AC-01.8 · S9 · `window` is horizontally centred, ±2px (one column of icons leaves room to centre).
+- [ ] AC-01.30 · S8, S9, S12, S14 · `window`'s left edge is at least 24px right of the rightmost `icon`'s right edge (D54: never covers icons).
 - [ ] AC-01.9 · S8, S9, S12, S14 · `window` top edge is 24px below `top-bar`'s bottom edge, ±2px.
 - [ ] AC-01.10 · S8, S9, S12, S14 · `window` bottom edge is 24px above the viewport bottom, ±2px.
 - [ ] AC-01.11 · S7, touch, tap the Resume icon · `window` is visible (touch works in the desktop view).

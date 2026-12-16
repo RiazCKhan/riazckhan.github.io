@@ -25,7 +25,7 @@ Progress and order of work: see `docs/roadmap.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D52 | **Two views, chosen by size only.** The **phone view** is used when the viewport is under **768px wide**, or under **500px tall** (a phone in landscape). Every other viewport gets the **desktop view**, including tablets 768px wide or more. Input type (touch or mouse) is not checked. The view follows the viewport live as it is resized or turned. | Decided (768px: Riaz, 2026-12-15; the 500px height rule: Proposed) | 2026-12-15 |
+| D52 | **Two views, chosen by size only.** The **phone view** is used when the viewport is under **768px wide**, or under **500px tall** (a phone in landscape). Every other viewport gets the **desktop view**, including tablets 768px wide or more. Input type (touch or mouse) is not checked. The view follows the viewport live as it is resized or turned. | Decided | 2026-12-15 |
 | D9 | **Android.** Android phones and tablets get the same site as everyone else. Android-specific styling comes after the first release. | Decided | handoff; reworded 2026-12-15 |
 | D11 | **Nothing is remembered between visits** (no cookies, no local or session storage). | Decided | handoff; reworded 2026-12-15 |
 | D26 | **No zoom or bounce blocking.** Pinch zoom, double-tap zoom and page bounce all behave as the browser normally does. | Decided | 2026-12-04 |
@@ -35,7 +35,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
 | D53 | **Desktop view.** A top bar across the top with Riaz's name on the left. Icons in a column down the left side; if they don't fit, they wrap into more columns (D59). Behind them, a dark wallpaper with a faint, still green code pattern (no animation). | Decided | 2026-12-15 |
-| D54 | **Windows (desktop view).** A window has a title bar showing its title and a close icon (X). It opens centred horizontally at **60% of the viewport width** (value found with the prototype). Vertically it fills the space below the top bar, leaving a **24px** gap above and below. Its content scrolls inside it. No dragging, resizing or maximise in the first release. Icons stay clickable while a window is open: opening another icon replaces the window. | Decided | 2026-12-15 |
+| D54 | **Windows (desktop view).** A window has a title bar showing its title and a close icon (X). It opens centred horizontally at **60% of the viewport width** (value found with the prototype). If centring would cover any icon, it moves right just enough to clear the icons (keeping a 24px gap), staying 60% wide. Vertically it fills the space below the top bar, leaving a **24px** gap above and below. Its content scrolls inside it. No dragging, resizing or maximise in the first release. Icons are never covered and stay clickable while a window is open: opening another icon replaces the window. | Decided | 2026-12-15 |
 | D21 | **One window at a time.** Closed with the close icon or the Esc key. | Decided | 2026-12-04; reworded 2026-12-15 |
 | D55 | **Phone view.** The top bar, then the icons in a grid of **88px-wide cells** (spacing between icons included in the 88px) with 16px side padding, as many per row as fit (more per row on wider screens, never stretched). A window fills the screen below the top bar, with the same title bar and close icon. | Decided | 2026-12-15 |
 | D74 | **Phone screens.** Heights use dynamic viewport height (dvh), so nothing is cut off when mobile toolbars expand or collapse. The viewport meta tag includes `viewport-fit=cover`, and the top bar and windows stay clear of safe areas. No view ever scrolls horizontally. | Decided | 2026-12-15 |
@@ -57,8 +57,9 @@ Progress and order of work: see `docs/roadmap.md`.
 | --- | --- | --- | --- |
 | D57 | **The icons, in order:** About, Resume, Blog, then one icon per project in Riaz's chosen order (D41). There is exactly one About, one Resume and one Blog. No dock and no folders. | Decided | 2026-12-15 |
 | D65 | **The About app** holds a short introduction to Riaz. It is the window shown at `/` (D56). | Decided | 2026-12-15 |
-| D58 | **The Blog app** opens a window listing the posts, newest first (D41), each as a link showing its title and date. Opening a post shows it in the same window, at its own address (D56). With zero posts, the Blog icon is not shown. | Decided | 2026-12-15 |
+| D58 | **The Blog app** opens a window listing the posts, newest first (D41), each as a link showing its title and date. Opening a post shows it in the same window, at its own address (D56). With zero posts, the Blog icon is not shown, and `/blog/` still opens the Blog window with the text "No posts yet." | Decided | 2026-12-15 |
 | D75 | **Window titles and post navigation.** Window titles: About, Resume, Blog, the post's title, the project's name (D38), and Not found (D64). A post's window has an "All posts" link back to the Blog window at `/blog/`. | Decided | 2026-12-15 |
+| D76 | **Keyboard.** Tab moves through the icons in order (D57); Enter or Space opens one. When a window opens, focus moves into it (to its title bar); when it closes, focus returns to the icon that opened it, or to the first icon after a direct load. Esc closes (D21). | Decided | 2026-12-15 |
 | D59 | **Too many items.** Icons wrap into more columns (desktop view) or rows (phone view). Long lists and long content scroll inside the window. No pages and no limit. | Decided | 2026-12-15 |
 | D35 | **One kind of project.** Every project is live: anyone can view or use it, such as a website or an App Store app. | Decided | 2026-12-06 |
 | D36 | **Projects open, then launch.** A project opens in a window showing its information. Its **launch button** opens the live project in the same tab: the App Store page for an app, or the website itself. | Decided | 2026-12-06; reworded 2026-12-15 |
@@ -78,16 +79,16 @@ Details and exact values live in `05-design-system.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D67 | **Colours: muted cyberpunk.** Dark, green, Matrix-like, professional, not neon. Background `#0B0F0C`, windows `#131A15`, raised parts `#1E2A22`, borders `#3A4F40`, accent `#6FBF7E`, text `#D6E2D8`. Text and controls meet a 4.5:1 contrast ratio against their background. | Decided | 2026-12-15 |
-| D68 | **Type, icons, text and motion.** System fonts only (nothing downloaded): the system sans-serif for text, system monospace for titles. Simple line icons drawn in code (SVG); the Resume icon is a document. Sentence case for labels and buttons. Dates read like "15 Dec 2026". Windows fade and scale in quickly; with reduced motion they appear without animation. Tap targets are at least 44px; every control has a visible focus ring. | Decided | 2026-12-15 |
+| D67 | **Colours: muted cyberpunk.** Dark, green, Matrix-like, professional, not neon. Background `#0B0F0C`, windows `#131A15`, raised parts `#1E2A22`, borders `#3A4F40`, accent `#6FBF7E`, text `#D6E2D8`. Contrast follows WCAG 2.2 AA: text at least 4.5:1 against its background; the edges of buttons and other controls, and focus rings, at least 3:1; purely decorative borders are exempt. | Decided | 2026-12-15 |
+| D68 | **Type, icons, text and motion.** System fonts only (nothing downloaded): the system sans-serif for text, system monospace for titles. Simple line icons drawn in code (SVG) for About, Resume (a document) and Blog. Each project's icon is its own image (D38); until Riaz supplies them, projects use dummy placeholder images. Sentence case for labels and buttons. Dates read like "15 Dec 2026". Windows fade and scale in over **150ms**; with reduced motion they appear without animation. Tap targets are at least 44px; every control has a visible focus ring. | Decided | 2026-12-15 |
 
 ## Build and publish
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
 | D69 | **Tech stack: Astro with React islands.** Astro builds every page to plain HTML ahead of time. React runs only in the interactive parts (the desktop, icons and windows). Navigation between windows keeps the desktop in place without a full reload; how (Astro's client router or a small custom one) is settled by a short test build in section 2 and recorded in `06-tech-stack.md`. Chosen for speed: the less JavaScript a page sends, the faster it is on GitHub Pages. Details in `06-tech-stack.md`. | Decided | 2026-12-15 |
-| D71 | **Speed budget.** Every page sends at most **80 KB of JavaScript** (compressed), checked by an automated test. | Proposed | 2026-12-15 |
-| D70 | **Publishing.** GitHub Actions builds the site and publishes it to GitHub Pages on every push to `main`. Only the built site is published; `docs/`, tests and tooling are not. The GitHub Pages source is set to "GitHub Actions". | Decided | 2026-12-15 |
+| D71 | **Speed budget.** Every page sends at most **80 KB of JavaScript**, measured by gzip-compressing the built JavaScript files a page loads, and checked by an automated test. | Decided | 2026-12-15 |
+| D70 | **Publishing.** GitHub Actions builds the site, runs the Playwright checks, and publishes it to GitHub Pages. If any check fails, nothing is published. Until the Launch section (7), publishing runs only when started by hand, so the old teaser page stays live; from Launch on, it runs on every push to `main`. Only the built site is published; `docs/`, tests and tooling are not. The GitHub Pages source is set to "GitHub Actions". | Decided | 2026-12-15 |
 | D49 | **Playwright is the test tool.** Automated checks run in Playwright, in Chromium and WebKit (close to Safari, not identical), on Riaz's Mac and on GitHub Actions. Every test is proven able to fail (P6). Real-device manual checks still apply. | Decided | 2026-12-08; reworded 2026-12-15 |
 | D72 | **The old teaser page is archived, not deleted.** The "under construction" page that was live before the new site is moved to `archive/` with its history and is not published. | Decided | 2026-12-15 |
 
@@ -147,6 +148,7 @@ Listed in `docs/roadmap.md` ("After the first release").
 | 2026-12-15 | Open items O4, O7, O17, O23 | Dropped | They only applied to the drawn device, iPad add-on, folder panel or tablet layout |
 | 2026-12-15 | In-app browser checks (LinkedIn, Instagram) a first-release gate | D63 (not part of the first release) | Riaz isn't sharing on social media yet |
 | 2026-12-15 | Every commit needs a separate go (D31) | D31 reworded, D73 (standing go inside the build flow) | Speed: Riaz handed the build over |
+| 2026-12-15 | Council questions: publishing timing, failing tests, project icons, keyboard, empty Blog, icon overlap, animation speed, contrast, the 500px rule, speed budget | D70, D68, D76, D58, D54, D67, D52, D71 | Riaz approved the council's recommendations; project icons use dummy images until Riaz supplies real ones |
 | 2026-12-15 | `_config.yml` kept project notes off the live site (D33) | D70 (only the built site is published) | The site is now built by GitHub Actions; the Jekyll config no longer applies |
 
 ## Superseded
