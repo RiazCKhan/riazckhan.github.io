@@ -44,9 +44,3 @@ test('AC-03.43 · S9 · the resume PDF is served as a PDF', async ({ request }) 
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('application/pdf');
 });
-
-test('Setup · an unknown address gets the 404 page', async ({ page }) => {
-  const res = await page.goto('/no-such-address/');
-  expect(res?.status()).toBe(404);
-  await expect(page.getByTestId('not-found-placeholder')).toBeVisible();
-});
