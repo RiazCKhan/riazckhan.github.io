@@ -29,7 +29,7 @@ Packages beyond these need Riaz's go (D73).
 | `public/` | Files served as-is, such as `resume.pdf`. |
 | `tests/e2e/` | Playwright checks. |
 | `tests/fixtures/content/default/` | Test content (`03`). One post date is unquoted on purpose, so both date styles stay tested. |
-| `tests/fixtures/content/zero-posts/` | The zero-posts build: same as default, no posts. |
+| `tests/.generated/` | The zero-posts and many-icons content, generated from the default content before each test run by `scripts/make-fixtures.mjs` (git-ignored). |
 | `archive/under-construction/` | The old teaser page (D72). Not built or published. |
 | `docs/` | Specs and process notes. Not built or published. |
 
@@ -55,9 +55,10 @@ The build checks every file against this format and stops with an error if a req
 | `npm run dev` | Local preview with live reload. |
 | `npm run build` | Builds the real site into `dist/`. |
 | `npm run build:test` | Builds with the test content into `dist-test/`. |
-| `npm run build:test-zero` | Builds the zero-posts set into `dist-test-zero/`. |
+| `npm run build:test-zero` | Generates and builds the zero-posts set into `dist-test-zero/`. |
+| `npm run build:test-many` | Generates and builds the many-icons set into `dist-test-many/`. |
 | `npm run check:content` | Runs the content script on its own. |
-| `npm test` | Builds both test sets fresh, serves them (ports 4401 and 4402, never reusing a running server), and runs every Playwright check in Chromium and WebKit. Both the builds and the browsers use the `America/Los_Angeles` time zone, so a date shown a day off is caught. |
+| `npm test` | Builds the three test sets fresh, serves them (ports 4401, 4402 and 4403, never reusing a running server), and runs every Playwright check in Chromium and WebKit. Both the builds and the browsers use the `America/Los_Angeles` time zone, so a date shown a day off is caught. |
 
 ## Publishing (D70)
 
@@ -67,17 +68,17 @@ The build checks every file against this format and stops with an error if a req
 
 ## Switching windows without a reload (D69)
 
-A trial build compared approaches. **Astro's built-in client router (`<ClientRouter />`) is the proposed choice, pending O26:**
+A trial build compared approaches. **Astro's built-in client router (`<ClientRouter />`) is the choice:**
 
 - Clicking an icon fetches the next page and swaps it in. The top bar and icons are kept with `transition:persist`, so it never reloads.
 - Closing a window calls the router's `navigate('/', { state: { closed: true }, info: { closed: true } })`. Before the swap, a listener removes the About window from the incoming page when `info.closed` is set (a close), or when `history.state.closed` is set on a Back or Forward. A full reload ignores the closed mark, so `/` shows About again (D56).
 - Tested in Chromium and WebKit: load `/` → open Resume → close → Back → Forward → reload → Back → close → open About. Every step showed the right window and address.
 - Cost: about **7 KB** of JavaScript (compressed) for the router and the close script.
-- **Problem found in review:** the router saves scroll positions in the browser's session storage on every navigation, which breaks D11 (nothing stored). To decide (O26).
+- The router saves scroll positions in the browser's session storage (per tab, wiped when it closes). Riaz allowed this one use (D11, O26).
 
 ## React
 
-To decide (O25). The trial build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it.
+**No React in the first release** (D69, O25). The trial build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it.
 
 ## Checks in this section, and how each was proven to fail (P6)
 
@@ -95,6 +96,6 @@ A check that the zero-posts build is served was dropped: breaking it went unnoti
 
 ## Related
 
-- `decisions.md`: D49, D56, D60, D69–D73; open items O25, O26.
+- `decisions.md`: D11, D49, D56, D60, D69–D73.
 - `05-design-system.md`: tokens.
 - `03-app-model.md`: test content.
