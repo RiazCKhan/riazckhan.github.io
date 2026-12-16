@@ -79,7 +79,7 @@ Details and exact values live in `05-design-system.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D67 | **Colours: muted cyberpunk.** Dark, green, Matrix-like, professional, not neon. Background `#0B0F0C`, windows `#131A15`, raised parts `#1E2A22`, borders `#3A4F40`, accent `#6FBF7E`, text `#D6E2D8`. Contrast follows WCAG 2.2 AA: text at least 4.5:1 against its background; the edges of buttons and other controls, and focus rings, at least 3:1; purely decorative borders are exempt. | Decided | 2026-12-15 |
+| D67 | **Colours: muted cyberpunk.** Dark, green, Matrix-like, professional, not neon. Background `#0B0F0C`, windows `#131A15`, raised parts `#1E2A22`, borders `#3A4F40`, accent `#6FBF7E`, text `#D6E2D8`; plus two derived shades so contrast passes: muted text `#8FA596` and control edges `#5E7A64`. Contrast follows WCAG 2.2 AA: text at least 4.5:1 against its background; the edges of buttons and other controls, and focus rings, at least 3:1; purely decorative borders are exempt. | Decided | 2026-12-15 |
 | D68 | **Type, icons, text and motion.** System fonts only (nothing downloaded): the system sans-serif for text, system monospace for titles. Simple line icons drawn in code (SVG) for About, Resume (a document) and Blog. Each project's icon is its own image (D38); until Riaz supplies them, projects use dummy placeholder images. Sentence case for labels and buttons. Dates read like "15 Dec 2026". Windows fade and scale in over **150ms**; with reduced motion they appear without animation. Tap targets are at least 44px; every control has a visible focus ring. | Decided | 2026-12-15 |
 
 ## Build and publish
