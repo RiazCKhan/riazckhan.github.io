@@ -4,11 +4,11 @@ Status: Draft, rewritten 2026-12-15 for the desktop style (D51) · Decisions liv
 
 ## Summary
 
-An app is anything that opens in a window from an icon: About, Resume, Blog or a project. Posts open in a window too, from the Blog app's post list. This file says which apps exist, the order of their icons, and what each one shows. How windows open and close, and their addresses, are in `04`.
+An app is anything that opens in a window from an icon: About, Resume, Blog or a project. Posts are not apps; they open in a window from the Blog app's post list. This file says which apps exist, the order of their icons, and what each one shows. How windows open and close, and their addresses, are in `04`.
 
-## The apps
+## Apps and posts
 
-| App | Icons | Address (D56) | Rules |
+| App or post | Icons | Address (D56) | Rules |
 | --- | --- | --- | --- |
 | About | 1 | `/` | D65 |
 | Resume | 1 | `/resume/` | D40 |
@@ -50,21 +50,23 @@ How the parts are arranged and styled is in `05`.
 
 The checks run against this fixed test content (Playwright builds the site with it). The placeholder content (D66) is separate.
 
-Projects, in Riaz's chosen order. The order is deliberately not alphabetical and not by year.
+Projects, in Riaz's chosen order. The order is deliberately not alphabetical and not by year. Moss's ID differs from its name on purpose, to prove addresses use the ID (D60).
 
 | Position | ID | Name | Launches to | Launch address | Optional parts |
 | --- | --- | --- | --- | --- | --- |
-| 1 | zephyr | Zephyr | App Store page | `https://apps.apple.com/app/id0000000001` | All three; year 2024 |
-| 2 | atlas | Atlas | Website | `https://atlas.example.com/` | All three; year 2026 |
-| 3 | moss | Moss | Website | `https://moss.example.com/` | None |
+| 1 | zephyr | Zephyr | App Store page | `https://apps.apple.com/app/id0000000001` | All three; year 2026 |
+| 2 | atlas | Atlas | Website | `https://atlas.example.com/` | All three; year 2024 |
+| 3 | moss-garden | Moss | Website | `https://moss.example.com/` | None |
 
 Posts, stored in this order, which is deliberately not by date:
 
 | ID | Title | Date |
 | --- | --- | --- |
 | middle-post | Middle post | 2026-06-01 |
-| oldest-post | Oldest post | 2026-01-01 |
+| oldest-post | Oldest post | 2026-01-15 |
 | newest-post | Newest post with a long title that needs to wrap | 2026-11-01 |
+
+A second test build, the **zero-posts build**, has the same projects and no posts (how it is made: `06`). Playwright runs with the time zone `America/Los_Angeles`, so a date read as midnight UTC would show the wrong day.
 
 Newest first, the posts read: Newest post with a long title that needs to wrap, Middle post, Oldest post.
 
@@ -79,7 +81,7 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 - [ ] AC-03.3 · S9, mouse · on load · the `icon-label` texts of the three `project` icons read, in order: Zephyr, Atlas, Moss.
 - [ ] AC-03.4 · S2, touch · on load · the `data-app` values read, in order: about, resume, blog, project, project, project.
 - [ ] AC-03.5 · S2, touch · on load · the `icon-label` texts of the three `project` icons read, in order: Zephyr, Atlas, Moss.
-- [ ] AC-03.6 · S9, mouse, built with zero posts · on load · there is no `icon` with `data-app="blog"`.
+- [ ] AC-03.6 · S9, mouse, zero-posts build · on load · there is no `icon` with `data-app="blog"`.
 
 ### About
 
@@ -89,20 +91,20 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 
 - [ ] AC-03.8 · S9, mouse · open Blog · `post-list` contains 3 `post-link` elements.
 - [ ] AC-03.9 · S9, mouse · open Blog · the `post-link` titles read, in order: Newest post with a long title that needs to wrap, Middle post, Oldest post.
-- [ ] AC-03.10 · S9, mouse · open Blog · the first `post-link` shows the date "1 Nov 2026".
+- [ ] AC-03.10 · S9, mouse · open Blog · the `post-link` dates read, in order: 1 Nov 2026, 1 Jun 2026, 15 Jan 2026.
 - [ ] AC-03.11 · S2, touch · open Blog · `post-list` contains 3 `post-link` elements.
 
 ### Project
 
 - [ ] AC-03.12 · S9, mouse · open Zephyr · `project-name` inside `window` reads "Zephyr".
 - [ ] AC-03.13 · S9, mouse · open Zephyr · `window-title` reads "Zephyr".
-- [ ] AC-03.14 · S9, mouse · open Zephyr · `project-icon-image` is visible inside `window`.
+- [ ] AC-03.14 · S9, mouse · open Zephyr · `project-icon-image` has a `naturalWidth` above 0 (the image loaded).
 - [ ] AC-03.15 · S9, mouse · open Zephyr · `project-summary` is visible inside `window`.
 - [ ] AC-03.16 · S9, mouse · open Zephyr · `project-writeup` is visible inside `window`.
 - [ ] AC-03.17 · S9, mouse · open Zephyr · `project-tools` is visible inside `window`.
 - [ ] AC-03.18 · S9, mouse · open Zephyr · `project-source-link` is visible inside `window`.
 - [ ] AC-03.19 · S9, mouse · open Zephyr · `project-screenshots` is visible inside `window`.
-- [ ] AC-03.20 · S9, mouse · open Zephyr · `project-year` inside `window` reads "2024".
+- [ ] AC-03.20 · S9, mouse · open Zephyr · `project-year` inside `window` reads "2026".
 - [ ] AC-03.21 · S9, mouse · open Zephyr · `launch-button` links to `https://apps.apple.com/app/id0000000001`.
 - [ ] AC-03.22 · S9, mouse · open Zephyr · `launch-button` has no `target` attribute, or `target="_self"`.
 - [ ] AC-03.23 · S9, mouse · open Zephyr · `launch-button` reads "View on App Store".
@@ -120,7 +122,6 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 - [ ] AC-03.32 · S9, mouse · open the newest post · `post-text` is visible.
 - [ ] AC-03.33 · S2, touch · open the newest post · `post-title` is visible inside `window`.
 - [ ] AC-03.41 · S9, mouse · open the newest post · `all-posts-link` links to `/blog/`.
-- [ ] AC-03.42 · S9, mouse · open Resume · `window-title` reads "Resume".
 
 ### Resume
 
@@ -131,6 +132,12 @@ Newest first, the posts read: Newest post with a long title that needs to wrap, 
 - [ ] AC-03.38 · S9, mouse · open Resume · `resume-link-email` links to an address starting with `mailto:`.
 - [ ] AC-03.39 · S9, mouse · open Resume · `window` contains no `tel:` link.
 - [ ] AC-03.40 · S2, touch · open Resume · `resume-content` is visible inside `window`.
+- [ ] AC-03.42 · S9, mouse · open Resume · `window-title` reads "Resume".
+- [ ] AC-03.43 · S9, mouse · request the `resume-pdf` address · the response status is 200 and its content type is `application/pdf`.
+
+### IDs (D60)
+
+- [ ] AC-03.44 · S9, mouse · open Moss · the address is `/projects/moss-garden/`.
 
 ### Manual checks
 

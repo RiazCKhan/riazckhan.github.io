@@ -20,6 +20,9 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Window** | The panel an app opens in. |
 | **Not found window** | The window shown for an address the site doesn't have. |
 | **Title bar** | The strip across the top of a window showing its title and the close icon. |
+| **Window title** | The text in a window's title bar. |
+| **Icon column** | The desktop view's arrangement of icons down the left side. |
+| **Icon grid** | The phone view's arrangement of icons in rows. |
 | **Close icon** | The X in a window's title bar that closes it. |
 | **Responsive** | Rearranges to fit the space (e.g. more icons per row), instead of stretching. |
 | **Safe area** | Parts of a real phone screen covered by hardware or system UI (notch, Dynamic Island, home indicator, rounded corners). |
@@ -31,14 +34,16 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | Term | Meaning |
 | --- | --- |
 | **Address** | The part of the web address after the domain, such as `/resume/`. Each window has one. |
-| **App ID** | An app's or post's permanent short name, used in its address, such as `atlas` or `resume`. |
+| **ID** | The permanent short name of an app or post, used to build its address, such as `atlas` or `resume`. |
+| **Back** | The browser's Back button, or the phone's back gesture, which returns to the previous history entry. |
+| **History state** | A small note the site stores with a history entry, read when Back or Forward returns to it. |
 | **History entry** | One step the browser's Back button can return to. |
 
 ## Apps
 
 | Term | Meaning |
 | --- | --- |
-| **App** | Anything that opens in a window from an icon: About, Resume, Blog or a project. A post also opens in a window, from the Blog app. |
+| **App** | Anything that opens in a window from an icon: About, Resume, Blog or a project. A post is not an app: it opens in a window from the Blog app's post list. |
 | **About app** | The app with a short introduction to Riaz. |
 | **Resume app** | The app that holds Riaz's resume and contact links. |
 | **Resume content** | Riaz's resume written out as text inside the Resume app (as opposed to the PDF file). |
@@ -48,6 +53,8 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Project** | One piece of work Riaz built. |
 | **App Store project** | A project whose live project is an App Store page. |
 | **Website project** | A project whose live project is a website. |
+| **Write-up** | A project's short description of what it is and how it was built. |
+| **Tools used** | The languages, frameworks and services a project was built with. |
 | **Optional part** | A part of a project that it may leave out: source code link, screenshots or year. |
 | **Live project** | The real, public version of a project: its App Store page or its website. |
 | **Launch button** | The button in a project's window that opens the live project. |
@@ -85,7 +92,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Acceptance check (AC)** | A single pass/fail test of one result, with a fixed viewport, input type and expected result. |
 | **Manual check (MC)** | A check done by a person instead of an automated test. |
 | **Test matrix** | The fixed list of viewport sizes and input types the checks run at. Lives in `01`. |
-| **Visible** | In a check: on screen and not hidden. |
+| **Visible** | In a check: has a non-zero size and is not hidden. |
 | **Absent** | In a check: not in the page at all. |
 | **Links to** | In a check: the element's link address (`href`) is exactly the value given; the link is not followed. |
 | **Test content** | The fixed, made-up projects and posts that acceptance checks run against. |
