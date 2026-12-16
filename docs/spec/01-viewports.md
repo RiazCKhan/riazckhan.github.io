@@ -24,8 +24,16 @@ The site looks like a computer desktop (D51). Large viewports get the **desktop 
 
 ## Phone view (D55)
 
-- Top bar, icon grid and full-screen windows: D55.
+- Top bar, icon grid and windows that fill the space below the top bar: D55.
 - Dynamic viewport height, `viewport-fit=cover` and safe areas: D74.
+
+**How it is built** (so the phone view works before any script runs, and survives the router):
+- The layout switches with a CSS media query, `(width < 768px), (height < 500px)` (D52). Nothing in the layout reads `data-view`.
+- `data-view` on `<html>` mirrors the same query for tests and scripts. It is set three ways, because the router replaces `<html>`'s attributes on every swap: by a small inline script in `<head>` before the first paint, on the incoming page in the router's before-swap step, and by a listener when the query's result changes.
+- The icon grid replaces the desktop's icon column: normal (horizontal) writing, rows of 88px cells, centred, with 16px side padding (`--icon-area-pad`), rows `--icon-cell-height` tall, and it scrolls vertically if the icons don't fit (D59).
+- The window is placed over the icon grid (not beside it), from the top bar's bottom edge to the viewport's bottom edge, full width, with square corners, no outline and no shadow. Its desktop width, margin and gaps don't apply.
+- Safe areas are **padding inside** the top bar, the title bar and the window body (`--safe-*`), never margins, so the window still spans the full width and height. The top bar grows by the top safe area: its height is `--top-bar-height` plus `--safe-top`.
+- The space below the top bar is set with fixed positioning to the viewport's edges, which follows the visible height the same way dvh does (D74).
 
 ## Everywhere
 
@@ -72,6 +80,8 @@ Selectors: the page root (`<html>`) carries `data-view="desktop|phone"`. Element
 
 Each check names its sizes; the input is the one the matrix gives each size. Icon clicks, keyboard, addresses and Back are checked in `04`.
 
+Checks wait for the window's 150ms animation to finish before measuring it. Resizes don't reload the page; checks that say "without reloading" also prove it by marking the page first.
+
 **View**
 - [ ] AC-01.1 · All sizes · `data-view` equals the matrix's expected view.
 - [ ] AC-01.2 · S9, mouse, resize to S13 without reloading · `data-view` changes from `desktop` to `phone`.
@@ -90,12 +100,18 @@ Each check names its sizes; the input is the one the matrix gives each size. Ico
 - [ ] AC-01.11 · S7, touch, tap the Resume icon · `window` is visible (touch works in the desktop view).
 
 **Phone view** · the window checks load `/resume/`
-- [ ] AC-01.12 · S2, S4, S13, S15, S16 · `window` width equals the viewport width.
-- [ ] AC-01.13 · S2 · `window` bottom edge equals the browser's inner height (`innerHeight`), ±1px.
+- [ ] AC-01.12 · S1–S5, S13, S15, S16, S18 · `window` width equals the viewport width and its left edge is 0.
+- [ ] AC-01.32 · S2 · `window`'s top edge equals `top-bar`'s bottom edge, ±1px.
+- [ ] AC-01.13 · S2 · `window` bottom edge equals the browser's inner height (`innerHeight`), ±1px. (Playwright has no browser toolbars, so the real dvh behaviour is MC-01.1.)
+Icon-grid checks load `/`, close the About window, then measure. "First row" means the icons whose top edge equals the first icon's.
+
 - [ ] AC-01.14 · S1 · the first row of `icons` holds 3 icons (D55: 88px cells, 16px side padding).
 - [ ] AC-01.15 · S2 · the first row of `icons` holds 4 icons.
 - [ ] AC-01.16 · S5 · the first row of `icons` holds 6 icons (all of them; the grid rearranges, it doesn't stretch).
 - [ ] AC-01.17 · S4 · the first row of `icons` holds 6 icons.
+- [ ] AC-01.33 · S18 · the first row of `icons` holds 4 icons.
+- [ ] AC-01.34 · S2 · neighbouring icons in the first row are 88px apart (±1), so the grid doesn't stretch.
+- [ ] AC-01.35 · many-icons build, S1 · the last `icon` can be scrolled into view inside `icons`.
 
 **View change with a window open (D62)**
 - [ ] AC-01.18 · S9, mouse, resize to S13 · `window` is visible.
@@ -105,12 +121,12 @@ Each check names its sizes; the input is the one the matrix gives each size. Ico
 **Phone screens (D74) and zoom (D26)**
 - [ ] AC-01.21 · S2 · the viewport meta tag contains `width=device-width`.
 - [ ] AC-01.22 · S2 · the viewport meta tag contains `viewport-fit=cover`.
-- [ ] AC-01.23 · S2, with the page's `--safe-top` custom property set to 47px in the test · `top-bar`'s computed `padding-top` is at least 47px. (The CSS reads every safe-area inset through `--safe-top`, `--safe-right`, `--safe-bottom` and `--safe-left`, which default to `env(safe-area-inset-*)`.)
+- [ ] AC-01.23 · S2, with `--safe-top` set to 47px on `<html>` in the test · `top-bar-name`'s top edge is at least 47px from the top of the viewport. (The CSS reads every safe-area inset through `--safe-top`, `--safe-right`, `--safe-bottom` and `--safe-left`, which default to `env(safe-area-inset-*)`.)
 - [ ] AC-01.24 · S9 · the viewport meta tag does not contain `user-scalable=no` or `maximum-scale`.
 - [ ] AC-01.25 · S2 · `body`'s computed `touch-action` is `auto` and `overscroll-behavior` is `auto`.
-- [ ] AC-01.26 · All sizes, on `/` and on `/resume/` · `document.documentElement.scrollWidth <= clientWidth`.
-- [ ] AC-01.27 · All sizes · `html` and `body` computed `overflow-x` are not `hidden` (so AC-01.26 can't be passed by hiding overflow).
-- [ ] AC-01.28 · S1, load the newest post (test content, `03`) · every element inside `window` has a right edge at most the viewport width.
+- [ ] AC-01.26 · All sizes (S1–S18), on `/` and on `/resume/` · `document.documentElement.scrollWidth <= clientWidth`.
+- [ ] AC-01.27 · All sizes (S1–S18) · `html` and `body` computed `overflow-x` are not `hidden` (so AC-01.26 can't be passed by hiding overflow).
+- [ ] AC-01.28 · S1, load the newest post (test content, `03`, which includes a long unbroken address, a code block and a table) · every rendered element inside `window` has a right edge at most the viewport width. Not counted: elements that aren't displayed, and the contents of a code block or table, which scroll sideways inside their own box.
 
 **Nothing remembered (D11)**
 - [ ] AC-01.29 · S9, open and close a window, then reload · `localStorage` and cookies are empty, and `sessionStorage` holds only the router's keys (starting `astro:`), as D11 allows.

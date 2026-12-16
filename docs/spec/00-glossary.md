@@ -24,6 +24,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Window title** | The text in a window's title bar. |
 | **Icon column** | The desktop view's arrangement of icons down the left side. |
 | **Icon grid** | The phone view's arrangement of icons in rows. |
+| **Cell** | The space one icon takes in the icon column or grid, including the spacing around it. |
 | **Close icon** | The X button in a window's title bar that closes it. |
 | **Bare desktop** | The desktop with no window open. |
 | **Focus** | Which control the keyboard is on; pressing Enter acts on it. |

@@ -140,3 +140,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: the test build checked only the behaviour being compared, not every decision the choice touches.
 - What we changed: opened O26 for Riaz; when testing a tool or library, check it against every decision it touches (storage, size, accessibility), not just the feature.
 - Status: Open (first time)
+
+### 2026-12-15 · A spec value changed but the code didn't
+- What happened: the council changed the title bar height to 44px in `05`, but `tokens.css` kept 40px. The 44px close button stuck out of the bar, and no check noticed, because AC-05.11 measures the button, not the bar.
+- Why: spec-only fixes were merged without searching the code for the same value.
+- What we changed: fixed the token; when a council or review changes a value in a spec, search `src/` for it in the same commit.
+- Status: Open (first time)
