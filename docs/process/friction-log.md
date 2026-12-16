@@ -200,3 +200,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: the checks read the CSS that asks for the pattern, not the pixels it produces. This is P11 again.
 - What we changed: fixed the escape; AC-05.23 counts real screenshot pixels that differ from the background. For anything visual, at least one check looks at the rendered result.
 - Status: → P11 (applied)
+
+### 2026-12-16 · A package was used without Riaz's go
+- What happened: the favicon script and a wallpaper check imported `sharp`, an image package Astro installs only optionally. It was never approved or declared, so a missing optional install would have broken a whole test file. The reviewer caught it.
+- Why: "already in node_modules" was treated as "already approved".
+- What we changed: both now use Playwright (approved). A package counts as added when our code imports it, whether or not something else installs it.
+- Status: Open (first time)

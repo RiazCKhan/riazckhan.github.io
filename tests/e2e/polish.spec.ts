@@ -3,7 +3,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import sharp from 'sharp';
 import { use, MANY } from './sizes';
 
 test.use(use('S9'));
@@ -137,12 +136,18 @@ test('AC-05.17 · icon labels keep 4.5:1 on the wallpaper', async ({ page }) => 
 test('AC-05.23 · the wallpaper really draws: an empty part of the desktop is not plain background', async ({ page }) => {
   await closeAbout(page);
   // Right of the icon column, below the top bar: nothing but wallpaper there on the bare desktop.
-  const png = await page.screenshot({ clip: { x: 200, y: 80, width: 600, height: 400 } });
-  const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+  const png = (await page.screenshot({ clip: { x: 200, y: 80, width: 600, height: 400 } })).toString('base64');
   const bg = parse(await token(page, '--color-bg'));
-  let differing = 0;
-  for (let i = 0; i < data.length; i += info.channels)
-    if (Math.abs(data[i] - bg[0]) + Math.abs(data[i + 1] - bg[1]) + Math.abs(data[i + 2] - bg[2]) > 3) differing++;
+  // Decode the screenshot's pixels in the page (canvas), so no image package is needed.
+  const differing = await page.evaluate(async ([b64, bg]) => {
+    const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+    const c = new OffscreenCanvas(img.width, img.height).getContext('2d')!;
+    c.drawImage(img, 0, 0);
+    const d = c.getImageData(0, 0, img.width, img.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 3) n++;
+    return n;
+  }, [png, bg] as const);
   expect(differing).toBeGreaterThan(500);
 });
 
@@ -173,7 +178,7 @@ test('AC-05.22 · no hard-coded colours, radii or shadows outside tokens.css', (
     // The theme-color meta tag can't read CSS; it is checked against the token by AC-05.19.
     const text = readFileSync(f, 'utf8').replace(/<meta name="theme-color"[^>]*>/, '');
     // Colours inside the wallpaper's mask SVG don't show (only its shape does), and it has none anyway.
-    for (const m of text.matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![\w-])|rgba?\(|(border-radius|box-shadow):[^;]*\d+px/g))
+    for (const m of text.matchAll(/#[0-9a-fA-F]{3,8}\b(?![\w-])|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(|(border(-\w+)*-radius|box-shadow):[^;]*\d+px/g))
       bad.push(`${f}: ${m[0]}`);
   }
   expect(bad).toEqual([]);
