@@ -1,6 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
+import Desktop from '../layouts/Desktop.astro';
 ---
-<Base title="Not found">
-  <main data-testid="not-found-placeholder"><p>Not found. <a href="/">Go home</a></p></main>
-</Base>
+<Desktop title="Not found" app="none">
+  <div class="prose">
+    <p>There's nothing at this address.</p>
+    <p><a href="/" data-testid="not-found-home-link">Go to the desktop</a></p>
+  </div>
+</Desktop>

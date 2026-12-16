@@ -5,6 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
 // Ports differ from Astro's default (4321) so a running `npm run dev` is never tested by mistake,
 // and servers are never reused, so every run tests a fresh build.
 export const ZERO_POSTS_URL = 'http://localhost:4402';
+export const MANY_ICONS_URL = 'http://localhost:4403';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -15,6 +16,13 @@ export default defineConfig({
     {
       command: 'npm run build:test && npx astro preview --outDir dist-test --port 4401 --ignore-lock',
       url: 'http://localhost:4401/',
+      env: { TZ: 'America/Los_Angeles' },
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    {
+      command: 'npm run build:test-many && npx astro preview --outDir dist-test-many --port 4403 --ignore-lock',
+      url: `${MANY_ICONS_URL}/`,
       env: { TZ: 'America/Los_Angeles' },
       reuseExistingServer: false,
       timeout: 120_000,

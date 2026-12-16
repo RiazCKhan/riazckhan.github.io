@@ -27,7 +27,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | --- | --- | --- | --- |
 | D52 | **Two views, chosen by size only.** The **phone view** is used when the viewport is under **768px wide**, or under **500px tall** (a phone in landscape). Every other viewport gets the **desktop view**, including tablets 768px wide or more. Input type (touch or mouse) is not checked. The view follows the viewport live as it is resized or turned. | Decided | 2026-12-15 |
 | D9 | **Android.** Android phones and tablets get the same site as everyone else. Android-specific styling comes after the first release. | Decided | handoff; reworded 2026-12-15 |
-| D11 | **Nothing is remembered between visits** (no cookies, no local or session storage). | Decided | handoff; reworded 2026-12-15 |
+| D11 | **Nothing is remembered between visits** (no cookies, no local storage). The one exception is the router's scroll positions in session storage, which belong to one browser tab and are wiped when it closes (O26). | Decided | handoff; reworded 2026-12-15 |
 | D26 | **No zoom or bounce blocking.** Pinch zoom, double-tap zoom and page bounce all behave as the browser normally does. | Decided | 2026-12-04 |
 
 ## The desktop and phone views
@@ -35,7 +35,7 @@ Progress and order of work: see `docs/roadmap.md`.
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
 | D53 | **Desktop view.** A top bar across the top with Riaz's name on the left. Icons in a column down the left side; if they don't fit, they wrap into more columns (D59). Behind them, a dark wallpaper with a faint, still green code pattern (no animation). | Decided | 2026-12-15 |
-| D54 | **Windows (desktop view).** A window has a title bar showing its title and a close icon (X). It opens centred horizontally at **60% of the viewport width** (value found with the prototype). If centring would cover any icon, it moves right just enough to clear the icons (keeping a 24px gap), staying 60% wide. Vertically it fills the space below the top bar, leaving a **24px** gap above and below. Its content scrolls inside it. No dragging, resizing or maximise in the first release. Icons are never covered and stay clickable while a window is open: opening another icon replaces the window. | Decided | 2026-12-15 |
+| D54 | **Windows (desktop view).** A window has a title bar showing its title and a close icon (X). It opens centred horizontally at **60% of the viewport width** (value found with the prototype). If centring would cover any icon, it moves right just enough to clear the icons (keeping a 24px gap). Vertically it fills the space below the top bar, leaving a **24px** gap above and below. Its content scrolls inside it. When icons wrap into more columns and 60% no longer fits to their right, the window narrows to fill the space right of the icons, keeping its 24px gaps (O27). No dragging, resizing or maximise in the first release. Icons are never covered and stay clickable while a window is open: opening another icon replaces the window. | Decided | 2026-12-15 |
 | D21 | **One window at a time.** Closed with the close icon or the Esc key. | Decided | 2026-12-04; reworded 2026-12-15 |
 | D55 | **Phone view.** The top bar, then the icons in a grid of **88px-wide cells** (spacing between icons included in the 88px) with 16px side padding, as many per row as fit (more per row on wider screens, never stretched). A window fills the screen below the top bar, with the same title bar and close icon. | Decided | 2026-12-15 |
 | D74 | **Phone screens.** Heights use dynamic viewport height (dvh), so nothing is cut off when mobile toolbars expand or collapse. The viewport meta tag includes `viewport-fit=cover`, and the top bar and windows stay clear of safe areas. No view ever scrolls horizontally. | Decided | 2026-12-15 |
@@ -86,7 +86,7 @@ Details and exact values live in `05-design-system.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D69 | **Tech stack: Astro with React islands.** Astro builds every page to plain HTML ahead of time. React runs only in the interactive parts (the desktop, icons and windows). Navigation between windows keeps the desktop in place without a full reload; how (Astro's client router or a small custom one) is settled by a trial build in section 2 and recorded in `06-tech-stack.md`. Chosen for speed: the less JavaScript a page sends, the faster it is on GitHub Pages. Details in `06-tech-stack.md`. | Decided (whether React runs in the first release is reopened by O25) | 2026-12-15 |
+| D69 | **Tech stack: Astro, with React islands where needed.** Astro builds every page to plain HTML ahead of time. The first release ships no React: its interactive parts (opening, closing, Esc, focus) are Astro's client router plus a little plain script, about 7 KB (O25). React stays installed for any later part that needs it. Navigation between windows keeps the top bar and icons in place without a full reload, using Astro's client router (trial build in `06-tech-stack.md`). Chosen for speed: the less JavaScript a page sends, the faster it is on GitHub Pages. Details in `06-tech-stack.md`. | Decided | 2026-12-15 |
 | D71 | **Speed budget.** Every page sends at most **80 KB of JavaScript**, measured by gzip-compressing the built JavaScript files a page loads, and checked by an automated test. | Decided | 2026-12-15 |
 | D70 | **Publishing.** GitHub Actions builds the site, runs the Playwright checks, and publishes it to GitHub Pages. If any check fails, nothing is published. Until the Launch section (7), publishing runs only when started by hand, so the old teaser page stays live; from Launch on, it runs on every push to `main`. Only the built site is published; `docs/`, tests and tooling are not. The GitHub Pages source is set to "GitHub Actions". | Decided | 2026-12-15 |
 | D49 | **Playwright is the test tool.** Automated checks run in Playwright, in Chromium and WebKit (close to Safari, not identical), on Riaz's Mac and on GitHub Actions. Every test is proven able to fail (P6). Real-device manual checks still apply. | Decided | 2026-12-08; reworded 2026-12-15 |
@@ -109,13 +109,9 @@ Details and exact values live in `05-design-system.md`.
 
 Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 
-Every earlier open item (O1, O4, O7, O9, O10, O13–O17, O20–O24) was decided or dropped on 2026-12-15; see "Changes". Numbers O1–O24 are never reused.
+Every earlier open item (O1–O27) was decided or dropped; see "Changes". Numbers O1–O27 are never reused.
 
-| ID | Question | Where it gets decided |
-| --- | --- | --- |
-| O25 | **React in the first release.** The desktop's interactive parts need only Astro's router and a few lines of plain script (about 7 KB). Making them a React island adds 69 KB, leaving a page at about 76 KB of the 80 KB budget (D71). Use React for the desktop and windows anyway (as D69 says), or ship no React in the first release and keep it installed for later parts that need it? Measured in `06`. | Before section 3 |
-| O27 | **When a window can't fit beside the icons.** On short screens (e.g. 800 × 500) the icons wrap into two columns, and a 60%-wide window with its 24px gaps no longer fits to their right. Narrow the window, make the icon column scroll instead of wrapping, or let the window cover icons? | Before section 3 |
-| O26 | **Astro's router writes to session storage** (scroll positions, per tab, gone when the tab closes), which breaks D11's "no session storage". Allow that one use (it remembers nothing between visits), or write a small custom router (about 2–3 KB, no storage)? See `06`. | Before section 3 |
+None at the moment.
 
 ## Later (after the first release)
 
@@ -153,6 +149,7 @@ Listed in `docs/roadmap.md` ("After the first release").
 | 2026-12-15 | In-app browser checks (LinkedIn, Instagram) a first-release gate | D63 (not part of the first release) | Riaz isn't sharing on social media yet |
 | 2026-12-15 | Every commit needs a separate go (D31) | D31 reworded, D73 (standing go inside the build flow) | Speed: Riaz handed the build over |
 | 2026-12-15 | Council questions: publishing timing, failing tests, project icons, keyboard, empty Blog, icon overlap, animation speed, contrast, the 500px rule, speed budget | D70, D68, D76, D58, D54, D67, D52, D71 | Riaz approved the council's recommendations; project icons use dummy images until Riaz supplies real ones |
+| 2026-12-15 | O25 React in the first release; O26 router session storage; O27 window beside wrapped icons | D69 (no React in the first release), D11 (router scroll positions allowed), D54 (window narrows) | Riaz chose the recommendations: React would spend most of the speed budget for no visible gain; the router's per-tab storage remembers nothing between visits |
 | 2026-12-15 | `_config.yml` kept project notes off the live site (D33) | D70 (only the built site is published) | The site is now built by GitHub Actions; the Jekyll config no longer applies |
 
 ## Superseded

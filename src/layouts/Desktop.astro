@@ -1,0 +1,125 @@
+---
+// Every address uses this layout (04): top bar, icons, and at most one window.
+// The router keeps the top bar and icons in place between windows (D69).
+import { ClientRouter } from 'astro:transitions';
+import Base from './Base.astro';
+import TopBar from '../components/TopBar.astro';
+import Icons from '../components/Icons.astro';
+import Window from '../components/Window.astro';
+
+interface Props {
+  title: string; // window title (D75)
+  app: 'about' | 'resume' | 'blog' | 'project' | 'none';
+  id?: string;
+  tabTitle?: string; // browser tab title; defaults to "<title> · Riaz Khan"
+}
+const { title, app, id, tabTitle } = Astro.props;
+---
+<Base title={tabTitle ?? title}>
+  <ClientRouter slot="head" fallback="none" />
+  <TopBar />
+  <div class="desktop" data-testid="desktop">
+    <Icons />
+    <main class="window-area">
+      <Window title={title} app={app} id={id}><slot /></Window>
+    </main>
+  </div>
+</Base>
+
+<style>
+  .desktop {
+    position: fixed; inset: calc(var(--top-bar-height) + var(--safe-top)) 0 0 0;
+    display: flex;
+  }
+  .window-area {
+    flex: 1; min-width: 0; display: flex;
+    padding-block: var(--window-gap) calc(var(--window-gap) + var(--safe-bottom));
+  }
+  /* D54: 60% wide and centred on the viewport; moved right of the icons, and narrowed, when needed. */
+  .window-area > :global(.window) {
+    --w: min(var(--window-width), calc(100% - 2 * var(--window-gap)));
+    width: var(--w);
+    margin-left: max(var(--window-gap), calc((100vw - var(--w)) / 2 - (100vw - 100%)));
+  }
+</style>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+
+  // Where focus goes after a swap (D76). Set from each navigation's own info in before-swap,
+  // so a quick Esc during an opening can't pick up the wrong target.
+  type Target = { app: string; id?: string } | null;
+  let focusTarget: Target = null;
+
+  const win = () => document.querySelector<HTMLElement>('[data-testid="window"]');
+
+  function iconFor(app: string, id?: string): HTMLElement | null {
+    const icons = [...document.querySelectorAll<HTMLElement>('[data-testid="icon"]')];
+    return (
+      icons.find((i) => i.dataset.app === app && (app !== 'project' || i.dataset.id === id)) ?? icons[0] ?? null
+    );
+  }
+
+  function closeWindow() {
+    const w = win();
+    if (!w) return;
+    // D56: the bare desktop at "/", marked closed in the history state.
+    navigate('/', { state: { closed: true }, info: { closed: true, app: w.dataset.app ?? 'none', id: w.dataset.id } });
+  }
+
+  // Remove the About window from the incoming "/" page when this is a close, or Back/Forward to a closed entry.
+  document.addEventListener('astro:before-swap', (e) => {
+    const info = e.info as { closed?: boolean; app?: string; id?: string } | undefined;
+    focusTarget = info?.closed ? { app: info.app ?? 'none', id: info.id } : null;
+    const closed = info?.closed || (e.navigationType === 'traverse' && history.state?.closed);
+    if (closed) {
+      e.newDocument.querySelector('[data-testid="window"]')?.remove();
+      e.newDocument.title = 'Riaz Khan';
+    }
+  });
+
+  // D76: after any move between windows, focus goes into the window that opened, or, with no window
+  // (a close, or Back/Forward to the bare desktop), to the icon of the closed window or the first icon.
+  // A direct load (no swap) leaves focus where the browser puts it.
+  let swapped = false;
+  document.addEventListener('astro:after-swap', () => { swapped = true; });
+  document.addEventListener('astro:page-load', () => {
+    if (!swapped) return;
+    swapped = false;
+    const title = document.querySelector<HTMLElement>('[data-testid="window-title"]');
+    if (title) title.focus();
+    else iconFor(focusTarget?.app ?? 'none', focusTarget?.id)?.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (t.closest('[data-close]')) { closeWindow(); return; }
+    // Let the browser handle new-tab clicks (Cmd/Ctrl/Shift, middle button).
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const icon = t.closest<HTMLAnchorElement>('[data-testid="icon"]');
+    if (!icon) return;
+    const samePage = new URL(icon.href).pathname === location.pathname;
+    if (samePage && win()) {
+      // The icon of the window already open: no new history entry; focus the window.
+      e.preventDefault();
+      document.querySelector<HTMLElement>('[data-testid="window-title"]')?.focus();
+    } else if (samePage) {
+      // About from the bare desktop (same address "/"). The router never adds an entry for the address
+      // it is already on, so add one in its own format (index + 1), then let it swap About in (D56).
+      e.preventDefault();
+      const st = history.state ?? {};
+      history.pushState({ index: (st.index ?? 0) + 1, sequence: st.sequence, scrollX: 0, scrollY: 0 }, '', icon.href);
+      navigate(icon.href, { history: 'replace' });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && win()) { e.preventDefault(); closeWindow(); return; }
+    // Links ignore Space; icons open with it too (D76).
+    const t = e.target as Element;
+    if ((e.key === ' ' || e.key === 'Spacebar') && t instanceof HTMLElement && t.dataset.testid === 'icon') {
+      e.preventDefault();
+      if (!e.repeat) t.click();
+    }
+  });
+</script>

@@ -8,6 +8,8 @@ playwright-report/
 dist/
 dist-test/
 dist-test-zero/
+dist-test-many/
+tests/.generated/
 .astro/
 
 # Local secrets (never commit)

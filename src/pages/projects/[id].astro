@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Desktop from '../../layouts/Desktop.astro';
+import { getProjects, type Project } from '../../lib/content';
+import { render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props as { project: Project };
+const { Content } = await render(project);
+const p = project.data;
+const launchLabel = p.launch.kind === 'app-store' ? 'View on App Store' : 'Visit website'; // D44
+---
+<Desktop title={p.name} app="project" id={project.id}>
+  <article class="prose">
+    <header class="project-head">
+      <Image src={p.icon} alt="" width={72} height={72} loading="eager" class="project-icon-image" data-testid="project-icon-image" />
+      <div>
+        <h2 data-testid="project-name" aria-hidden="true">{p.name}</h2>
+        <p class="meta" data-testid="project-summary">{p.summary}</p>
+      </div>
+    </header>
+    <p><a class="button" href={p.launch.url} data-testid="launch-button">{launchLabel}</a></p>
+    <div data-testid="project-writeup"><Content /></div>
+    <section data-testid="project-tools">
+      <h3>Tools used</h3>
+      <ul class="tags">{p.tools.map((t) => <li>{t}</li>)}</ul>
+    </section>
+    {p.source && (
+      <section data-testid="project-source-link">
+        <h3>Source code</h3>
+        <p><a href={p.source}>{p.source.replace(/^https:\/\//, '')}</a></p>
+      </section>
+    )}
+    {p.screenshots && (
+      <section data-testid="project-screenshots">
+        <h3>Screenshots</h3>
+        <div class="shots">{p.screenshots.map((s, i) => <Image src={s} alt={`${p.name} screenshot ${i + 1}`} width={480} />)}</div>
+      </section>
+    )}
+    {p.year && (
+      <section data-testid="project-year">
+        <h3>Year</h3>
+        <p data-testid="project-year-value">{p.year}</p>
+      </section>
+    )}
+  </article>
+</Desktop>

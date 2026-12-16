@@ -1,6 +1,6 @@
 # Portfolio — instructions for AI agents
 
-This repo is Riaz's portfolio site (GitHub Pages: riazckhan.github.io): a desktop-style site in the spirit of posthog.com, built with Astro and React islands.
+This repo is Riaz's portfolio site (GitHub Pages: riazckhan.github.io): a desktop-style site in the spirit of posthog.com, built with Astro (React islands available, none in the first release).
 
 ## Read first, every session
 1. `docs/roadmap.md` — sections, their order, and what's next.

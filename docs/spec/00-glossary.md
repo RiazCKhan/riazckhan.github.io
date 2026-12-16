@@ -73,7 +73,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | Term | Meaning |
 | --- | --- |
 | **Astro** | The tool that builds the site's pages into plain HTML ahead of time. |
-| **Island** | An interactive part of a page that runs React in the browser. Everything else is plain HTML. |
+| **Island** | An interactive part of a page that runs a framework such as React in the browser. The first release has none. |
 | **Build** | Turning the source files into the finished site that gets published. |
 | **Test build** | A build made with test content instead of the real content. The **zero-posts build** is a test build with no posts. |
 | **Trial build** | A small throwaway build that tries an approach before choosing it. |
