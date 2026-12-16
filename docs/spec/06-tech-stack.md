@@ -46,7 +46,7 @@ Each content file's name is its permanent ID (D60): `src/content/projects/moss-g
 
 Images live in `src/content/images/`. How Riaz adds content: `07`.
 
-The build checks every file against this format and stops with an error if a required field is missing or wrong. A small script (`scripts/check-content.mjs`, run before every build) also stops it if a project, post, About or resume file has no body text, or two projects share the same `order`.
+The build checks every file against this format and stops with an error if a required field is missing or wrong. A small script (`scripts/check-content.mjs`, run before every build) also stops it if a project, post, About or resume file has no body text, or two projects share the same `order`. After every build, `scripts/check-built.mjs` stops it if a page has more than one top-level heading (content headings start at `##`, `07`).
 
 **Which content is built:** the `CONTENT_DIR` setting picks the folder. Unset, it's `src/content`. The test builds set it to a fixtures folder. Each content set keeps its own cache, so builds never mix.
 
@@ -55,11 +55,11 @@ The build checks every file against this format and stops with an error if a req
 | Command | Does |
 | --- | --- |
 | `npm run dev` | Local preview with live reload. |
-| `npm run build` | Builds the real site into `dist/`. |
+| `npm run build` | Checks the content, builds the real site into `dist/`, then checks the built pages. |
 | `npm run build:test` | Builds with the test content into `dist-test/`. |
 | `npm run build:test-zero` | Generates and builds the zero-posts set into `dist-test-zero/`. |
 | `npm run build:test-many` | Generates and builds the many-icons set into `dist-test-many/`. |
-| `npm run check:content` | Runs the content script on its own. |
+| `npm run check:content` | Runs the content script on its own (body text and `order` only; fields are checked by the build). |
 | `npm test` | Builds the three test sets fresh, serves them (ports 4401, 4402 and 4403, never reusing a running server), and runs every Playwright check in Chromium and WebKit. Both the builds and the browsers use the `America/Los_Angeles` time zone, so a date shown a day off is caught. |
 
 ## Publishing (D70)

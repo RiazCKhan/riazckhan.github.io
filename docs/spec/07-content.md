@@ -27,7 +27,7 @@ The real content the first release ships with, and how Riaz replaces it. Until R
   | `name` | Yes | `Zephyr` (also the icon label and window title, D38) |
   | `order` | Yes | `1` is first; no two projects share a number (D41) |
   | `summary` | Yes | One line |
-  | `icon` | Yes | `../images/zephyr.png` (a square image; at least 112px for sharp screens) |
+  | `icon` | Yes | `../images/zephyr.png` (a square image; at least 144px, so the 72px project-page icon stays sharp at 2x) |
   | `launch` | Yes | `{ kind: website, url: "https://…" }` or `{ kind: app-store, url: "https://apps.apple.com/…" }` (D44) |
   | `tools` | Yes | `[Swift, SwiftUI]` |
   | `source` | No | A link to the code |
@@ -36,34 +36,37 @@ The real content the first release ships with, and how Riaz replaces it. Until R
 
   The text under the header is the write-up (D38).
 - **A post:** add `src/content/posts/<id>.md` with `title` and `date` (`2026-12-16`, D39). The ID is the address, `/blog/<id>/`. The Blog icon appears once there is at least one post (D58).
-- **Headings inside content** start at `##`: the window title is the page's only top-level heading. The content check rejects a `# ` heading (outside a code block).
-- **Checking:** `npm run check:content` checks the content; `npm run build` checks it and builds the site. Every pull request also builds the real content, so a broken file stops the merge, not the publish.
+- **Headings inside content** start at `##`: the window title is the page's only top-level heading. The build stops if a page has a second one (a `# ` heading, or a line underlined with `===`). `#` inside a code block is fine.
+- **Checking:** run `npm run build`: it checks every field, body text, `order` and headings, then builds the site. (`npm run check:content` alone checks only body text and `order`.) Every pull request also builds the real content, so a broken file stops the merge, not the publish.
 
 ## How it is built
 
 - Schema: `src/content.config.ts` (`06`). LinkedIn and email are optional; screenshots are `{ src, alt }`.
-- `scripts/check-content.mjs` adds the checks a schema can't do: body text present, unique `order`, no `# ` heading outside a code block.
-- Icons and screenshots are served at 1x and 2x (`densities`), so they stay sharp on high-density screens. An SVG is passed through as it is.
+- `scripts/check-content.mjs` (before the build) adds the checks a schema can't do: body text present, unique `order`.
+- `scripts/check-built.mjs` (after every build, real and test) stops the build if a page has more than one top-level heading. Checking the built pages catches every way Markdown writes one, and ignores code blocks.
+- Icons (desktop and project page) and screenshots are served at 1x and 2x (`densities`), so they stay sharp on high-density screens. An SVG is served once, as it is: it is sharp at any size.
 - The resume page leaves out a link that isn't set (D78).
 - `test.yml` runs `npm run build` (the real content) before the Playwright checks.
 
 ## Test content
 
-- The default test content (`03`) keeps LinkedIn and email, so AC-03.35–.38 still check them. Atlas's screenshot has the alt text "Atlas home screen". Zephyr's icon is a PNG, so the 2x image is really made.
+- The default test content (`03`) keeps LinkedIn and email, and its newest post has `# a shell comment` inside a code block (AC-07.2), so AC-03.35–.38 still check them. Atlas's screenshot has the alt text "Atlas home screen". Zephyr's icon is a PNG, so the 2x image is really made.
 - The zero-posts build (`04`) also drops LinkedIn and email from the resume, to check they're left out.
 
 ## Acceptance checks
 
-Default test build at S9 unless named.
+Default test build at S9 unless named. AC-07.3–.7, .9 and .10 load pages directly: a page's HTML is the same whether it is loaded or swapped in by the router, and the router path is covered in `03` and `04` (an exception to P8).
 
-- [ ] AC-07.1 · content check on a set whose post has a `# ` heading · it fails and names the file.
-- [ ] AC-07.2 · content check on a set whose post has `# ` only inside a code block · it passes.
+- [ ] AC-07.1 · built-site check on a folder whose page has two `<h1>` · it fails, naming the page and saying "top-level headings".
+- [ ] AC-07.2 · built-site check on the default test build (a post has `# ` inside a code block) · it passes.
 - [ ] AC-07.3 · zero-posts build, load `/resume/` · `resume-link-linkedin` is absent.
 - [ ] AC-07.4 · zero-posts build, load `/resume/` · `resume-link-email` is absent.
 - [ ] AC-07.5 · zero-posts build, load `/resume/` · `resume-link-github` is visible (the page did render its links).
 - [ ] AC-07.6 · load `/projects/atlas/` · the screenshot's `alt` is "Atlas home screen".
 - [ ] AC-07.7 · load `/` · the Zephyr icon's image has a `srcset` with a `2x` candidate.
-- [ ] AC-07.8 · `.github/workflows/test.yml` runs `npm run build` before `npx playwright test`.
+- [ ] AC-07.9 · load `/projects/zephyr/` · `project-icon-image` has a `srcset` with a `2x` candidate.
+- [ ] AC-07.10 · load `/` · the Atlas icon (an SVG) has no `srcset` (no duplicate copy).
+- [ ] AC-07.8 · `.github/workflows/test.yml` runs `npm run build` (not a test build) before `npx playwright test`.
 
 ## How each check was proven to fail (P6)
 
@@ -71,14 +74,16 @@ Each change was made alone, the matching check run in Chromium and WebKit, then 
 
 | Check | Broken by |
 | --- | --- |
-| AC-07.1 | Removing the `# ` heading check |
-| AC-07.2 | Not skipping code blocks |
+| AC-07.1 | Allowing up to 100 top-level headings |
+| AC-07.2 | Counting `#` text as a heading: the default test build itself stops (the check runs inside it), so no check can pass |
+| AC-07.9 | No `densities` on the project-page icon |
+| AC-07.10 | 2x for every icon, SVG included |
 | AC-07.3, .4 | Always showing the LinkedIn link; always showing the email link |
 | AC-07.5 | Removing the GitHub link |
 | AC-07.6 | A generated alt text instead of the content's |
 | AC-07.7 | Serving icons at 1x only |
-| AC-07.8 | Commenting out the build step (this first passed: the check matched the comment; it now matches real steps only); removing the step |
-| CI build of the real content | Misspelling `name` in a real project file: `npm run build` fails |
+| AC-07.8 | Commenting out the build step (this first passed: the check matched the comment; it now matches real steps only); removing the step; building the test content instead (`build:test`) |
+| CI build of the real content | Misspelling `name` in a real project file: `npm run build` fails. A real post with a `===`-underlined heading: `npm run build` fails, naming the page |
 
 **Manual checks**
 - [ ] MC-07.1 · Before launch, Riaz reads the live About, Resume, posts and projects and confirms nothing fake looks real (no stranger's profile, no fake contact details).

@@ -1,5 +1,5 @@
 // Content checks the schema can't do (06, 07): every file needs body text (D38, D39, D40, D65),
-// no two projects may share an `order` (D41), and no `# ` heading (the window title is the only one, 07). Exits with an error so the build stops.
+// and no two projects may share an `order` (D41). Headings are checked after the build (check-built.mjs, 07). Exits with an error so the build stops.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -16,11 +16,7 @@ const mdIn = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWi
 const files = [...mdIn(join(base, 'projects')), ...mdIn(join(base, 'posts')), join(base, 'about.md'), join(base, 'resume.md')];
 for (const f of files) {
   if (!existsSync(f)) { problems.push(`${f}: missing`); continue; }
-  const { body } = split(f);
-  if (body.trim() === '') problems.push(`${f}: no body text`);
-  // Headings start at ##. Code blocks (``` or ~~~) are skipped, since `# ` is a comment in many languages.
-  const prose = body.replace(/^(```|~~~)[\s\S]*?^\1/gm, '');
-  if (/^# /m.test(prose)) problems.push(`${f}: a "# " heading; start headings at "##"`);
+  if (split(f).body.trim() === '') problems.push(`${f}: no body text`);
 }
 
 const orders = new Map();

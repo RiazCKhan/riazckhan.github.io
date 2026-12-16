@@ -2,35 +2,38 @@
 // the real content. Proof-breaks are listed in 07 (P6).
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { cpSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
+import { rmSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { use, ZERO } from './sizes';
 
 test.use(use('S9'));
 
-// Runs the content check on a copy of the default test content whose newest post gets `body`.
-const checkWith = (name: string, body: string) => {
-  const dir = `tests/.generated/check-${name}-${test.info().project.name}`; // one folder per browser run
-  rmSync(dir, { recursive: true, force: true });
-  cpSync('tests/fixtures/content/default', dir, { recursive: true });
-  writeFileSync(`${dir}/posts/newest-post.md`, `---\ntitle: T\ndate: "2026-11-01"\n---\n${body}\n`);
+// Runs the built-site check on a folder; returns whether it passed and what it printed.
+const checkBuilt = (dir: string) => {
   try {
-    execFileSync('node', ['scripts/check-content.mjs'], { env: { ...process.env, CONTENT_DIR: dir }, stdio: 'pipe' });
+    execFileSync('node', ['scripts/check-built.mjs', dir], { stdio: 'pipe' });
     return { ok: true, out: '' };
   } catch (e: any) {
     return { ok: false, out: String(e.stderr) };
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
   }
 };
 
-test('AC-07.1 · a "# " heading fails the content check, naming the file', () => {
-  const r = checkWith('h1', 'Text.\n\n# A top-level heading\n\nMore.');
-  expect(r.ok).toBe(false);
-  expect(r.out).toContain('newest-post.md');
+test('AC-07.1 · a page with a second top-level heading fails the built-site check', () => {
+  const dir = `tests/.generated/check-h1-${test.info().project.name}`; // one folder per browser run
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(`${dir}/blog/a-post`, { recursive: true });
+  writeFileSync(`${dir}/blog/a-post/index.html`, '<h1 id="window-title">A post</h1><h1>From the content</h1>');
+  try {
+    const r = checkBuilt(dir);
+    expect(r.ok).toBe(false);
+    expect(r.out).toContain('a-post');
+    expect(r.out).toContain('top-level headings');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
-test('AC-07.2 · "# " inside a code block passes the content check', () => {
-  const r = checkWith('code', 'Text.\n\n```sh\n# a shell comment\n```\n\n~~~\n# another\n~~~\n');
-  expect(r.ok).toBe(true);
+test('AC-07.2 · the default test build passes, though a post has "# " inside a code block', () => {
+  expect(readFileSync('tests/fixtures/content/default/posts/newest-post.md', 'utf8')).toMatch(/^# a shell comment/m);
+  expect(checkBuilt('dist-test')).toEqual({ ok: true, out: '' });
 });
 
 test('AC-07.3 · no LinkedIn link when it is not set', async ({ page }) => {
@@ -55,10 +58,20 @@ test('AC-07.7 · a PNG icon is also served at 2x', async ({ page }) => {
   expect(srcset ?? '').toMatch(/\s2x(,|$)/);
 });
 
+test('AC-07.9 · a PNG icon is also served at 2x on the project page', async ({ page }) => {
+  await page.goto('/projects/zephyr/');
+  expect((await page.getByTestId('project-icon-image').getAttribute('srcset')) ?? '').toMatch(/\s2x(,|$)/);
+});
+test('AC-07.10 · an SVG icon is served once (no 2x copy)', async ({ page }) => {
+  await page.goto('/');
+  const img = page.locator('[data-app="project"][data-id="atlas"] img');
+  await expect(img).toHaveAttribute('src', /\.svg$/);
+  expect(await img.getAttribute('srcset')).toBeNull();
+});
 test('AC-07.8 · CI builds the real content before the checks', () => {
   const wf = readFileSync('.github/workflows/test.yml', 'utf8');
   // Only real steps count, not commented-out ones.
-  const build = wf.search(/^\s*- run: npm run build\b/m), checks = wf.search(/^\s*- run: npx playwright test\b/m);
+  const build = wf.search(/^\s*- run: npm run build(\s|#|$)/m), checks = wf.search(/^\s*- run: npx playwright test\b/m);
   expect(build).toBeGreaterThan(-1);
   expect(build).toBeLessThan(checks);
 });

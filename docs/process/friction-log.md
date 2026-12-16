@@ -176,3 +176,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: proofs were run per change, not checked off against the full list of checks.
 - What we changed: proved all 19; the resize helper now waits for the new size and two frames; the reviewer checks every new AC has a P6 row before merging.
 - Status: Open (first time)
+
+### 2026-12-16 · A text-pattern check missed most of what it guarded
+- What happened: the content check rejected `# ` headings with a pattern on the Markdown text. The reviewer found five other ways Markdown makes a top-level heading that it let through (an `===` underline, indents, tabs, quotes), and code-block cases it wrongly rejected. The same review found `06` still listing the old checks, a miss of P9.
+- Why: the check imitated the Markdown parser instead of checking its result.
+- What we changed: the rule now runs on the built pages (count of `<h1>`), which sees exactly what Markdown produced. When a check guards a tool's output, check the output, not a copy of the tool's rules.
+- Status: Open (first time)

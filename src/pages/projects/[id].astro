@@ -14,7 +14,7 @@ const launchLabel = p.launch.kind === 'app-store' ? 'View on App Store' : 'Visit
 <Desktop title={p.name} app="project" id={project.id}>
   <article class="prose">
     <header class="project-head">
-      <Image src={p.icon} alt="" width={72} height={72} loading="eager" class="project-icon-image" data-testid="project-icon-image" />
+      <Image src={p.icon} alt="" width={72} height={72} densities={p.icon.format === 'svg' ? undefined : [1, 2]} loading="eager" class="project-icon-image" data-testid="project-icon-image" />
       <div>
         <h2 data-testid="project-name" aria-hidden="true">{p.name}</h2>
         <p class="meta" data-testid="project-summary">{p.summary}</p>
@@ -35,7 +35,7 @@ const launchLabel = p.launch.kind === 'app-store' ? 'View on App Store' : 'Visit
     {p.screenshots && (
       <section data-testid="project-screenshots">
         <h3>Screenshots</h3>
-        <div class="shots">{p.screenshots.map((s) => <Image src={s.src} alt={s.alt} width={480} densities={[1, 2]} />)}</div>
+        <div class="shots">{p.screenshots.map((s) => <Image src={s.src} alt={s.alt} width={480} densities={s.src.format === 'svg' ? undefined : [1, 2]} />)}</div>
       </section>
     )}
     {p.year && (

@@ -1,12 +1,12 @@
 # riazckhan.github.io
 
-Riaz Khan's portfolio: a desktop-style site with a top bar, icons on a wallpaper, and windows for About, Resume, Blog and projects. Every window has its own address, and the browser's Back button moves between them. Phones get the same apps as an icon grid with full-screen windows.
+Riaz Khan's portfolio: a desktop-style site with a top bar, icons on a wallpaper, and windows for About, Resume, Blog and projects. Every window has its own address, and the browser's Back button moves between them. Phones get the same apps as an icon grid, with windows filling the screen below the top bar.
 
 Live at **https://riazckhan.github.io** (GitHub Pages).
 
 ## Stack
 
-- [Astro](https://astro.build): every page is plain HTML built ahead of time; about 7 KB of JavaScript per page (the limit is 80 KB).
+- [Astro](https://astro.build): every page is plain HTML built ahead of time; about 7 KB of JavaScript per page, compressed (the limit is 80 KB).
 - Astro's client router swaps windows without reloading the page.
 - [Playwright](https://playwright.dev) checks in Chromium and WebKit, run on every pull request.
 
@@ -24,7 +24,7 @@ npm test           # builds the test sites and runs the Playwright checks
 
 ## Add or change content
 
-Everything is Markdown in `src/content/`: `about.md`, `resume.md`, `projects/<id>.md`, `posts/<id>.md`, plus images in `src/content/images/`. The file name is the page's address. The fields and rules are in [`docs/spec/07-content.md`](docs/spec/07-content.md). Run `npm run check:content` to check your changes.
+Everything is Markdown in `src/content/`: `about.md`, `resume.md`, `projects/<id>.md`, `posts/<id>.md`, plus images in `src/content/images/`. The file name is the page's address. The fields and rules are in [`docs/spec/07-content.md`](docs/spec/07-content.md). Run `npm run build` to check your changes: it stops with a message if something is wrong.
 
 ## Docs
 
