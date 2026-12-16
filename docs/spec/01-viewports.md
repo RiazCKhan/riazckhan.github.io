@@ -90,7 +90,7 @@ Each check names its sizes; the input is the one the matrix gives each size. Ico
 
 **Phone view** · the window checks load `/resume/`
 - [ ] AC-01.12 · S2, S4, S13, S15, S16 · `window` width equals the viewport width.
-- [ ] AC-01.13 · S2 · `window` bottom edge equals `window.innerHeight`, ±1px.
+- [ ] AC-01.13 · S2 · `window` bottom edge equals the browser's inner height (`innerHeight`), ±1px.
 - [ ] AC-01.14 · S1 · the first row of `icons` holds 3 icons (D55: 88px cells, 16px side padding).
 - [ ] AC-01.15 · S2 · the first row of `icons` holds 4 icons.
 - [ ] AC-01.16 · S5 · the first row of `icons` holds 6 icons (all of them; the grid rearranges, it doesn't stretch).
@@ -107,7 +107,7 @@ Each check names its sizes; the input is the one the matrix gives each size. Ico
 - [ ] AC-01.23 · S2, with the page's `--safe-top` custom property set to 47px in the test · `top-bar`'s computed `padding-top` is at least 47px. (The CSS reads every safe-area inset through `--safe-top`, `--safe-right`, `--safe-bottom` and `--safe-left`, which default to `env(safe-area-inset-*)`.)
 - [ ] AC-01.24 · S9 · the viewport meta tag does not contain `user-scalable=no` or `maximum-scale`.
 - [ ] AC-01.25 · S2 · `body`'s computed `touch-action` is `auto` and `overscroll-behavior` is `auto`.
-- [ ] AC-01.26 · All sizes · `document.documentElement.scrollWidth <= clientWidth`.
+- [ ] AC-01.26 · All sizes, on `/` and on `/resume/` · `document.documentElement.scrollWidth <= clientWidth`.
 - [ ] AC-01.27 · All sizes · `html` and `body` computed `overflow-x` are not `hidden` (so AC-01.26 can't be passed by hiding overflow).
 - [ ] AC-01.28 · S1, load the newest post (test content, `03`) · every element inside `window` has a right edge at most the viewport width.
 
