@@ -1,0 +1,22 @@
+---
+import Desktop from '../../layouts/Desktop.astro';
+import { getResume } from '../../lib/content';
+import { render } from 'astro:content';
+const resume = await getResume();
+if (!resume) throw new Error('src/content/resume.md is missing');
+const { Content } = await render(resume);
+const r = resume.data;
+---
+<Desktop title="Resume" app="resume">
+  <div class="prose">
+    <p class="actions">
+      <a class="button" href={r.pdf} data-testid="resume-pdf" download>Download PDF</a>
+    </p>
+    <ul class="links">
+      <li><a href={r.github} data-testid="resume-link-github">GitHub</a></li>
+      <li><a href={r.linkedin} data-testid="resume-link-linkedin">LinkedIn</a></li>
+      <li><a href={`mailto:${r.email}`} data-testid="resume-link-email">Email</a></li>
+    </ul>
+    <article data-testid="resume-content"><Content /></article>
+  </div>
+</Desktop>

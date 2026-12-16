@@ -1,0 +1,21 @@
+---
+import Desktop from '../../layouts/Desktop.astro';
+import { getPosts, formatDate } from '../../lib/content';
+const posts = await getPosts();
+---
+<Desktop title="Blog" app="blog">
+  {posts.length === 0 ? (
+    <p class="empty">No posts yet.</p>
+  ) : (
+    <ul class="post-list" data-testid="post-list">
+      {posts.map((p) => (
+        <li>
+          <a class="post-link" href={`/blog/${p.id}/`} data-testid="post-link">
+            <span class="post-link-title" data-testid="post-link-title">{p.data.title}</span>
+            <span class="post-link-date" data-testid="post-link-date">{formatDate(p.data.date)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</Desktop>

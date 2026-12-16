@@ -1,0 +1,18 @@
+---
+// D53: the top bar, with Riaz's name as plain text (not a link).
+---
+<header class="top-bar" data-testid="top-bar" transition:persist="top-bar">
+  <span class="top-bar-name" data-testid="top-bar-name">Riaz Khan</span>
+</header>
+
+<style>
+  .top-bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 2;
+    height: calc(var(--top-bar-height) + var(--safe-top));
+    padding: var(--safe-top) calc(var(--space-4) + var(--safe-right)) 0 calc(var(--space-4) + var(--safe-left));
+    display: flex; align-items: center;
+    background: var(--color-raised);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .top-bar-name { font: var(--size-title)/1 var(--font-mono); color: var(--color-text); }
+</style>

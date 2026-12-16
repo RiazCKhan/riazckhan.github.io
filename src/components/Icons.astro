@@ -1,0 +1,29 @@
+---
+// D57: About, Resume, Blog (hidden with zero posts, D58), then projects in Riaz's order (D41).
+import AppIcon from './AppIcon.astro';
+import { getProjects, getPosts } from '../lib/content';
+const projects = await getProjects();
+const hasPosts = (await getPosts()).length > 0;
+---
+<nav class="icons" data-testid="icons" aria-label="Apps" transition:persist="icons">
+  <AppIcon app="about" href="/" label="About" />
+  <AppIcon app="resume" href="/resume/" label="Resume" />
+  {hasPosts && <AppIcon app="blog" href="/blog/" label="Blog" />}
+  {projects.map((p) => (
+    <AppIcon app="project" href={`/projects/${p.id}/`} label={p.data.name} id={p.id} image={p.data.icon} />
+  ))}
+</nav>
+
+<style>
+  /* Desktop view (D53): a column down the left that wraps into more columns (D59). */
+  .icons {
+    flex: none; align-self: stretch;
+    display: grid; grid-auto-flow: column;
+    grid-template-rows: repeat(auto-fill, var(--icon-cell-height));
+    grid-auto-columns: var(--icon-cell);
+    align-content: start;
+    padding: var(--icon-area-pad);
+    padding-left: calc(var(--icon-area-pad) + var(--safe-left));
+    overflow: hidden;
+  }
+</style>

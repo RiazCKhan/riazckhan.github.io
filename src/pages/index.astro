@@ -1,6 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
+import Desktop from '../layouts/Desktop.astro';
+import { getAbout } from '../lib/content';
+import { render } from 'astro:content';
+const about = await getAbout();
+if (!about) throw new Error('src/content/about.md is missing');
+const { Content } = await render(about);
 ---
-<Base title="Riaz Khan">
-  <main data-testid="setup-placeholder"><p>Riaz Khan · portfolio under construction.</p></main>
-</Base>
+<Desktop title="About" app="about" tabTitle="Riaz Khan">
+  <article class="prose" data-testid="about-content"><Content /></article>
+</Desktop>

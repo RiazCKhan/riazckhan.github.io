@@ -22,7 +22,9 @@
 
   --top-bar-height: 40px;
   --icon-cell: 88px;
+  --icon-cell-height: 104px;
   --icon-size: 56px;
+  --icon-area-pad: 16px;
   --window-gap: 24px;
   --window-width: 60vw;
   --title-bar-height: 40px;
