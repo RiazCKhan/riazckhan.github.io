@@ -57,7 +57,7 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 | `--top-bar-height` | 40px | Top bar |
 | `--icon-cell` | 88px | One icon with its spacing (D55) |
 | `--icon-cell-height` | 104px | One icon's height with its spacing: picture, gap and two label lines |
-| `--icon-area-pad` | 16px | Gap between the icons and the edges of the desktop |
+| `--icon-area-pad` | 16px | Padding around the icons: the icon column (desktop view) or icon grid (phone view) |
 | `--icon-size` | 56px | The icon picture (the image or drawing, without its label) |
 | `--window-gap` | 24px | Gap above and below a desktop window (D54) |
 | `--window-width` | 60vw | Desktop window width (D54) |
@@ -71,7 +71,7 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 
 - **Top bar:** `--color-raised`, the text "Riaz Khan" (plain text, not a link) in `--font-mono` at `--size-title`, left aligned. Padding includes the top safe area through `--safe-top` (D74).
 - **Icon:** a button-sized link (`--icon-cell` wide, at least `--tap-min` tall) with the picture above and the label below. Labels are muted, centred, at most 2 lines, then cut off with "…". The full label stays in the page for screen readers.
-- **Window:** `--color-window` body, 1px `--color-border` outline, `--radius-window`, a soft shadow. Title bar in `--color-raised` with the title in `--font-mono` and a close icon button (`--tap-min` square, `--color-control-edge` edge on focus or hover).
+- **Window:** in the desktop view, `--color-window` body, 1px `--color-border` outline, `--radius-window`, a soft shadow. In the phone view, square corners, no outline and no shadow, with safe areas as inner padding (`01`). Title bar in `--color-raised` with the title in `--font-mono` and a close icon button (`--tap-min` square, `--color-control-edge` edge on focus or hover).
 - **Launch button:** `--color-accent` background, `--color-bg` text, `--tap-min` tall.
 - **Links:** `--color-accent`, underlined.
 - **Focus ring:** 2px solid `--color-accent`, 2px offset, on every focusable element when focused by keyboard (`:focus-visible`).

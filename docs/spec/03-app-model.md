@@ -44,7 +44,7 @@ How the parts are arranged and styled is in `05`.
 - Sizes come from the test matrix in `01`. Most checks run at **S9** (1280 × 800, mouse, desktop view) and **S2** (390 × 844, touch, phone view).
 - Elements are found by their `data-testid`. Every icon is an `icon` with a `data-app` attribute: `about`, `resume`, `blog` or `project`.
 - **Visible**, **absent** and **links to**: see the glossary.
-- **Open** an icon by clicking it with a mouse, or tapping it on touch sizes. Whether opening works correctly is tested in `04`.
+- **Open** an icon by clicking it with a mouse, or tapping it on touch sizes. In the phone view the About window at `/` covers the icons, so phone checks load `/`, close the window, then tap. Whether opening works correctly is tested in `04`.
 
 ### Test content
 
@@ -65,6 +65,8 @@ Posts. Their file names sort alphabetically as middle, newest, oldest, which is 
 | middle-post | Middle post | 2026-06-01 |
 | oldest-post | Oldest post | 2026-01-15 |
 | newest-post | Newest post with a long title that needs to wrap | 2026-11-01 |
+
+The newest post's text includes a long unbroken address, a code block and a table, for AC-01.28.
 
 A second test build, the **zero-posts build**, has the same projects and no posts (how it is made: `06`). Playwright runs with the time zone `America/Los_Angeles`, so a date read as midnight UTC would show the wrong day.
 
