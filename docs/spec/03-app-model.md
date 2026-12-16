@@ -58,7 +58,7 @@ Projects, in Riaz's chosen order. The order is deliberately not alphabetical and
 | 2 | atlas | Atlas | Website | `https://atlas.example.com/` | All three; year 2024 |
 | 3 | moss-garden | Moss | Website | `https://moss.example.com/` | None |
 
-Posts, stored in this order, which is deliberately not by date:
+Posts. Their file names sort alphabetically as middle, newest, oldest, which is deliberately not by date:
 
 | ID | Title | Date |
 | --- | --- | --- |

@@ -1,11 +1,27 @@
 {
   "name": "riazckhan-portfolio",
   "private": true,
-  "description": "Tooling for Riaz's portfolio site. Not published (see _config.yml).",
+  "type": "module",
+  "description": "Riaz's portfolio site: Astro + React islands, published to GitHub Pages.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
+    "dev": "astro dev",
+    "check:content": "node scripts/check-content.mjs",
+    "build": "node scripts/check-content.mjs && astro build",
+    "preview": "astro preview",
+    "build:test": "CONTENT_DIR=tests/fixtures/content/default node scripts/check-content.mjs && CONTENT_DIR=tests/fixtures/content/default astro build --outDir dist-test",
+    "build:test-zero": "CONTENT_DIR=tests/fixtures/content/zero-posts node scripts/check-content.mjs && CONTENT_DIR=tests/fixtures/content/zero-posts astro build --outDir dist-test-zero",
     "test": "playwright test"
   },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "astro": "^7.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@playwright/test": "^1.66.0"
   }
 }

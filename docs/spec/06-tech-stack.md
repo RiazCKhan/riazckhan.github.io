@@ -1,0 +1,100 @@
+# 06 · Tech stack
+
+Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 2
+
+## Summary
+
+Astro builds every page to plain HTML ahead of time (D69). GitHub Actions runs the Playwright checks and publishes the built site to GitHub Pages (D70). There is no server: everything the visitor gets is a file.
+
+## Versions
+
+| Tool | Version | Notes |
+| --- | --- | --- |
+| Node | 26 LTS (`.nvmrc`) | Astro 7 needs Node 22.23 or newer. Riaz's Mac keeps Node 22 as its default; this project uses 26 through nvm (`nvm use`). |
+| Astro | 7.5 | Static output, `trailingSlash: 'always'` (D56), `site: https://riazckhan.github.io`. No `base`: this is a user site served at the root. |
+| @astrojs/react, React | 7.1, 19.3 | Installed for islands (D69). See "React" below. |
+| Playwright | 1.66 | Chromium and WebKit (D49). |
+
+Packages beyond these need Riaz's go (D73).
+
+## Folders
+
+| Path | What it holds |
+| --- | --- |
+| `src/pages/` | One file per address (D56). `404.astro` is the Not found page (D64); GitHub Pages serves it for unknown addresses. |
+| `src/layouts/Base.astro` | The page shell: meta tags (D26, D74), tokens. |
+| `src/styles/tokens.css` | Every design token (`05`). |
+| `src/content/` | Real content (placeholder until Riaz fills it, D66). |
+| `src/content.config.ts` | The content format (below). |
+| `public/` | Files served as-is, such as `resume.pdf`. |
+| `tests/e2e/` | Playwright checks. |
+| `tests/fixtures/content/default/` | Test content (`03`). One post date is unquoted on purpose, so both date styles stay tested. |
+| `tests/fixtures/content/zero-posts/` | The zero-posts build: same as default, no posts. |
+| `archive/under-construction/` | The old teaser page (D72). Not built or published. |
+| `docs/` | Specs and process notes. Not built or published. |
+
+## Content format
+
+Each content file's name is its permanent ID (D60): `src/content/projects/moss-garden.md` has the ID `moss-garden` and the address `/projects/moss-garden/`. Renaming a file changes its address, so don't.
+
+| Collection | Files | Fields (frontmatter) | Body |
+| --- | --- | --- | --- |
+| projects | `projects/<id>.md` | `name`, `order` (1 = first, D41), `summary`, `icon` (image path), `launch: { kind: app-store \| website, url }` (D44), `tools` (list); optional `source` (URL), `screenshots` (list of image paths), `year` | The write-up |
+| posts | `posts/<id>.md` | `title`, `date` (`YYYY-MM-DD`, with or without quotes; a plain date with no time zone) | The post text |
+| about | `about.md` | `title: About` | The About text |
+| resume | `resume.md` | `pdf`, `github`, `linkedin`, `email` (D40) | The resume content |
+
+The build checks every file against this format and stops with an error if a required field is missing or wrong. A small script (`scripts/check-content.mjs`, run before every build) also stops it if a project, post, About or resume file has no body text, or two projects share the same `order`.
+
+**Which content is built:** the `CONTENT_DIR` setting picks the folder. Unset, it's `src/content`. The test builds set it to a fixtures folder. Each content set keeps its own cache, so builds never mix.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Local preview with live reload. |
+| `npm run build` | Builds the real site into `dist/`. |
+| `npm run build:test` | Builds with the test content into `dist-test/`. |
+| `npm run build:test-zero` | Builds the zero-posts set into `dist-test-zero/`. |
+| `npm run check:content` | Runs the content script on its own. |
+| `npm test` | Builds both test sets fresh, serves them (ports 4401 and 4402, never reusing a running server), and runs every Playwright check in Chromium and WebKit, in the `America/Los_Angeles` time zone. |
+
+## Publishing (D70)
+
+- `.github/workflows/test.yml` runs the checks on every pull request and every push to `main`.
+- `.github/workflows/deploy.yml` runs the checks, then builds and publishes `dist/` to GitHub Pages. If the checks fail, nothing is published. **Until Launch (section 7) it runs only when started by hand** (GitHub → Actions → Deploy → Run workflow), so the old teaser page stays live.
+- The GitHub Pages source is set to "GitHub Actions" (done 2026-12-15). The old teaser stays live because it was the last thing published.
+
+## Switching windows without a reload (D69)
+
+A short test build compared approaches. **Astro's built-in client router (`<ClientRouter />`) is the choice:**
+
+- Clicking an icon fetches the next page and swaps it in. The desktop (top bar, icons) is kept with `transition:persist`, so it never reloads.
+- Closing a window calls the router's `navigate('/', { state: { closed: true }, info: { closed: true } })`. Before the swap, a listener removes the About window from the incoming page when `info.closed` is set (a close), or when `history.state.closed` is set on a Back or Forward. A full reload ignores the closed mark, so `/` shows About again (D56).
+- Tested in Chromium and WebKit: load `/` → open Resume → close → Back → Forward → reload → Back → close → open About. Every step showed the right window and address.
+- Cost: about **7 KB** of JavaScript (compressed) for the router and the close script.
+- **Problem found in review:** the router saves scroll positions in the browser's session storage on every navigation, which breaks D11 (nothing stored). To decide (O26).
+
+## React
+
+To decide (O25). The test build shows the first release's interactive parts (opening, closing, Esc, focus, the closed state) need only the router plus a few lines of plain script, about 7 KB. Making the desktop a React island adds **69 KB** (measured: React's browser runtime, compressed), bringing a page to about 76 KB of the 80 KB budget (D71) with no visible difference, and leaving almost no room for anything else. React stays installed, ready for any later part that needs it.
+
+## Checks in this section, and how each was proven to fail (P6)
+
+| Check | Broken by | Result |
+| --- | --- | --- |
+| AC-05.9 no font requests | Adding a web font to the layout | Failed, as it should |
+| AC-05.13 `--color-bg` token | Changing `--color-bg` to `#000000` | Failed |
+| AC-01.21 `width=device-width` | Removing it from the viewport tag | Failed |
+| AC-01.22 `viewport-fit=cover` | Removing it | Failed |
+| AC-01.24 zoom not blocked | Adding `maximum-scale=1` | Failed |
+| AC-03.43 PDF served | Renaming `resume.pdf` | Failed |
+| Unknown address → 404 page | Removing `404.astro` | Failed |
+
+A check that the zero-posts build is served was dropped: breaking it went unnoticed, because an older build was still served. AC-03.6 (no Blog icon with zero posts, section 3) covers that build properly.
+
+## Related
+
+- `decisions.md`: D49, D56, D60, D69–D73; open item O25.
+- `05-design-system.md`: tokens.
+- `03-app-model.md`: test content.

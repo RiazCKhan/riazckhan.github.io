@@ -1,0 +1,39 @@
+/* Design tokens (05-design-system.md). Change the look here, nowhere else. */
+:root {
+  --color-bg: #0B0F0C;
+  --color-window: #131A15;
+  --color-raised: #1E2A22;
+  --color-border: #3A4F40;
+  --color-accent: #6FBF7E;
+  --color-text: #D6E2D8;
+  --color-text-muted: #8FA596;
+  --color-control-edge: #5E7A64;
+
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --size-body: 16px;
+  --size-small: 14px;
+  --size-label: 12px;
+  --size-title: 14px;
+  --size-h1: 24px;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px;
+  --space-4: 16px; --space-5: 24px; --space-6: 32px;
+
+  --top-bar-height: 40px;
+  --icon-cell: 88px;
+  --icon-size: 56px;
+  --window-gap: 24px;
+  --window-width: 60vw;
+  --title-bar-height: 40px;
+  --radius-window: 10px;
+  --radius-icon: 12px;
+  --tap-min: 44px;
+  --motion-window: 150ms;
+
+  /* Safe areas are read through these so tests can set them (01, AC-01.23). */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

@@ -79,7 +79,7 @@ Details and exact values live in `05-design-system.md`.
 
 | ID | Decision | Status | Date |
 | --- | --- | --- | --- |
-| D67 | **Colours: muted cyberpunk.** Dark, green, Matrix-like, professional, not neon. Background `#0B0F0C`, windows `#131A15`, raised parts `#1E2A22`, borders `#3A4F40`, accent `#6FBF7E`, text `#D6E2D8`. Contrast follows WCAG 2.2 AA: text at least 4.5:1 against its background; the edges of buttons and other controls, and focus rings, at least 3:1; purely decorative borders are exempt. | Decided | 2026-12-15 |
+| D67 | **Colours: muted cyberpunk.** Dark, green, Matrix-like, professional, not neon. Background `#0B0F0C`, windows `#131A15`, raised parts `#1E2A22`, borders `#3A4F40`, accent `#6FBF7E`, text `#D6E2D8`; plus two derived shades so contrast passes: muted text `#8FA596` and control edges `#5E7A64`. Contrast follows WCAG 2.2 AA: text at least 4.5:1 against its background; the edges of buttons and other controls, and focus rings, at least 3:1; purely decorative borders are exempt. | Decided | 2026-12-15 |
 | D68 | **Type, icons, text and motion.** System fonts only (nothing downloaded): the system sans-serif for text, system monospace for titles. Simple line icons drawn in code (SVG) for About, Resume (a document) and Blog. Each project's icon is its own image (D38); until Riaz supplies them, projects use dummy placeholder images. Sentence case for labels and buttons. Dates read like "15 Dec 2026". Windows fade and scale in over **150ms**; with reduced motion they appear without animation. Tap targets are at least 44px; every control has a visible focus ring. | Decided | 2026-12-15 |
 
 ## Build and publish
@@ -111,7 +111,10 @@ Do not guess these. Mark any spec line that depends on them "To decide (O#)".
 
 Every earlier open item (O1, O4, O7, O9, O10, O13–O17, O20–O24) was decided or dropped on 2026-12-15; see "Changes". Numbers O1–O24 are never reused.
 
-None at the moment.
+| ID | Question | Where it gets decided |
+| --- | --- | --- |
+| O25 | **React in the first release.** The desktop's interactive parts need only Astro's router and a few lines of plain script (about 7 KB). Making them a React island adds 69 KB, leaving a page at about 76 KB of the 80 KB budget (D71). Use React for the desktop and windows anyway (as D69 says), or ship no React in the first release and keep it installed for later parts that need it? Measured in `06`. | Before section 3 |
+| O26 | **Astro's router writes to session storage** (scroll positions, per tab, gone when the tab closes), which breaks D11's "no session storage". Allow that one use (it remembers nothing between visits), or write a small custom router (about 2–3 KB, no storage)? See `06`. | Before section 3 |
 
 ## Later (after the first release)
 

@@ -17,7 +17,7 @@ _Updated 2026-12-15_
 | # | Section | Branch | Spec | Description | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Docs reset | `chore/docs-reset` | Updates to `decisions.md`, `00`, `01`, `03` (no new spec) | Switch the docs to the desktop style (D51); retire the drawn-device specs | Done |
-| 2 | Setup | `chore/astro-setup` | `06-tech-stack.md`, `05-design-system.md` | Astro + React islands; a short test build to pick the router (D69); content format and test content (incl. the zero-posts build); Playwright against the Astro build, in CI too; publish workflow (started by hand until Launch, D70) and the GitHub Pages source setting; colour and type tokens; archive the old teaser page; remove the prototype and `_config.yml` | **Next** |
+| 2 | Setup | `chore/astro-setup` | `06-tech-stack.md`, `05-design-system.md` | Astro + React islands; a short test build to pick the router (D69); content format and test content (incl. the zero-posts build); Playwright against the Astro build, in CI too; publish workflow (started by hand until Launch, D70) and the GitHub Pages source setting; colour and type tokens; archive the old teaser page; remove the prototype and `_config.yml` | In progress |
 | 3 | Desktop view | `feat/desktop-view` | `04-app-behaviour.md` | Top bar, icons, windows, addresses, Back, Esc, keyboard | Not started |
 | 4 | Phone view | `feat/phone-view` | `01` (phone view), `04` | Icon grid, full-screen windows, view switching | Not started |
 | 5 | Content | `feat/content` | `07-content.md` | Placeholder text (lorem ipsum) for About, Resume, Blog and projects, and how Riaz adds real content | Not started |
