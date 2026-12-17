@@ -40,8 +40,11 @@ test('AC-01.24 · S9 · viewport meta does not block zoom', async ({ page }) => 
   expect(content).not.toMatch(/user-scalable\s*=\s*no|maximum-scale/);
 });
 
-test('AC-03.43 · S9 · the resume PDF is served as a PDF', async ({ request }) => {
-  const res = await request.get('/resume.pdf');
+test('AC-03.43 · S9 · the resume PDF is served as a PDF', async ({ page, request }) => {
+  await page.goto('/resume/');
+  const href = await page.getByTestId('resume-pdf').getAttribute('href');
+  expect(href).toBeTruthy();
+  const res = await request.get(href!);
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('application/pdf');
 });

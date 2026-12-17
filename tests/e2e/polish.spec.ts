@@ -82,8 +82,18 @@ test('AC-05.7 · the window animation runs for 150ms', async ({ page }) => {
 test('AC-05.8 · reduced motion: no window animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await closeAbout(page);
+  expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), 'motion is reduced').toBe(true);
+  // Record any window animation the moment it starts, so a short one that already ended is still seen.
+  await page.evaluate(() => {
+    const seen = ((window as any).__anims = [] as string[]);
+    document.addEventListener('animationstart', (e) => {
+      if ((e.target as Element).matches('[data-testid="window"]')) seen.push((e as AnimationEvent).animationName);
+    }, true);
+  });
   await page.locator('[data-app="resume"]').click();
   await expect(page.getByTestId('window-title')).toHaveText('Resume');
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => (window as any).__anims)).toEqual([]);
   expect(await win(page).evaluate((el) => el.getAnimations().length)).toBe(0);
 });
 test('AC-05.14 · no page cross-fade: only the window animates', async ({ page }) => {
@@ -101,6 +111,7 @@ test('AC-05.14 · no page cross-fade: only the window animates', async ({ page }
   await expect(page.getByTestId('window-title')).toHaveText('Resume');
   await page.waitForTimeout(400);
   const pseudo: string[] = await page.evaluate(() => { (window as any).__stop = true; return [...(window as any).__pseudo]; });
+  expect(pseudo, 'the recorder saw the window\'s own animation').toContain('');
   expect(pseudo.filter((p) => p.includes('view-transition'))).toEqual([]);
 });
 
@@ -186,8 +197,8 @@ test('AC-05.22 · no hard-coded colours, radii or shadows outside tokens.css', (
   for (const f of files('src')) {
     // The theme-color meta tag can't read CSS; it is checked against the token by AC-05.19.
     const text = readFileSync(f, 'utf8').replace(/<meta name="theme-color"[^>]*>/, '');
-    // Colours inside the wallpaper's mask SVG don't show (only its shape does), and it has none anyway.
-    for (const m of text.matchAll(/#[0-9a-fA-F]{3,8}\b(?![\w-])|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(|(border(-\w+)*-radius|box-shadow):[^;]*\d+px/g))
+    // Colours inside the wallpaper's mask SVG don't show (only its shape does); its mask uses no colour words or values.
+    for (const m of text.matchAll(/#[0-9a-fA-F]{3,8}\b(?![\w-])|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(|(border(-\w+)*-radius|box-shadow):[^;]*\d+px|(?<![\w-])(color|background(-color)?|border(-\w+)*|outline(-color)?|fill|stroke):[^;{}]*?\b(white|black|red|green|blue|gray|grey|silver|yellow|orange|purple)\b/g))
       bad.push(`${f}: ${m[0]}`);
   }
   expect(bad).toEqual([]);

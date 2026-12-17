@@ -1,7 +1,7 @@
 // AC-04.41 · Speed budget (D71): the JavaScript each page loads, gzip-compressed, is at most 80 KB.
 import { test, expect } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
-import { readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LIMIT = 80 * 1024;
@@ -12,7 +12,9 @@ const pages = (dir: string, base = ''): string[] =>
     return f === 'index.html' ? [`${base}/`] : [];
   });
 
-for (const path of [...pages('dist-test'), '/no-such-address/']) {
+// The page list comes from the default test build. Playwright builds it before loading tests on a normal run;
+// in list or UI mode on a fresh clone it may not exist yet, so the list starts empty instead of failing to load.
+for (const path of [...(existsSync('dist-test') ? pages('dist-test') : []), '/no-such-address/']) {
   test(`AC-04.41 · ${path} sends at most 80 KB of JavaScript`, async ({ page }) => {
     let total = 0;
     const bodies: Promise<void>[] = [];
