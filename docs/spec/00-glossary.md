@@ -69,9 +69,11 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Launch button** | The button in a project's window that opens the live project. |
 | **Launch address** | The address the launch button links to. |
 | **Return link** | The "Return to portfolio" link on a website project, leading back to this site. |
-| **Header** | The fields at the top of a content file, between two `---` lines (also called frontmatter). |
+| **Header** | The fields at the top of a content file, between two `---` lines. |
 | **Alt text** | The text that stands in for an image for screen readers and when it can't load. |
 | **Placeholder content** | Made-up text (lorem ipsum) standing in until Riaz writes the real content. |
+| **Teaser page** | The "under construction" page that was live before this site. Kept in `archive/`, not published. |
+| **Old course pages** | The COMP213 course site that was live before the teaser page. Kept in `archive/`, not published. |
 
 ## Building
 
@@ -80,22 +82,26 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Astro** | The tool that builds the site's pages into plain HTML ahead of time. |
 | **Island** | An interactive part of a page that runs a framework such as React in the browser. |
 | **Build** | Turning the source files into the finished site that gets published. |
-| **Test build** | A build made with test content instead of the real content. The **default test build** uses the test content in `03`; the **zero-posts build** is the same without posts (and without the resume's LinkedIn and email); the **many-icons build** adds 12 more projects (`04`). |
-| **Content check** | `scripts/check-content.mjs`: before a build, checks what the content format can't (body text present, unique `order`). |
-| **Built-site check** | `scripts/check-built.mjs`: after a build, stops it if a page has more than one top-level heading (`07`). |
-| **Favicon** | The site's small icon in browser tabs (D79). The **home-screen icon** is the larger version a phone uses when the site is saved to its home screen. |
+| **Test build** | A build made with test content instead of the real content. The **default test build** uses the test content in `03`; the **zero-posts build** is the same without posts (and without the resume's LinkedIn and email); the **many-icons build** has more projects than fit on screen (`04`). |
+| **Content check** | `scripts/check-content.mjs`: before a build, checks what the content format can't (`06`). |
+| **Built-site check** | `scripts/check-built.mjs`: after a build, checks the finished pages (`06`). |
+| **Proof check** | `scripts/check-proofs.mjs`: checks that every acceptance check has a row saying how it was proven able to fail (`06`). |
+| **Favicon** | The site's small icon in browser tabs. The **home-screen icon** is the larger version a phone uses when the site is saved to its home screen. |
 | **Code block** | Program code shown in a post, in a monospace box that scrolls sideways if needed. |
 | **Trial build** | A small throwaway build that tries an approach before choosing it. |
 | **Token** | A named design value (a colour, size or duration) set once in `tokens.css` and used everywhere. |
 | **Speed budget** | The most JavaScript a page may send, checked by a test. |
 | **Branch** | A separate line of work in git, merged into `main` when done. |
 | **Pull request (PR)** | A request on GitHub to merge a branch into `main`, keeping a record of the change. |
+| **Publish** | Building the site and putting it on GitHub Pages, done by the publish workflow (`deploy.yml`). |
+| **Go-live** | The first publish of this site, replacing the teaser page. |
+| **Fix forward** | Undoing a bad publish by merging a fix, which publishes again, instead of restoring an older publish. |
 
 ## Accessibility & motion
 
 | Term | Meaning |
 | --- | --- |
-| **Page cross-fade** | The browser's default animation when the router swaps a page (a view transition). Switched off: only the window animates (`05`). |
+| **Page cross-fade** | The browser's default animation when the router swaps a page (a view transition). See `05`. |
 | **Reduced motion** | An operating-system setting asking sites to minimise animation (`prefers-reduced-motion`). |
 | **Focus ring** | The visible outline showing which control the keyboard is on. |
 | **Tap target** | The touchable area of a control. |

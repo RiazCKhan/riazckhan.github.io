@@ -1,6 +1,6 @@
 # 07 · Content
 
-Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 5
+Status: Built (every AC ticked passes in CI) · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 5
 
 ## Summary
 
@@ -15,6 +15,7 @@ The real content the first release ships with, and how Riaz replaces it. Until R
 | Projects (`src/content/projects/`) | 3 projects: 2 websites (launch addresses on `example.com`) and 1 App Store app (launch address `https://apps.apple.com/`), each with a dummy icon. One shows every optional part, one shows none (D38) |
 | Posts (`src/content/posts/`) | 2 posts on different dates |
 | Images (`src/content/images/`) | Dummy icons and one dummy screenshot |
+| Site description (the `description` meta tag in `src/layouts/Base.astro`, shown by search engines) | "Riaz Khan: portfolio, resume and blog." One line for every page; a description per page comes after the first release (`roadmap.md`) |
 
 ## How Riaz adds or changes content
 
@@ -36,6 +37,7 @@ The real content the first release ships with, and how Riaz replaces it. Until R
 
   The text under the header is the write-up (D38).
 - **A post:** add `src/content/posts/<id>.md` with `title` and `date` (`2026-12-16`, D39). The ID is the address, `/blog/<id>/`. The Blog icon appears once there is at least one post (D58).
+- **Site description:** edit the `description` meta tag in `src/layouts/Base.astro`.
 - **Headings inside content** start at `##`: the window title is the page's only top-level heading. The build stops if a page has a second one (a `# ` heading, or a line underlined with `===`). `#` inside a code block is fine.
 - **Checking:** run `npm run build`: it checks every field, body text, `order` and headings, then builds the site. (`npm run check:content` alone checks only body text and `order`.) Every pull request also builds the real content, so a broken file stops the merge, not the publish.
 
@@ -50,23 +52,23 @@ The real content the first release ships with, and how Riaz replaces it. Until R
 
 ## Test content
 
-- The default test content (`03`) keeps LinkedIn and email (AC-03.37 and .38 check them), and its newest post has `# a shell comment` inside a code block (AC-07.2),  Atlas's screenshot has the alt text "Atlas home screen". Zephyr's icon is a PNG, so the 2x image is really made.
+- The default test content (`03`) keeps LinkedIn and email (AC-03.37 and .38 check them), and its newest post has `# a shell comment` inside a code block (AC-07.2). Atlas's screenshot has the alt text "Atlas home screen". Zephyr's icon is a PNG, so the 2x image is really made.
 - The zero-posts build (`04`) also drops LinkedIn and email from the resume, to check they're left out.
 
 ## Acceptance checks
 
 Default test build at S9 unless named. AC-07.3–.7, .9 and .10 load pages directly: a page's HTML is the same whether it is loaded or swapped in by the router, and the router path is covered in `03` and `04` (an exception to P8).
 
-- [ ] AC-07.1 · built-site check on a folder whose page has two `<h1>` · it fails, naming the page and saying "top-level headings".
-- [ ] AC-07.2 · built-site check on the default test build (a post has `# ` inside a code block) · it passes.
-- [ ] AC-07.3 · zero-posts build, load `/resume/` · `resume-link-linkedin` is absent.
-- [ ] AC-07.4 · zero-posts build, load `/resume/` · `resume-link-email` is absent.
-- [ ] AC-07.5 · zero-posts build, load `/resume/` · `resume-link-github` is visible (the page did render its links).
-- [ ] AC-07.6 · load `/projects/atlas/` · the screenshot's `alt` is "Atlas home screen".
-- [ ] AC-07.7 · load `/` · the Zephyr icon's image has a `srcset` with a `2x` candidate.
-- [ ] AC-07.8 · `.github/workflows/test.yml` runs `npm run build` (not a test build) before `npx playwright test`.
-- [ ] AC-07.9 · load `/projects/zephyr/` · `project-icon-image` has a `srcset` with a `2x` candidate.
-- [ ] AC-07.10 · load `/` · the Atlas icon (an SVG) has no `srcset` (no duplicate copy).
+- [x] AC-07.1 · built-site check on a folder whose page has two `<h1>` · it fails, naming the page and saying "top-level headings".
+- [x] AC-07.2 · built-site check on the default test build (a post has `# ` inside a code block) · it passes.
+- [x] AC-07.3 · zero-posts build, load `/resume/` · `resume-link-linkedin` is absent.
+- [x] AC-07.4 · zero-posts build, load `/resume/` · `resume-link-email` is absent.
+- [x] AC-07.5 · zero-posts build, load `/resume/` · `resume-link-github` is visible (the page did render its links).
+- [x] AC-07.6 · load `/projects/atlas/` · the screenshot's `alt` is "Atlas home screen".
+- [x] AC-07.7 · load `/` · the Zephyr icon's image has a `srcset` with a `2x` candidate.
+- [x] AC-07.8 · `.github/workflows/test.yml` runs `npm run build` (not a test build) before `npx playwright test`.
+- [x] AC-07.9 · load `/projects/zephyr/` · `project-icon-image` has a `srcset` with a `2x` candidate.
+- [x] AC-07.10 · load `/` · the Atlas icon (an SVG) has no `srcset` (no duplicate copy).
 
 ## How each check was proven to fail (P6)
 

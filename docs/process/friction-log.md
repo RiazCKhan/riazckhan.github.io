@@ -25,7 +25,7 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: decisions made in one chat were pasted into a new chat as a handoff. The spec files on disk didn't match it, and a glossary listed as "to write" was assumed to exist.
 - Why: decisions lived in chat text, not in the repo.
 - What we changed: created `docs/spec/decisions.md` as the one source of truth.
-- Status: Open (first time)
+- Status: → P3 (added: update `decisions.md` first)
 
 ### 2026-12-04 · One idea, two names
 - What happened: "webview" and "full-screen mode" named the same thing; "spin" meant both one axis and any rotation; "lock button" vs "lock toggle"; "unlocked" vs "rotation mode".
@@ -79,7 +79,7 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: new glossary terms were proposed with "(D28)" and "(O11)" tags; Riaz found these, and the existing "See D1" tags, to be visual noise.
 - Why: the glossary was mixing rules (with their IDs) into word meanings.
 - What we changed: D34 in `decisions.md`: the glossary holds meanings only; all IDs and restated rules removed.
-- Status: Open (first time)
+- Status: → P1 (added: meanings only)
 
 ### 2026-12-06 · Two files used the same P labels
 - What happened: `decisions.md` (P1–P6) and `patterns.md` (P1–P4) both used P labels for different rules, so "P3" or "→ P4" could mean either file.
@@ -139,7 +139,7 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: the router test build checked addresses, Back and reload, and the router was chosen. The section reviewer then found the router writes to session storage, which breaks the "nothing stored" rule (D11).
 - Why: the test build checked only the behaviour being compared, not every decision the choice touches.
 - What we changed: opened O26 for Riaz; when testing a tool or library, check it against every decision it touches (storage, size, accessibility), not just the feature.
-- Status: Open (first time)
+- Status: → P13
 
 ### 2026-12-15 · A spec value changed but the code didn't
 - What happened: the council changed the title bar height to 44px in `05`, but `tokens.css` kept 40px. The 44px close button stuck out of the bar, and no check noticed, because AC-05.11 measures the button, not the bar.
@@ -169,7 +169,7 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: the council found D76 still said focus returns to "the icon that opened it", while `04`, its checks and the code send it to the icon of the window's app. The change was agreed with the second council's recommendations but only written into `04`.
 - Why: approved recommendations were applied to the spec file, not back to `decisions.md`.
 - What we changed: D76 reworded and logged under "Changes". When an approved recommendation changes a rule, update `decisions.md` first (P3).
-- Status: Open (first time)
+- Status: → P3 (added: update `decisions.md` first)
 
 ### 2026-12-16 · Some checks had no recorded proof
 - What happened: the fourth council found 19 checks from sections 3 and 4 with no row in a P6 table. Proving them now, one (AC-01.3, the view stays `phone` after turning a phone) passed while broken: it read the view before the page had reacted to the resize, and a waiting check is satisfied by the old value when the expected value doesn't change.
@@ -205,11 +205,17 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - What happened: the favicon script and a wallpaper check imported `sharp`, an image package Astro installs only optionally. It was never approved or declared, so a missing optional install would have broken a whole test file. The reviewer caught it.
 - Why: "already in node_modules" was treated as "already approved".
 - What we changed: both now use Playwright (approved). A package counts as added when our code imports it, whether or not something else installs it.
-- Status: Open (first time)
+- Status: → P13
 
 ### 2026-12-17 · A short animation was over before the check looked
 - What happened: AC-05.7 passed locally but failed in CI WebKit. It read the window's animations after the click returned; on the slower CI runner the 150ms animation had already finished, so the list was empty.
 - Why: the check read a short-lived state at a later moment instead of when it happens.
 - What we changed: the check records the animations at `animationstart`, then waits for the record. Passed 20 runs in both browsers; still fails in both with the animation removed.
-- Status: Open (first time). Watch: any check of something brief (animations, transitions) should capture it as it happens.
+- Status: → P12
 - Follow-up (same day): capturing at the start was not the cause. CI's Linux WebKit reports reduced motion by default, so the animation never ran there at all; it passed locally because macOS reports no preference. Fix: the Playwright config pins motion to "no preference" for every test, reduced-motion checks ask for it explicitly, and AC-05.7 first checks that motion is not reduced. Lesson: a browser's system settings differ between machines; pin the ones the checks depend on.
+
+### 2026-12-17 · Old course pages were deleted, not kept
+- What happened: the sixth council found the old COMP213 course pages had been deleted from the repo on 2026-12-03 (kept only in git history). Riaz's rule is to make old pages unreachable without deleting their files.
+- Why: "moved out of the site" was done as a deletion; the rule wasn't written in `decisions.md`, so nothing checked it.
+- What we changed: restored all 44 files, unchanged, to `archive/comp213-course/` (not published); the rule is now D80.
+- Status: Open (first time)

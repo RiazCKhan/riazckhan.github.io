@@ -1,6 +1,6 @@
 # 06 · Tech stack
 
-Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 2
+Status: Built · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 2
 
 ## Summary
 
@@ -28,10 +28,11 @@ Packages beyond these need Riaz's go (D73).
 | `src/content.config.ts` | The content format (below). |
 | `public/` | Files served as-is, such as `resume.pdf`. |
 | `tests/e2e/` | Playwright checks. |
-| `scripts/` | The content check, the built-site check, the proof check, and the test-content generator. |
+| `scripts/` | The content check, the built-site check, the proof check, the test-content generator, and the favicon generator (`make-favicons.mjs`, run by hand when the favicon changes, `05`). |
 | `tests/fixtures/content/default/` | Test content (`03`); its images are in `images/`, as in the real content. One post date is unquoted on purpose, so both date styles stay tested. |
 | `tests/.generated/` | The zero-posts and many-icons content, generated from the default content before each test run by `scripts/make-fixtures.mjs` (git-ignored). |
 | `archive/under-construction/` | The old teaser page (D72). Not built or published. |
+| `archive/comp213-course/` | The old course pages (D80), unchanged. Not built or published. |
 | `docs/` | Specs and process notes. Not built or published. |
 
 ## Content format
@@ -57,6 +58,7 @@ The build checks every file against this format and stops with an error if a req
 | --- | --- |
 | `npm run dev` | Local preview with live reload. |
 | `npm run build` | Checks the content, builds the real site into `dist/`, then checks the built pages. |
+| `npm run preview` | Serves the built `dist/` locally, as it will be published. |
 | `npm run build:test` | Builds with the test content into `dist-test/`. |
 | `npm run build:test-zero` | Generates and builds the zero-posts set into `dist-test-zero/`. |
 | `npm run build:test-many` | Generates and builds the many-icons set into `dist-test-many/`. |
