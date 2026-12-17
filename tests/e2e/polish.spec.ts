@@ -67,17 +67,18 @@ test('AC-05.6 · focus ring contrast on the background', async ({ page, browserN
 test('AC-05.7 · the window animation runs for 150ms', async ({ page }) => {
   await closeAbout(page);
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: no-preference)').matches), 'motion is not reduced').toBe(true);
-  // Record the window's animations the moment one starts: a slow runner can finish a 150ms animation before a later read.
+  // Use the animation's own events: a slow runner (CI WebKit stalls ~0.5s after the swap) can start and end a 150ms
+  // animation between two frames, so sampling getAnimations() may never see it running. animationend's elapsedTime
+  // is the animation's own length, however slowly frames are drawn.
   await page.evaluate(() => {
-    const seen = ((window as any).__anims = [] as { state: string; ms: unknown }[]);
-    document.addEventListener('animationstart', (e) => {
-      const el = e.target as Element;
-      if (el.matches('[data-testid="window"]')) for (const a of el.getAnimations()) seen.push({ state: a.playState, ms: a.effect?.getComputedTiming().duration });
+    const seen = ((window as any).__ends = [] as { name: string; s: number }[]);
+    document.addEventListener('animationend', (e) => {
+      if ((e.target as Element).matches('[data-testid="window"]')) seen.push({ name: e.animationName, s: e.elapsedTime });
     }, true);
   });
   await page.locator('[data-app="resume"]').click();
   await expect(win(page)).toHaveCount(1);
-  await expect.poll(() => page.evaluate(() => (window as any).__anims)).toContainEqual({ state: 'running', ms: 150 });
+  await expect.poll(() => page.evaluate(() => (window as any).__ends.map((x: { s: number }) => Math.round(x.s * 1000)))).toContain(150);
 });
 test('AC-05.8 · reduced motion: no window animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -98,21 +99,24 @@ test('AC-05.8 · reduced motion: no window animation', async ({ page }) => {
 });
 test('AC-05.14 · no page cross-fade: only the window animates', async ({ page }) => {
   await closeAbout(page);
-  // Record the pseudo-elements of every running animation, every frame, from the click until the window has opened.
+  // Catch the router's view transition and count its animations the moment they would start (its "ready" promise).
+  // Frame sampling can miss them on a slow runner; at "ready" the browser's cross-fade animations always exist unless switched off.
   await page.evaluate(() => {
-    const seen = ((window as any).__pseudo = new Set<string>());
-    const tick = () => {
-      for (const a of document.getAnimations()) seen.add((a.effect as KeyframeEffect).pseudoElement ?? '');
-      if (!(window as any).__stop) requestAnimationFrame(tick);
+    const w = window as any;
+    const start = document.startViewTransition.bind(document);
+    (document as any).startViewTransition = (arg: any) => {
+      const t = start(arg);
+      w.__vt = 'started';
+      t.ready.then(() => {
+        w.__vtAnims = document.getAnimations().filter((a) => ((a.effect as KeyframeEffect).pseudoElement ?? '').includes('view-transition')).length;
+      }, () => { w.__vtAnims = 'skipped'; });
+      return t;
     };
-    requestAnimationFrame(tick);
   });
   await page.locator('[data-app="resume"]').click();
   await expect(page.getByTestId('window-title')).toHaveText('Resume');
-  await page.waitForTimeout(400);
-  const pseudo: string[] = await page.evaluate(() => { (window as any).__stop = true; return [...(window as any).__pseudo]; });
-  expect(pseudo, 'the recorder saw the window\'s own animation').toContain('');
-  expect(pseudo.filter((p) => p.includes('view-transition'))).toEqual([]);
+  expect(await page.evaluate(() => (window as any).__vt), 'the router used a view transition').toBe('started');
+  await expect.poll(() => page.evaluate(() => (window as any).__vtAnims)).toBe(0);
 });
 
 // Icon labels

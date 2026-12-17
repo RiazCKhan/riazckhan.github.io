@@ -10,7 +10,7 @@ export default defineConfig({
   testDir: './tests/e2e',
   reporter: process.env.CI ? [['list'], ['github']] : [['list']],
   forbidOnly: !!process.env.CI,
-  // Motion is pinned to "no preference": CI's Linux WebKit otherwise reports reduced motion, so animations never ran there.
+  // Motion is pinned to "no preference" so no check depends on the machine's setting (P12).
   // Checks of the reduced-motion case ask for it with page.emulateMedia.
   use: { baseURL: 'http://localhost:4401', timezoneId: 'America/Los_Angeles', reducedMotion: 'no-preference' },
   webServer: [

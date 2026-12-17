@@ -102,14 +102,14 @@ Sizes from the test matrix in `01`. Default test build. Pages are loaded directl
 - [x] AC-05.4 · S9, load Atlas · `launch-button`'s text colour against its background is at least 4.5:1.
 - [x] AC-05.5 · S9, press Tab until the first `icon` is focused · its computed `outline-width` is 2px.
 - [x] AC-05.6 · S9, focus the first `icon` with Tab · the outline colour against `--color-bg` is at least 3:1.
-- [x] AC-05.7 · S9, click an icon · when its animation starts, `window` has a running animation lasting 150ms (`getAnimations()`), so the animation really runs. Recorded at `animationstart`, so a slow runner cannot miss it.
+- [x] AC-05.7 · S9, click an icon · `window`'s opening animation ends having run for 150ms of its own time (`animationend`, `elapsedTime` 0.15s), so the animation really runs. Events are used because a slow runner can draw no frame while a 150ms animation runs.
 - [x] AC-05.8 · S9, reduced motion on, click an icon · no animation starts on `window` (recorded at `animationstart`, so a short one is not missed).
 - [x] AC-05.9 · S9, load `/` · no request is made for a font file (`.woff`, `.woff2`, `.ttf`, `.otf`). *Runs in section 2.*
 - [x] AC-05.10 · S2 · every `icon`'s height is at least 44px.
 - [x] AC-05.11 · S2, load `/resume/` · `window-close`'s width and height are each at least 44px.
 - [x] AC-05.12 · many-icons build, S9 · every `icon-label` is at most 2 lines tall (the long label needs more unclamped) (height ≤ 2 × its computed line height + 1px).
 - [x] AC-05.13 · S9 · `--color-bg` on `html` computes to `#0B0F0C`. *Runs in section 2.*
-- [x] AC-05.14 · S9, load `/`, close, click the Resume icon · while the window opens, no running animation belongs to a view-transition pseudo-element, and the window's own animation is seen (so the recorder works).
+- [x] AC-05.14 · S9, load `/`, close, click the Resume icon · the router starts a view transition, and when it is ready no animation belongs to a view-transition pseudo-element (so no page cross-fade).
 - [x] AC-05.15 · S9 · the wallpaper layer's pattern (`mask-image`) is an inline SVG (`data:image/svg+xml`) under 4 KB.
 - [x] AC-05.16 · S9 · `--wallpaper-opacity` is above 0 and under 0.06, and the wallpaper layer's computed opacity equals it.
 - [x] AC-05.17 · S9, load `/`, close · every `icon-label`'s colour against `--color-bg` blended with `--color-accent` at `--wallpaper-opacity` is at least 4.5:1 (the worst spot of the wallpaper).
@@ -130,9 +130,9 @@ Section 6. Each change was made alone, the matching check run in Chromium and We
 | AC-05.2, .3 | Post text in `--color-border`; dates in `--color-border` |
 | AC-05.4 | Launch button text in `--color-text` |
 | AC-05.5, .6 | A 1px focus ring; a focus ring in `--color-border` |
-| AC-05.7, .8 | No window animation; no reduced-motion rule |
+| AC-05.7, .8 | No window animation; no reduced-motion rule; AC-05.7 also: the window animation set to 300ms |
 | AC-05.12 | Clamping labels at 4 lines (this check first ran on labels too short to wrap, so it could never fail; it now uses the many-icons build's long label) |
-| AC-05.14 | Removing the rule that switches off the router's cross-fade; removing the window animation (the recorder sees nothing) |
+| AC-05.14 | Removing the rule that switches off the router's cross-fade |
 | AC-05.15 | Loading the pattern from an outside file |
 | AC-05.16 | `--wallpaper-opacity` at 0.1 |
 | AC-05.17 | Icon labels in `--color-border` |
