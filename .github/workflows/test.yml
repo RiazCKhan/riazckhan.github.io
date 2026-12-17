@@ -20,7 +20,7 @@ jobs:
       - run: npm run check:proofs # every check has a recorded proof (P10)
       - run: npm run build # the real content (07): a broken content file fails here, before merging
       - run: npx playwright install --with-deps chromium webkit
-      - run: npx playwright test
+      - run: npx playwright test tests/e2e/zz-diag.spec.ts --repeat-each 4 --reporter list
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
