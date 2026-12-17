@@ -212,3 +212,4 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: the check read a short-lived state at a later moment instead of when it happens.
 - What we changed: the check records the animations at `animationstart`, then waits for the record. Passed 20 runs in both browsers; still fails in both with the animation removed.
 - Status: Open (first time). Watch: any check of something brief (animations, transitions) should capture it as it happens.
+- Follow-up (same day): capturing at the start was not the cause. CI's Linux WebKit reports reduced motion by default, so the animation never ran there at all; it passed locally because macOS reports no preference. Fix: the Playwright config pins motion to "no preference" for every test, reduced-motion checks ask for it explicitly, and AC-05.7 first checks that motion is not reduced. Lesson: a browser's system settings differ between machines; pin the ones the checks depend on.

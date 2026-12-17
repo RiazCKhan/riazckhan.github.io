@@ -66,6 +66,7 @@ test('AC-05.6 · focus ring contrast on the background', async ({ page, browserN
 // Motion (D68)
 test('AC-05.7 · the window animation runs for 150ms', async ({ page }) => {
   await closeAbout(page);
+  expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: no-preference)').matches), 'motion is not reduced').toBe(true);
   // Record the window's animations the moment one starts: a slow runner can finish a 150ms animation before a later read.
   await page.evaluate(() => {
     const seen = ((window as any).__anims = [] as { state: string; ms: unknown }[]);

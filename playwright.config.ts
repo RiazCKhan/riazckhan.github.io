@@ -10,7 +10,9 @@ export default defineConfig({
   testDir: './tests/e2e',
   reporter: process.env.CI ? [['list'], ['github']] : [['list']],
   forbidOnly: !!process.env.CI,
-  use: { baseURL: 'http://localhost:4401', timezoneId: 'America/Los_Angeles' },
+  // Motion is pinned to "no preference": CI's Linux WebKit otherwise reports reduced motion, so animations never ran there.
+  // Checks of the reduced-motion case ask for it with page.emulateMedia.
+  use: { baseURL: 'http://localhost:4401', timezoneId: 'America/Los_Angeles', reducedMotion: 'no-preference' },
   webServer: [
     {
       command: 'npm run build:test && npx astro preview --outDir dist-test --port 4401 --ignore-lock',
