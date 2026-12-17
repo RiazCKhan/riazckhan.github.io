@@ -206,3 +206,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: "already in node_modules" was treated as "already approved".
 - What we changed: both now use Playwright (approved). A package counts as added when our code imports it, whether or not something else installs it.
 - Status: Open (first time)
+
+### 2026-12-17 · A short animation was over before the check looked
+- What happened: AC-05.7 passed locally but failed in CI WebKit. It read the window's animations after the click returned; on the slower CI runner the 150ms animation had already finished, so the list was empty.
+- Why: the check read a short-lived state at a later moment instead of when it happens.
+- What we changed: the check records the animations at `animationstart`, then waits for the record. Passed 20 runs in both browsers; still fails in both with the animation removed.
+- Status: Open (first time). Watch: any check of something brief (animations, transitions) should capture it as it happens.

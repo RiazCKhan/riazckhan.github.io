@@ -66,9 +66,17 @@ test('AC-05.6 · focus ring contrast on the background', async ({ page, browserN
 // Motion (D68)
 test('AC-05.7 · the window animation runs for 150ms', async ({ page }) => {
   await closeAbout(page);
+  // Record the window's animations the moment one starts: a slow runner can finish a 150ms animation before a later read.
+  await page.evaluate(() => {
+    const seen = ((window as any).__anims = [] as { state: string; ms: unknown }[]);
+    document.addEventListener('animationstart', (e) => {
+      const el = e.target as Element;
+      if (el.matches('[data-testid="window"]')) for (const a of el.getAnimations()) seen.push({ state: a.playState, ms: a.effect?.getComputedTiming().duration });
+    }, true);
+  });
   await page.locator('[data-app="resume"]').click();
-  const anims = await win(page).evaluate((el) => el.getAnimations().map((a) => ({ state: a.playState, ms: a.effect?.getComputedTiming().duration })));
-  expect(anims).toContainEqual({ state: 'running', ms: 150 });
+  await expect(win(page)).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => (window as any).__anims)).toContainEqual({ state: 'running', ms: 150 });
 });
 test('AC-05.8 · reduced motion: no window animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
