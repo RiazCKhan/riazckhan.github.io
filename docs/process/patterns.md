@@ -47,5 +47,5 @@ Before a section's pull request merges, list every check ID in the specs (includ
 *From: "Some checks had no recorded proof", "Proof rows were still missing after the last audit" (2026-12-16)*
 
 ## P11 · Check the result, not a text copy
-When a check guards what a tool produces, check the real output (built pages, real workflow steps), not a text pattern over the source.
+When a check guards what a tool produces, check the real output (built pages, real workflow steps, rendered pixels), not a text pattern over the source or the CSS that asks for it.
 *From: "A text-pattern check missed most of what it guarded", "A workflow check matched a comment" (2026-12-16)*

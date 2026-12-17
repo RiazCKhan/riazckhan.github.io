@@ -21,19 +21,13 @@ _Updated 2026-12-16_
 | 3 | Desktop view | `feat/desktop-view` | `04-app-behaviour.md` | Top bar, icons, windows and their contents (the `03` checks), addresses, Back, Esc, keyboard, Not found window; the speed-budget check (D71); a many-icons test build | Done |
 | 4 | Phone view | `feat/phone-view` | `01` (phone view), `04` | Icon grid, windows filling the space below the top bar, view switching (`data-view`), icons out of reach behind a phone window (D77), the `03` checks at S2, the `04` behaviour checks at S2, phone sizes in the "all sizes" checks | Done |
 | 5 | Content | `feat/content` | `07-content.md` | Placeholder text (lorem ipsum) for About, Resume, Blog and projects, and how Riaz adds real content; CI builds the real content; README rewrite | Done |
-| 6 | Polish | `feat/polish` | `05-design-system.md` | Wallpaper, favicon, code-block colours, look values into tokens, switching off the router's page cross-fade, contrast, focus and motion checks | **Next** |
-| 7 | Launch | `chore/launch` | `08-launch.md` | Switch publishing to every push to `main` (D70), go live on GitHub Pages, final checks | Not started |
+| 6 | Polish | `feat/polish` | `05-design-system.md` | Wallpaper, favicon, code-block colours, look values into tokens, switching off the router's page cross-fade, contrast, focus and motion checks | Done |
+| 7 | Launch | `chore/launch` | `08-launch.md` | Switch publishing to every push to `main` (D70), go live on GitHub Pages, final checks | **Next** |
 
 ## Notes for upcoming specs (from the councils; updated 2026-12-16)
 
 - `07` (section 5, Content): done; see `07-content.md`.
-- `05` (section 6, Polish), from the fifth council:
-  - **Switch off the router's page cross-fade.** Every move between windows also runs the browser's 250ms view-transition fade of the whole page, on top of the window's 150ms animation, so closing fades too. Turn off the root animation and check that no animation but the window's runs (AC-05.7 as written would pass anyway).
-  - The wallpaper pattern, inlined in the CSS (no extra request); a check that it is there and that icon labels on it keep 4.5:1 contrast.
-  - AC-05.1–.8 and .12.
-  - Code-block colours: Astro's `css-variables` theme (no new package) so code uses the tokens; checks on the newest test post that code text keeps 4.5:1 contrast. The real content has no code yet, so this is cheap insurance.
-  - Look values into tokens: the window shadow (`Window.astro`), 6px radii (`Window.astro`, `base.css` twice) and the button's 8px radius (`base.css`). `theme-color` stays the one exception (`05`); add a check that it equals `--color-bg`.
-  - A favicon (every visit asks for `/favicon.ico`).
+- `05` (section 6, Polish): done; see `05-design-system.md`.
 - `08` (section 7, Launch):
   - Publishing runs on every push to `main`; remove the `push` trigger from `test.yml`, since `deploy.yml` already runs it (otherwise the suite runs twice). Update `deploy.yml`'s comment and the README.
   - Go-live is merging the launch branch: that push is the first publish and replaces the old teaser. Before merging, a full manual pass on `npm run preview`.

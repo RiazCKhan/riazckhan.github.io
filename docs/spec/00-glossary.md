@@ -83,6 +83,8 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Test build** | A build made with test content instead of the real content. The **default test build** uses the test content in `03`; the **zero-posts build** is the same without posts (and without the resume's LinkedIn and email); the **many-icons build** adds 12 more projects (`04`). |
 | **Content check** | `scripts/check-content.mjs`: before a build, checks what the content format can't (body text present, unique `order`). |
 | **Built-site check** | `scripts/check-built.mjs`: after a build, stops it if a page has more than one top-level heading (`07`). |
+| **Favicon** | The site's small icon in browser tabs (D79). The **home-screen icon** is the larger version a phone uses when the site is saved to its home screen. |
+| **Code block** | Program code shown in a post, in a monospace box that scrolls sideways if needed. |
 | **Trial build** | A small throwaway build that tries an approach before choosing it. |
 | **Token** | A named design value (a colour, size or duration) set once in `tokens.css` and used everywhere. |
 | **Speed budget** | The most JavaScript a page may send, checked by a test. |
@@ -93,6 +95,7 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 
 | Term | Meaning |
 | --- | --- |
+| **Page cross-fade** | The browser's default animation when the router swaps a page (a view transition). Switched off: only the window animates (`05`). |
 | **Reduced motion** | An operating-system setting asking sites to minimise animation (`prefers-reduced-motion`). |
 | **Focus ring** | The visible outline showing which control the keyboard is on. |
 | **Tap target** | The touchable area of a control. |

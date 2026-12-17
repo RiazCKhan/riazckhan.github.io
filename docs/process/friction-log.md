@@ -194,3 +194,22 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: no step lists every check and its proof before merging.
 - What we changed: proved all 22; P10 makes the full list a merge step.
 - Status: → P10 (second time: see "Some checks had no recorded proof")
+
+### 2026-12-16 · The wallpaper passed its checks without drawing
+- What happened: the wallpaper's checks read its CSS (an inline SVG, the right opacity) and passed, but nothing showed: one pattern character, `</>`, made the SVG invalid, and browsers drop an invalid image without an error. A screenshot showed plain background.
+- Why: the checks read the CSS that asks for the pattern, not the pixels it produces. This is P11 again.
+- What we changed: fixed the escape; AC-05.23 counts real screenshot pixels that differ from the background. For anything visual, at least one check looks at the rendered result.
+- Status: → P11 (applied)
+
+### 2026-12-16 · A package was used without Riaz's go
+- What happened: the favicon script and a wallpaper check imported `sharp`, an image package Astro installs only optionally. It was never approved or declared, so a missing optional install would have broken a whole test file. The reviewer caught it.
+- Why: "already in node_modules" was treated as "already approved".
+- What we changed: both now use Playwright (approved). A package counts as added when our code imports it, whether or not something else installs it.
+- Status: Open (first time)
+
+### 2026-12-17 · A short animation was over before the check looked
+- What happened: AC-05.7 passed locally but failed in CI WebKit. It read the window's animations after the click returned; on the slower CI runner the 150ms animation had already finished, so the list was empty.
+- Why: the check read a short-lived state at a later moment instead of when it happens.
+- What we changed: the check records the animations at `animationstart`, then waits for the record. Passed 20 runs in both browsers; still fails in both with the animation removed.
+- Status: Open (first time). Watch: any check of something brief (animations, transitions) should capture it as it happens.
+- Follow-up (same day): capturing at the start was not the cause. CI's Linux WebKit reports reduced motion by default, so the animation never ran there at all; it passed locally because macOS reports no preference. Fix: the Playwright config pins motion to "no preference" for every test, reduced-motion checks ask for it explicitly, and AC-05.7 first checks that motion is not reduced. Lesson: a browser's system settings differ between machines; pin the ones the checks depend on.

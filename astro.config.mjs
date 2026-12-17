@@ -16,4 +16,6 @@ export default defineConfig({
   site: 'https://riazckhan.github.io',
   trailingSlash: 'always',
   integrations: [],
+  // Code blocks use CSS variables, so their colours come from the tokens (05, D67).
+  markdown: { shikiConfig: { theme: 'css-variables' } },
 });

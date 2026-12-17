@@ -32,6 +32,23 @@
   --radius-icon: 12px;
   --tap-min: 44px;
   --motion-window: 150ms;
+  --radius-small: 6px;
+  --radius-button: 8px;
+  --shadow-window: 0 12px 40px rgb(0 0 0 / 45%);
+  --wallpaper-opacity: 0.05;
+
+  /* Code blocks: the highlighter's css-variables theme, coloured from the tokens above (05). */
+  --astro-code-background: var(--color-bg);
+  --astro-code-foreground: var(--color-text);
+  --astro-code-token-comment: var(--color-text-muted);
+  --astro-code-token-punctuation: var(--color-text-muted);
+  --astro-code-token-keyword: var(--color-accent);
+  --astro-code-token-function: var(--color-accent);
+  --astro-code-token-constant: var(--color-accent);
+  --astro-code-token-link: var(--color-accent);
+  --astro-code-token-string: var(--color-text);
+  --astro-code-token-string-expression: var(--color-text);
+  --astro-code-token-parameter: var(--color-text);
 
   /* Safe areas are read through these so tests can set them (01, AC-01.23). */
   --safe-top: env(safe-area-inset-top, 0px);

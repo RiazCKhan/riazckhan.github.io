@@ -29,7 +29,14 @@ const { title, app, id, tabTitle } = Astro.props;
 <style>
   .desktop {
     position: fixed; inset: calc(var(--top-bar-height) + var(--safe-top)) 0 0 0;
-    display: flex;
+    display: flex; isolation: isolate;
+  }
+  /* The wallpaper (D53, 05): faint, still code characters in the accent colour. The SVG is only a mask
+     (its own colour doesn't matter), so the colour and strength come from the tokens. */
+  .desktop::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: var(--color-accent); opacity: var(--wallpaper-opacity);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' font-family='monospace' font-size='14'%3E%3Ctext x='8' y='24'%3E%7B %7D%3C/text%3E%3Ctext x='92' y='40'%3E0101%3C/text%3E%3Ctext x='176' y='20'%3E%3B%3C/text%3E%3Ctext x='36' y='76'%3E%26lt%3B/%26gt%3B%3C/text%3E%3Ctext x='140' y='88'%3E%3D%26gt%3B%3C/text%3E%3Ctext x='200' y='112'%3E()%3C/text%3E%3Ctext x='16' y='132'%3E1001%3C/text%3E%3Ctext x='104' y='148'%3E%5B %5D%3C/text%3E%3Ctext x='188' y='156'%3E//%3C/text%3E%3C/svg%3E") repeat;
   }
   .window-area {
     flex: 1; min-width: 0; display: flex;

@@ -12,21 +12,21 @@ for (const text of specs) {
   for (const sec of text.split(/^## /m).filter((s) => /proven to fail/i.test(s.split('\n')[0]))) {
     for (const row of sec.split('\n').filter((l) => l.startsWith('| AC-'))) {
       const cell = row.split('|')[1];
-      let file = null;
-      // Tokens: "AC-03.15", ".19", "–" (range). A short form ".n" belongs to the last full ID's file.
-      for (const t of cell.matchAll(/AC-(\d\d)\.(\d+[a-z]?)|(–|-)\.?(\d+)|\.(\d+)/g)) {
-        if (t[1]) { file = t[1]; proven.add(`AC-${file}.${t[2]}`); }
-        else if (t[4] && file) { // range end: fill from the previous number
-          const last = [...proven].filter((id) => id.startsWith(`AC-${file}.`)).map((id) => parseInt(id.split('.')[1])).pop();
-          for (let n = last + 1; n <= +t[4]; n++) proven.add(`AC-${file}.${n}`);
-        } else if (t[5] && file) proven.add(`AC-${file}.${t[5]}`);
+      let file = null, lastN = 0;
+      // Tokens: "AC-03.15", ".19", "–.19" (range end). A short form ".n" belongs to the last full ID's file;
+      // a range runs from the number written just before the dash.
+      for (const t of cell.matchAll(/AC-(\d\d)\.(\d+)([a-z]?)|(–|-)\.?(\d+)|\.(\d+)/g)) {
+        if (t[1]) { file = t[1]; lastN = +t[2]; proven.add(`AC-${file}.${t[2]}${t[3]}`); }
+        else if (t[5] && file) { for (let n = lastN + 1; n <= +t[5]; n++) proven.add(`AC-${file}.${n}`); lastN = +t[5]; }
+        else if (t[6] && file) { lastN = +t[6]; proven.add(`AC-${file}.${t[6]}`); }
       }
     }
   }
 }
 
 // Checks planned for a later section are listed in specs but not yet built.
-const planned = new Set(['AC-05.1', 'AC-05.2', 'AC-05.3', 'AC-05.4', 'AC-05.5', 'AC-05.6', 'AC-05.7', 'AC-05.8', 'AC-05.12']);
+// Add an ID here only while its section is being built; none are planned now.
+const planned = new Set([]);
 const missing = [...listed].filter((id) => !proven.has(id) && !planned.has(id));
 if (missing.length) {
   console.error(`Checks with no proof row (P10):\n- ${missing.join('\n- ')}`);
