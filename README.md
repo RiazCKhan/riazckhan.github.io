@@ -2,7 +2,7 @@
 
 Riaz Khan's portfolio: a desktop-style site with a top bar, icons on a wallpaper, and windows for About, Resume, Blog and projects. Every window has its own address, and the browser's Back button moves between them. Phones get the same apps as an icon grid, with windows filling the screen below the top bar.
 
-It will be live at **https://riazckhan.github.io** (GitHub Pages) once it launches; until then that address shows the old placeholder page.
+It will be live at **https://riazckhan.github.io** (GitHub Pages) once it launches; until then that address shows the old teaser page.
 
 ## Stack
 
@@ -19,6 +19,7 @@ nvm use
 npm ci
 npm run dev        # local site at http://localhost:4321
 npm run build      # checks the content, then builds into dist/
+npm run preview    # serves dist/ at http://localhost:4321, as it will be published
 npm test           # builds the test sites and runs the Playwright checks
 ```
 

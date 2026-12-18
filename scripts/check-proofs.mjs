@@ -1,5 +1,5 @@
 // P10: every check (AC-xx.n) listed in a spec has a row in a "proven to fail" (P6) table.
-// Reads docs/spec/*.md: check IDs come from "- [ ] AC-…" lines; proofs from table rows in the
+// Reads docs/spec/*.md: check IDs come from "- [ ] AC-…" (not built yet) and "- [x] AC-…" (built) lines; proofs from table rows in the
 // sections headed "…proven to fail…". Rows may list ranges and short forms: "AC-03.15–.19, .32".
 import { readdirSync, readFileSync } from 'node:fs';
 

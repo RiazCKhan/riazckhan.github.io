@@ -40,8 +40,7 @@ const { title, app, id } = Astro.props;
     margin: 0; font: var(--size-title)/1 var(--font-mono); color: var(--color-text);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .window-title:focus { outline: none; }
-  .window-title:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .window-title:focus:not(:focus-visible) { outline: none; }
   .window-close {
     flex: none; width: var(--tap-min); height: var(--tap-min);
     display: grid; place-items: center;
@@ -49,7 +48,7 @@ const { title, app, id } = Astro.props;
     border: 1px solid transparent; border-radius: var(--radius-small); cursor: pointer;
   }
   .window-close:hover, .window-close:focus-visible { color: var(--color-text); border-color: var(--color-control-edge); }
-  .window-body { flex: 1; min-height: 0; overflow: auto; padding: var(--space-5); overscroll-behavior: contain; }
+  .window-body { flex: 1; min-height: 0; overflow: auto; padding: var(--space-5); }
 
   /* Phone view (05): square, no outline or shadow; safe areas are padding inside, never margins (D74). */
   @media (width < 768px), (height < 500px) {

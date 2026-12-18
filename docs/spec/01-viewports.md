@@ -1,6 +1,6 @@
 # 01 · Viewports & views
 
-Status: Draft, rewritten 2026-12-15 for the desktop style (D51); desktop view built in section 3, phone view in section 4 · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
+Status: Built (every AC ticked passes in CI), rewritten 2026-12-15 for the desktop style (D51); desktop view built in section 3, phone view in section 4 · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz
 
 ## Summary
 
@@ -34,7 +34,7 @@ The site looks like a computer desktop (D51). Large viewports get the **desktop 
 - The icon grid replaces the desktop's icon column: normal (horizontal) writing, rows of 88px cells, centred, with 16px side padding (`--icon-area-pad`), rows `--icon-cell-height` tall, and it scrolls vertically if the icons don't fit (D59).
 - The window is placed over the icon grid (not beside it), from the top bar's bottom edge to the viewport's bottom edge, full width, with square corners, no outline and no shadow. Its desktop width, margin and gaps don't apply.
 - Safe areas are **padding inside** the top bar, the title bar and the window body (`--safe-*`), never margins, so the window still spans the full width and height. The top bar grows by the top safe area: its height is `--top-bar-height` plus `--safe-top`.
-- While a window is open, the icon grid is hidden (`visibility: hidden`, chosen in CSS with `:has()`, so it needs no script and follows the view live, D62). Hidden elements leave the Tab order and the accessibility tree (D77). It hides only after the window's 150ms opening, so the wallpaper never shows through, and shows again at once when the window closes.
+- While a window is open, the icon grid is hidden (`visibility: hidden`, chosen in CSS with `:has()`, so it needs no script and follows the view live, D62). Hidden elements leave the Tab order and the accessibility tree (D77). It hides only after the window's opening animation (`--motion-window`, D68), so the wallpaper never shows through, and shows again at once when the window closes.
 - The space below the top bar is set with fixed positioning to the viewport's edges, which follows the visible height the same way dvh does (D74).
 
 ## Everywhere
@@ -85,62 +85,62 @@ Each check names its sizes; the input is the one the matrix gives each size. Ico
 Checks wait for the window's 150ms animation to finish before measuring it. Resizes don't reload the page; checks that say "without reloading" also prove it by marking the page first.
 
 **View**
-- [ ] AC-01.1 · All sizes · `data-view` equals the matrix's expected view.
-- [ ] AC-01.2 · S9, mouse, resize to S13 without reloading · `data-view` changes from `desktop` to `phone`.
-- [ ] AC-01.3 · S2, touch, resize to S4 without reloading · `data-view` stays `phone`.
-- [ ] AC-01.4 · S17, mouse, resize to S16 without reloading · `data-view` changes from `desktop` to `phone`.
-- [ ] AC-01.5 · S16, mouse, resize to S17 without reloading · `data-view` changes from `phone` to `desktop`.
-- [ ] AC-01.40 · S13, load `/`, close, click the Resume icon · `data-view` is still `phone` after the router's swap.
-- [ ] AC-01.41 · S9, load `/`, click the Resume icon, resize to S13 · `data-view` changes to `phone` (the listener survives the swap).
+- [x] AC-01.1 · All sizes · `data-view` equals the matrix's expected view.
+- [x] AC-01.2 · S9, mouse, resize to S13 without reloading · `data-view` changes from `desktop` to `phone`.
+- [x] AC-01.3 · S2, touch, resize to S4 without reloading · `data-view` stays `phone`.
+- [x] AC-01.4 · S17, mouse, resize to S16 without reloading · `data-view` changes from `desktop` to `phone`.
+- [x] AC-01.5 · S16, mouse, resize to S17 without reloading · `data-view` changes from `phone` to `desktop`.
+- [x] AC-01.40 · S13, load `/`, close, click the Resume icon · `data-view` is still `phone` after the router's swap.
+- [x] AC-01.41 · S9, load `/`, click the Resume icon, resize to S13 · `data-view` changes to `phone` (the listener survives the swap).
 
 **Desktop view** · the window checks load `/resume/`
-- [ ] AC-01.6 · S6–S12, S14, S17 · `top-bar`'s top edge is at 0.
-- [ ] AC-01.7 · S8, S9, S12, S14 · `window` width is 60% of the viewport width, ±2px.
-- [ ] AC-01.8 · S9 · `window` is horizontally centred, ±2px (one column of icons leaves room to centre).
-- [ ] AC-01.31 · S9 · every `icon` sits in the left 25% of the viewport (one column at laptop size).
-- [ ] AC-01.30 · S8, S9, S12, S14 · `window`'s left edge is at least 24px right of the rightmost `icon`'s right edge (D54: never covers icons).
-- [ ] AC-01.9 · S8, S9, S12, S14 · `window` top edge is 24px below `top-bar`'s bottom edge, ±2px.
-- [ ] AC-01.10 · S8, S9, S12, S14 · `window` bottom edge is 24px above the viewport bottom, ±2px.
-- [ ] AC-01.11 · S7, touch, tap the Resume icon · `window` is visible (touch works in the desktop view).
+- [x] AC-01.6 · S6–S12, S14, S17 · `top-bar`'s top edge is at 0.
+- [x] AC-01.7 · S8, S9, S12, S14 · `window` width is 60% of the viewport width, ±2px.
+- [x] AC-01.8 · S9 · `window` is horizontally centred, ±2px (one column of icons leaves room to centre).
+- [x] AC-01.31 · S9 · every `icon` sits in the left 25% of the viewport (one column at laptop size).
+- [x] AC-01.30 · S8, S9, S12, S14 · `window`'s left edge is at least 24px right of the rightmost `icon`'s right edge (D54: never covers icons).
+- [x] AC-01.9 · S8, S9, S12, S14 · `window` top edge is 24px below `top-bar`'s bottom edge, ±2px.
+- [x] AC-01.10 · S8, S9, S12, S14 · `window` bottom edge is 24px above the viewport bottom, ±2px.
+- [x] AC-01.11 · S7, touch, tap the Resume icon · `window` is visible (touch works in the desktop view).
 
 **Phone view** · the window checks load `/resume/`
-- [ ] AC-01.12 · S1–S5, S13, S15, S16, S18 · `window` width equals the viewport width and its left edge is 0.
-- [ ] AC-01.32 · S2 · `window`'s top edge equals `top-bar`'s bottom edge, ±1px.
-- [ ] AC-01.13 · S2 · `window` bottom edge equals the browser's inner height (`innerHeight`), ±1px. (Playwright has no browser toolbars, so the real dvh behaviour is MC-01.1.)
+- [x] AC-01.12 · S1–S5, S13, S15, S16, S18 · `window` width equals the viewport width and its left edge is 0.
+- [x] AC-01.32 · S2 · `window`'s top edge equals `top-bar`'s bottom edge, ±1px.
+- [x] AC-01.13 · S2 · `window` bottom edge equals the browser's inner height (`innerHeight`), ±1px. (Playwright has no browser toolbars, so the real dvh behaviour is MC-01.1.)
 Icon-grid checks load `/`, close the About window, then measure. "First row" means the icons whose top edge equals the first icon's.
 
-- [ ] AC-01.14 · S1 · the first row of `icons` holds 3 icons (D55: 88px cells, 16px side padding).
-- [ ] AC-01.15 · S2 · the first row of `icons` holds 4 icons.
-- [ ] AC-01.16 · S5 · the first row of `icons` holds 6 icons (all of them; the grid rearranges, it doesn't stretch).
-- [ ] AC-01.17 · S4 · the first row of `icons` holds 6 icons.
-- [ ] AC-01.33 · S18 · the first row of `icons` holds 4 icons.
-- [ ] AC-01.34 · S2 · neighbouring icons in the first row are 88px apart (±1), so the grid doesn't stretch.
-- [ ] AC-01.35 · many-icons build, S1 · `icons` overflows and is a scroll box (computed `overflow-y` is `auto` or `scroll`), and the last `icon` can be scrolled into view inside it.
+- [x] AC-01.14 · S1 · the first row of `icons` holds 3 icons (D55: 88px cells, 16px side padding).
+- [x] AC-01.15 · S2 · the first row of `icons` holds 4 icons.
+- [x] AC-01.16 · S5 · the first row of `icons` holds 6 icons (all of them; the grid rearranges, it doesn't stretch).
+- [x] AC-01.17 · S4 · the first row of `icons` holds 6 icons.
+- [x] AC-01.33 · S18 · the first row of `icons` holds 4 icons.
+- [x] AC-01.34 · S2 · neighbouring icons in the first row are 88px apart (±1), so the grid doesn't stretch.
+- [x] AC-01.35 · many-icons build, S1 · `icons` overflows and is a scroll box (computed `overflow-y` is `auto` or `scroll`), and the last `icon` can be scrolled into view inside it.
 
 **Icons behind a phone window (D77)**
-- [ ] AC-01.36 · S2, load `/resume/` · calling `focus()` on each `icon` leaves it without focus (they can't be reached with Tab). Checked by script, because WebKit's phone emulation never moves Tab to links, so a Tab check would pass without proving anything.
-- [ ] AC-01.37 · S2, load `/resume/` · `icons` is not in the accessibility tree (Playwright's `getByRole`).
-- [ ] AC-01.38 · S2, load `/resume/`, close the window · calling `focus()` on each `icon` gives it focus.
-- [ ] AC-01.42 · S2, load `/`, close, tap the Resume icon · at the moment the window arrives, `icons` is still visible (it hides after the opening); once Resume is open, `icons` is not in the accessibility tree.
-- [ ] AC-01.39 · S9, load `/resume/`, resize to S13 · `icons` is not in the accessibility tree; resize back to S9 · it is.
+- [x] AC-01.36 · S2, load `/resume/` · calling `focus()` on each `icon` leaves it without focus (they can't be reached with Tab). Checked by script, because WebKit's phone emulation never moves Tab to links, so a Tab check would pass without proving anything.
+- [x] AC-01.37 · S2, load `/resume/` · `icons` is not in the accessibility tree (Playwright's `getByRole`).
+- [x] AC-01.38 · S2, load `/resume/`, close the window · calling `focus()` on each `icon` gives it focus.
+- [x] AC-01.42 · S2, load `/`, close, tap the Resume icon · at the moment the window arrives, `icons` is still visible (it hides after the opening); once Resume is open, `icons` is not in the accessibility tree.
+- [x] AC-01.39 · S9, load `/resume/`, resize to S13 · `icons` is not in the accessibility tree; resize back to S9 · it is.
 
 **View change with a window open (D62)**
-- [ ] AC-01.18 · S9, mouse, resize to S13 · `window` is visible.
-- [ ] AC-01.19 · S9, mouse, resize to S13 · the address is `/resume/`.
-- [ ] AC-01.20 · S13, mouse, resize to S9 · `window` is visible.
+- [x] AC-01.18 · S9, mouse, resize to S13 · `window` is visible.
+- [x] AC-01.19 · S9, mouse, resize to S13 · the address is `/resume/`.
+- [x] AC-01.20 · S13, mouse, resize to S9 · `window` is visible.
 
 **Phone screens (D74) and zoom (D26)**
-- [ ] AC-01.21 · S2 · the viewport meta tag contains `width=device-width`.
-- [ ] AC-01.22 · S2 · the viewport meta tag contains `viewport-fit=cover`.
-- [ ] AC-01.23 · S2, with `--safe-top` set to 47px on `<html>` in the test · `top-bar-name`'s top edge is at least 47px from the top of the viewport. (The CSS reads every safe-area inset through `--safe-top`, `--safe-right`, `--safe-bottom` and `--safe-left`, which default to `env(safe-area-inset-*)`.)
-- [ ] AC-01.24 · S9 · the viewport meta tag does not contain `user-scalable=no` or `maximum-scale`.
-- [ ] AC-01.25 · S2 · `body`'s computed `touch-action` is `auto` and `overscroll-behavior` is `auto`.
-- [ ] AC-01.26 · All sizes (S1–S18), on `/` and on `/resume/` · `document.documentElement.scrollWidth <= clientWidth`.
-- [ ] AC-01.27 · All sizes (S1–S18) · `html` and `body` computed `overflow-x` are not `hidden` (so AC-01.26 can't be passed by hiding overflow).
-- [ ] AC-01.28 · S1, load the newest post (test content, `03`, which includes a long unbroken address, a code block and a table) · every rendered element inside `window` has a right edge at most the viewport width. Not counted: elements that aren't displayed, and the contents of a code block or table, which scroll sideways inside their own box. Also, `window-body` doesn't scroll sideways (`scrollWidth <= clientWidth`).
+- [x] AC-01.21 · S2 · the viewport meta tag contains `width=device-width`.
+- [x] AC-01.22 · S2 · the viewport meta tag contains `viewport-fit=cover`.
+- [x] AC-01.23 · S2, with `--safe-top` set to 47px on `<html>` in the test · `top-bar-name`'s top edge is at least 47px from the top of the viewport. (The CSS reads every safe-area inset through `--safe-top`, `--safe-right`, `--safe-bottom` and `--safe-left`, which default to `env(safe-area-inset-*)`.)
+- [x] AC-01.24 · S9 · the viewport meta tag does not contain `user-scalable=no` or `maximum-scale`.
+- [x] AC-01.25 · S2 · `body`'s computed `touch-action` is `auto` and `overscroll-behavior` is `auto`.
+- [x] AC-01.26 · All sizes (S1–S18), on `/` and on `/resume/` · `document.documentElement.scrollWidth <= clientWidth`.
+- [x] AC-01.27 · All sizes (S1–S18) · `html` and `body` computed `overflow-x` are not `hidden` (so AC-01.26 can't be passed by hiding overflow).
+- [x] AC-01.28 · S1, load the newest post (test content, `03`, which includes a long unbroken address, a code block and a table) · every rendered element inside `window` has a right edge at most the viewport width. Not counted: elements that aren't displayed, and the contents of a code block or table, which scroll sideways inside their own box. Also, `window-body` doesn't scroll sideways (`scrollWidth <= clientWidth`).
 
 **Nothing remembered (D11)**
-- [ ] AC-01.29 · S9, open and close a window, then reload · `localStorage` and cookies are empty, and `sessionStorage` holds only the router's keys (starting `astro:`), as D11 allows.
+- [x] AC-01.29 · S9, open and close a window, then reload · `localStorage` and cookies are empty, and `sessionStorage` holds only the router's keys (starting `astro:`), as D11 allows.
 
 ## How each check was proven to fail (P6)
 

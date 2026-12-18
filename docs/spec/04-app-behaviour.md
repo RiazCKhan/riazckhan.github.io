@@ -1,6 +1,6 @@
 # 04 · App behaviour
 
-Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 3 (desktop view); the phone view (section 4) uses the same behaviour, plus D77
+Status: Built (every AC ticked passes in CI) · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 3 (desktop view); the phone view (section 4) uses the same behaviour, plus D77
 
 ## Summary
 
@@ -77,85 +77,85 @@ The zero-posts and many-icons content is generated from the default content befo
 Sizes from the test matrix in `01`. Unless a check says otherwise it runs on the default test build at S9 with a mouse.
 
 **Opening and closing**
-- [ ] AC-04.1 · load `/`, click the Resume icon · the address is `/resume/`.
-- [ ] AC-04.2 · load `/`, click the Resume icon · `window-title` reads "Resume".
-- [ ] AC-04.3 · load `/`, mark `top-bar` in the page, click the Resume icon · `top-bar` still carries the mark (no reload).
-- [ ] AC-04.4 · load `/resume/`, click `window-close` · the address is `/`.
-- [ ] AC-04.5 · load `/resume/`, click `window-close` · `window` is absent.
-- [ ] AC-04.6 · load `/resume/`, press Esc · `window` is absent.
-- [ ] AC-04.7 · load `/resume/`, close it, press Esc · `history.length` is unchanged by the Esc.
-- [ ] AC-04.8 · load `/`, click the Resume icon, click the Resume icon again · `history.length` is unchanged by the second click.
-- [ ] AC-04.9 · load `/blog/`, click the first `post-link` · the address is `/blog/newest-post/`.
-- [ ] AC-04.42 · load `/resume/`, close, click the About icon, press Back · `window` is absent.
-- [ ] AC-04.43 · load `/resume/`, close, click the About icon, press Back, then Forward · `window-title` reads "About".
-- [ ] AC-04.57 · load `/`, close, click the Resume icon, press Back · `window` is absent (closing About at `/` adds its own closed entry).
+- [x] AC-04.1 · load `/`, click the Resume icon · the address is `/resume/`.
+- [x] AC-04.2 · load `/`, click the Resume icon · `window-title` reads "Resume".
+- [x] AC-04.3 · load `/`, mark `top-bar` in the page, click the Resume icon · `top-bar` still carries the mark (no reload).
+- [x] AC-04.4 · load `/resume/`, click `window-close` · the address is `/`.
+- [x] AC-04.5 · load `/resume/`, click `window-close` · `window` is absent.
+- [x] AC-04.6 · load `/resume/`, press Esc · `window` is absent.
+- [x] AC-04.7 · load `/resume/`, close it, press Esc · `history.length` is unchanged by the Esc.
+- [x] AC-04.8 · load `/`, click the Resume icon, click the Resume icon again · `history.length` is unchanged by the second click.
+- [x] AC-04.9 · load `/blog/`, click the first `post-link` · the address is `/blog/newest-post/`.
+- [x] AC-04.42 · load `/resume/`, close, click the About icon, press Back · `window` is absent.
+- [x] AC-04.43 · load `/resume/`, close, click the About icon, press Back, then Forward · `window-title` reads "About".
+- [x] AC-04.57 · load `/`, close, click the Resume icon, press Back · `window` is absent (closing About at `/` adds its own closed entry).
 
 **Back and Forward (D56)**
-- [ ] AC-04.10 · load `/`, click the Resume icon, press Back · `window-title` reads "About".
-- [ ] AC-04.11 · load `/`, click the Resume icon, close, press Back · `window-title` reads "Resume".
-- [ ] AC-04.12 · load `/`, click the Resume icon, close, Back, Forward · `window` is absent.
-- [ ] AC-04.13 · load `/`, click the Resume icon, close, reload · `window-title` reads "About".
-- [ ] AC-04.14 · load `/`, mark `top-bar`, click the Resume icon, press Back · `top-bar` still carries the mark.
+- [x] AC-04.10 · load `/`, click the Resume icon, press Back · `window-title` reads "About".
+- [x] AC-04.11 · load `/`, click the Resume icon, close, press Back · `window-title` reads "Resume".
+- [x] AC-04.12 · load `/`, click the Resume icon, close, Back, Forward · `window` is absent.
+- [x] AC-04.13 · load `/`, click the Resume icon, close, reload · `window-title` reads "About".
+- [x] AC-04.14 · load `/`, mark `top-bar`, click the Resume icon, press Back · `top-bar` still carries the mark.
 
 **Coming back from a live project (D61)**
-- [ ] AC-04.15 · the Atlas launch address answers with a stand-in page · load `/projects/atlas/`, click `launch-button`, press Back · `window-title` reads "Atlas".
+- [x] AC-04.15 · the Atlas launch address answers with a stand-in page · load `/projects/atlas/`, click `launch-button`, press Back · `window-title` reads "Atlas".
 
 **Direct loads and titles (D56, D75)**
-- [ ] AC-04.16 · load `/projects/moss-garden/` · `window-title` reads "Moss".
-- [ ] AC-04.17 · load `/blog/newest-post/` · `window-title` reads "Newest post with a long title that needs to wrap".
-- [ ] AC-04.18 · load `/` · `window-title` reads "About".
-- [ ] AC-04.19 · load `/blog/` · `window-title` reads "Blog".
-- [ ] AC-04.20 · load `/resume/` · the browser tab title is "Resume · Riaz Khan".
-- [ ] AC-04.21 · load `/` · the browser tab title is "Riaz Khan".
+- [x] AC-04.16 · load `/projects/moss-garden/` · `window-title` reads "Moss".
+- [x] AC-04.17 · load `/blog/newest-post/` · `window-title` reads "Newest post with a long title that needs to wrap".
+- [x] AC-04.18 · load `/` · `window-title` reads "About".
+- [x] AC-04.19 · load `/blog/` · `window-title` reads "Blog".
+- [x] AC-04.20 · load `/resume/` · the browser tab title is "Resume · Riaz Khan".
+- [x] AC-04.21 · load `/` · the browser tab title is "Riaz Khan".
 
 **Not found (D64)**
-- [ ] AC-04.22 · load `/no-such-address/` · the response status is 404.
-- [ ] AC-04.23 · load `/no-such-address/` · `window-title` reads "Not found".
-- [ ] AC-04.24 · load `/no-such-address/` · `not-found-home-link` links to `/`.
-- [ ] AC-04.25 · load `/no-such-address/` · `icons` holds 6 `icon` elements.
+- [x] AC-04.22 · load `/no-such-address/` · the response status is 404.
+- [x] AC-04.23 · load `/no-such-address/` · `window-title` reads "Not found".
+- [x] AC-04.24 · load `/no-such-address/` · `not-found-home-link` links to `/`.
+- [x] AC-04.25 · load `/no-such-address/` · `icons` holds 6 `icon` elements.
 
 **Icons never covered (D54)**
-- [ ] AC-04.26 · S12 and S14, load `/resume/` · every `icon` can be clicked (Playwright's trial click finds nothing covering it).
-- [ ] AC-04.44 · S9, load `/resume/`, resize to S12 · every `icon`'s right edge is inside `icons` (none cut off).
-- [ ] AC-04.45 · S9, load `/resume/`, resize to S12 · `window`'s left edge is at least 24px right of the rightmost `icon`.
-- [ ] AC-04.27 · many-icons build, S12, load `/resume/` · `window`'s left edge is at least 24px right of the rightmost `icon`.
-- [ ] AC-04.28 · many-icons build, S12, load `/resume/` · `window`'s right edge is at least 24px inside the viewport.
-- [ ] AC-04.29 · many-icons build, S12 · the `icon` elements sit in more than one column (more than one distinct left edge).
+- [x] AC-04.26 · S12 and S14, load `/resume/` · every `icon` can be clicked (Playwright's trial click finds nothing covering it).
+- [x] AC-04.44 · S9, load `/resume/`, resize to S12 · every `icon`'s right edge is inside `icons` (none cut off).
+- [x] AC-04.45 · S9, load `/resume/`, resize to S12 · `window`'s left edge is at least 24px right of the rightmost `icon`.
+- [x] AC-04.27 · many-icons build, S12, load `/resume/` · `window`'s left edge is at least 24px right of the rightmost `icon`.
+- [x] AC-04.28 · many-icons build, S12, load `/resume/` · `window`'s right edge is at least 24px inside the viewport.
+- [x] AC-04.29 · many-icons build, S12 · the `icon` elements sit in more than one column (more than one distinct left edge).
 
 **Zero posts (D58)**
-- [ ] AC-04.30 · zero-posts build, load `/blog/` · `window` contains the text "No posts yet."
+- [x] AC-04.30 · zero-posts build, load `/blog/` · `window` contains the text "No posts yet."
 
 **Keyboard (D76)**
-- [ ] AC-04.31 · load `/`, press Tab · the first `icon` has focus.
-- [ ] AC-04.32 · focus the Resume icon, press Enter · `window-title` reads "Resume".
-- [ ] AC-04.33 · focus the Resume icon, press Enter · `window-title` has focus.
-- [ ] AC-04.34 · focus the Resume icon, press Space · `window-title` reads "Resume".
-- [ ] AC-04.35 · focus the Resume icon, press Enter, then Esc · the Resume icon has focus.
-- [ ] AC-04.36 · load `/blog/newest-post/`, press Esc · the Blog icon has focus.
-- [ ] AC-04.37 · load `/no-such-address/`, press Esc · the first `icon` has focus.
-- [ ] AC-04.46 · load `/blog/`, click the first `post-link` · `window-title` has focus.
-- [ ] AC-04.47 · load `/`, click the Resume icon, press Back · `window-title` has focus.
-- [ ] AC-04.48 · load `/no-such-address/`, close, press Back · `window-title` reads "Not found".
+- [x] AC-04.31 · load `/`, press Tab · the first `icon` has focus.
+- [x] AC-04.32 · focus the Resume icon, press Enter · `window-title` reads "Resume".
+- [x] AC-04.33 · focus the Resume icon, press Enter · `window-title` has focus.
+- [x] AC-04.34 · focus the Resume icon, press Space · `window-title` reads "Resume".
+- [x] AC-04.35 · focus the Resume icon, press Enter, then Esc · the Resume icon has focus.
+- [x] AC-04.36 · load `/blog/newest-post/`, press Esc · the Blog icon has focus.
+- [x] AC-04.37 · load `/no-such-address/`, press Esc · the first `icon` has focus.
+- [x] AC-04.46 · load `/blog/`, click the first `post-link` · `window-title` has focus.
+- [x] AC-04.47 · load `/`, click the Resume icon, press Back · `window-title` has focus.
+- [x] AC-04.48 · load `/no-such-address/`, close, press Back · `window-title` reads "Not found".
 
 **The window as a dialog**
-- [ ] AC-04.38 · load `/resume/` · `window` has `role="dialog"`.
-- [ ] AC-04.39 · load `/resume/` · `window` has `aria-modal="false"`.
-- [ ] AC-04.40 · load `/resume/` · `window`'s `aria-labelledby` names the id of `window-title`.
+- [x] AC-04.38 · load `/resume/` · `window` has `role="dialog"`.
+- [x] AC-04.39 · load `/resume/` · `window` has `aria-modal="false"`.
+- [x] AC-04.40 · load `/resume/` · `window`'s `aria-labelledby` names the id of `window-title`.
 
 **Speed budget (D71)**
-- [ ] AC-04.41 · every page of the default test build, including the Not found page · the JavaScript it loads, gzip-compressed, adds up to at most 80 KB.
+- [x] AC-04.41 · every page of the default test build, including the Not found page · the JavaScript it loads, gzip-compressed, adds up to at most 80 KB.
 
 **Touch in the desktop view**
-- [ ] AC-04.49 · S6, touch, load `/blog/`, tap the Resume icon · `window-title` reads "Resume".
+- [x] AC-04.49 · S6, touch, load `/blog/`, tap the Resume icon · `window-title` reads "Resume".
 
 **Phone view (section 4)** · S2, touch. Loading `/` opens About over the icons, so checks that tap an icon first load `/` and close the window (`03`).
-- [ ] AC-04.50 · load `/`, close, tap the Resume icon · the address is `/resume/` and `window-title` reads "Resume".
-- [ ] AC-04.51 · load `/`, mark `top-bar`, close, tap the Resume icon · `top-bar` still carries the mark (no reload).
-- [ ] AC-04.52 · load `/resume/`, tap `window-close` · the address is `/` and `window` is absent.
-- [ ] AC-04.53 · load `/`, close, tap the Resume icon, press Back · `window` is absent; press Forward · `window-title` reads "Resume".
-- [ ] AC-04.54 · load `/resume/`, press Esc · the Resume icon has focus (the icons are usable again the moment the window closes, D77).
-- [ ] AC-04.55 · load `/blog/`, tap the first `post-link`, then tap `all-posts-link` · `window-title` reads "Blog".
-- [ ] AC-04.56 · load `/no-such-address/` · `window-title` reads "Not found", `window` fills the width of the viewport, and `icons` is not in the accessibility tree (D77).
+- [x] AC-04.50 · load `/`, close, tap the Resume icon · the address is `/resume/` and `window-title` reads "Resume".
+- [x] AC-04.51 · load `/`, mark `top-bar`, close, tap the Resume icon · `top-bar` still carries the mark (no reload).
+- [x] AC-04.52 · load `/resume/`, tap `window-close` · the address is `/` and `window` is absent.
+- [x] AC-04.53 · load `/`, close, tap the Resume icon, press Back · `window` is absent; press Forward · `window-title` reads "Resume".
+- [x] AC-04.54 · load `/resume/`, press Esc · the Resume icon has focus (the icons are usable again the moment the window closes, D77).
+- [x] AC-04.55 · load `/blog/`, tap the first `post-link`, then tap `all-posts-link` · `window-title` reads "Blog".
+- [x] AC-04.56 · load `/no-such-address/` · `window-title` reads "Not found", `window` fills the width of the viewport, and `icons` is not in the accessibility tree (D77).
 
 **Manual checks**
 - [ ] MC-04.1 · Riaz uses the site with only the keyboard on a Mac (Safari and Chrome): every icon and window can be reached, opened and closed.

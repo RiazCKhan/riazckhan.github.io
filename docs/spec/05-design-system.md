@@ -1,6 +1,6 @@
 # 05 · Design system
 
-Status: Draft · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 2 (tokens), section 4 (phone window, AC-05.10/.11) and section 6 (polish)
+Status: Built (every AC ticked passes in CI) · Decisions live in `decisions.md` (this file applies them) · Owner: Riaz · Built in section 2 (tokens), section 4 (phone window, AC-05.10/.11) and section 6 (polish)
 
 ## Summary
 
@@ -41,7 +41,8 @@ The last two are shades derived from the approved palette so contrast passes (D6
 | --- | --- |
 | `--font-text` | `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` |
 | `--font-mono` | `ui-monospace, "SF Mono", Menlo, Consolas, monospace` |
-| `--size-body` | 16px, line height 1.6 |
+| `--size-body` | 16px |
+| `--line-body` | 1.6 (line height of body text) |
 | `--size-small` | 14px (dates, secondary text) |
 | `--size-label` | 12px (icon labels) |
 | `--size-title` | 14px mono (window titles, top bar name) |
@@ -86,38 +87,38 @@ No font files are downloaded. Sentence case everywhere. Dates read like "15 Dec 
 
 ## Motion (D68)
 
-- A window appears with opacity 0 → 1 and scale 0.98 → 1 over **150ms**, `ease-out`.
+- A window appears with opacity 0 → 1 and scale 0.98 → 1 over `--motion-window` (**150ms**, D68), `ease-out`.
 - With reduced motion, the window appears at once (no transition).
-- While a phone window opens, the icons behind it stay visible for the same 150ms, then hide (D77, `01`). With reduced motion they hide at once.
+- While a phone window opens, the icons behind it stay visible for the same `--motion-window`, then hide (D77, `01`). With reduced motion they hide at once.
 - Nothing else animates. The router's page cross-fade (the browser's default view-transition animation) is switched off for every part of the page (section 6).
 
 ## Acceptance checks
 
 Sizes from the test matrix in `01`. Default test build. Pages are loaded directly: colours and sizes are the same whether a page is loaded or swapped in by the router (an exception to P8); AC-05.7, .8 and .14 open windows through the router. These run in section 6, except AC-05.9 and .13 (section 2) and AC-05.10 and .11 (section 4).
 
-- [ ] AC-05.1 · S9 · `window-title`'s computed colour against `window`'s title bar background has a contrast ratio of at least 4.5.
-- [ ] AC-05.2 · S9, load the newest post · `post-text`'s computed colour against `window`'s background is at least 4.5:1.
-- [ ] AC-05.3 · S9, load the newest post · `post-date`'s computed colour against `window`'s background is at least 4.5:1.
-- [ ] AC-05.4 · S9, load Atlas · `launch-button`'s text colour against its background is at least 4.5:1.
-- [ ] AC-05.5 · S9, press Tab until the first `icon` is focused · its computed `outline-width` is 2px.
-- [ ] AC-05.6 · S9, focus the first `icon` with Tab · the outline colour against `--color-bg` is at least 3:1.
-- [ ] AC-05.7 · S9, click an icon · when its animation starts, `window` has a running animation lasting 150ms (`getAnimations()`), so the animation really runs. Recorded at `animationstart`, so a slow runner cannot miss it.
-- [ ] AC-05.8 · S9, reduced motion on, click an icon · `window` has no running animation.
-- [ ] AC-05.9 · S9, load `/` · no request is made for a font file (`.woff`, `.woff2`, `.ttf`, `.otf`). *Runs in section 2.*
-- [ ] AC-05.10 · S2 · every `icon`'s height is at least 44px.
-- [ ] AC-05.11 · S2, load `/resume/` · `window-close`'s width and height are each at least 44px.
-- [ ] AC-05.12 · many-icons build, S9 · every `icon-label` is at most 2 lines tall (the long label needs more unclamped) (height ≤ 2 × its computed line height + 1px).
-- [ ] AC-05.13 · S9 · `--color-bg` on `html` computes to `#0B0F0C`. *Runs in section 2.*
-- [ ] AC-05.14 · S9, load `/`, close, click the Resume icon · while the window opens, no running animation belongs to a view-transition pseudo-element (only the window's runs).
-- [ ] AC-05.15 · S9 · the wallpaper layer's pattern (`mask-image`) is an inline SVG (`data:image/svg+xml`) under 4 KB.
-- [ ] AC-05.16 · S9 · `--wallpaper-opacity` is above 0 and under 0.06, and the wallpaper layer's computed opacity equals it.
-- [ ] AC-05.17 · S9, load `/`, close · every `icon-label`'s colour against `--color-bg` blended with `--color-accent` at `--wallpaper-opacity` is at least 4.5:1 (the worst spot of the wallpaper).
-- [ ] AC-05.18 · S9, load the newest post · every coloured piece of text in its code block has at least 4.5:1 contrast against the code block's background.
-- [ ] AC-05.19 · S9 · the `theme-color` meta tag equals `--color-bg` (one of the two exceptions in the summary).
-- [ ] AC-05.20 · S9, load `/` · the page links an SVG icon (`rel="icon"`, `type="image/svg+xml"`) and an `apple-touch-icon`, and both answer 200.
-- [ ] AC-05.21 · S9 · `/favicon.ico` answers 200 with an image.
-- [ ] AC-05.22 · every `.astro` and `.css` file in `src/` outside `tokens.css` · no colour literal (`#` hex, or a colour function such as `rgb(`, `hsl(`, `oklch(`) and no `border-radius` (any corner) or `box-shadow` with a pixel value; each uses a token.
-- [ ] AC-05.23 · S9, load `/`, close · a 600 × 400 screenshot of the empty desktop right of the icons has more than 500 pixels that differ from `--color-bg` (the pattern really draws; AC-05.15 and .16 only read the CSS).
+- [x] AC-05.1 · S9 · `window-title`'s computed colour against `window`'s title bar background has a contrast ratio of at least 4.5.
+- [x] AC-05.2 · S9, load the newest post · `post-text`'s computed colour against `window`'s background is at least 4.5:1.
+- [x] AC-05.3 · S9, load the newest post · `post-date`'s computed colour against `window`'s background is at least 4.5:1.
+- [x] AC-05.4 · S9, load Atlas · `launch-button`'s text colour against its background is at least 4.5:1.
+- [x] AC-05.5 · S9, press Tab until the first `icon` is focused · its computed `outline-width` is 2px.
+- [x] AC-05.6 · S9, focus the first `icon` with Tab · the outline colour against `--color-bg` is at least 3:1.
+- [x] AC-05.7 · S9, click an icon · `window`'s opening animation ends having run for 150ms of its own time (`animationend`, `elapsedTime` 0.15s), so the animation really runs. Events are used because a slow runner can draw no frame while a 150ms animation runs.
+- [x] AC-05.8 · S9, reduced motion on, click an icon · no animation starts on `window` (recorded at `animationstart`, so a short one is not missed).
+- [x] AC-05.9 · S9, load `/` · no request is made for a font file (`.woff`, `.woff2`, `.ttf`, `.otf`). *Runs in section 2.*
+- [x] AC-05.10 · S2 · every `icon`'s height is at least 44px.
+- [x] AC-05.11 · S2, load `/resume/` · `window-close`'s width and height are each at least 44px.
+- [x] AC-05.12 · many-icons build, S9 · every `icon-label` is at most 2 lines tall (the long label needs more unclamped) (height ≤ 2 × its computed line height + 1px).
+- [x] AC-05.13 · S9 · `--color-bg` on `html` computes to `#0B0F0C`. *Runs in section 2.*
+- [x] AC-05.14 · S9, load `/`, close, click the Resume icon · the router starts a view transition, and when it is ready no animation belongs to a view-transition pseudo-element (so no page cross-fade).
+- [x] AC-05.15 · S9 · the wallpaper layer's pattern (`mask-image`) is an inline SVG (`data:image/svg+xml`) under 4 KB.
+- [x] AC-05.16 · S9 · `--wallpaper-opacity` is above 0 and under 0.06, and the wallpaper layer's computed opacity equals it.
+- [x] AC-05.17 · S9, load `/`, close · every `icon-label`'s colour against `--color-bg` blended with `--color-accent` at `--wallpaper-opacity` is at least 4.5:1 (the worst spot of the wallpaper).
+- [x] AC-05.18 · S9, load the newest post · every coloured piece of text in its code block has at least 4.5:1 contrast against the code block's background.
+- [x] AC-05.19 · S9 · the `theme-color` meta tag equals `--color-bg` (one of the two exceptions in the summary).
+- [x] AC-05.20 · S9, load `/` · the page links an SVG icon (`rel="icon"`, `type="image/svg+xml"`) and an `apple-touch-icon`, and both answer 200.
+- [x] AC-05.21 · S9 · `/favicon.ico` answers 200 with an image.
+- [x] AC-05.22 · every `.astro` and `.css` file in `src/` outside `tokens.css` · no colour literal (`#` hex, a colour function such as `rgb(`, `hsl(`, `oklch(`, or a colour name such as `white` or `black` in a colour property) and no `border-radius` (any corner) or `box-shadow` with a pixel value; each uses a token.
+- [x] AC-05.23 · S9, load `/`, close · a 600 × 400 screenshot of the empty desktop right of the icons has more than 500 pixels that differ from `--color-bg` (the pattern really draws; AC-05.15 and .16 only read the CSS).
 
 ## How each check was proven to fail (P6)
 
@@ -129,7 +130,7 @@ Section 6. Each change was made alone, the matching check run in Chromium and We
 | AC-05.2, .3 | Post text in `--color-border`; dates in `--color-border` |
 | AC-05.4 | Launch button text in `--color-text` |
 | AC-05.5, .6 | A 1px focus ring; a focus ring in `--color-border` |
-| AC-05.7, .8 | No window animation; no reduced-motion rule |
+| AC-05.7, .8 | No window animation; no reduced-motion rule; AC-05.7 also: the window animation set to 300ms |
 | AC-05.12 | Clamping labels at 4 lines (this check first ran on labels too short to wrap, so it could never fail; it now uses the many-icons build's long label) |
 | AC-05.14 | Removing the rule that switches off the router's cross-fade |
 | AC-05.15 | Loading the pattern from an outside file |
@@ -139,7 +140,7 @@ Section 6. Each change was made alone, the matching check run in Chromium and We
 | AC-05.19 | `theme-color` set to `#000000` |
 | AC-05.20 | Linking a missing home-screen icon |
 | AC-05.21 | Building the test sites without `favicon.ico` |
-| AC-05.22 | A pixel shadow in a component; a colour literal in a component (checked again with the wider pattern) |
+| AC-05.22 | A pixel shadow in a component; a colour literal in a component (checked again with the wider pattern); `color: white` in a component |
 | AC-05.23 | The original bug: an unescaped `</>` in the pattern, which makes the SVG invalid |
 
 ## Related

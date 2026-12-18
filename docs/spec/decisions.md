@@ -94,6 +94,7 @@ Details and exact values live in `05-design-system.md`.
 | D70 | **Publishing.** GitHub Actions builds the site, runs the Playwright checks, and publishes it to GitHub Pages. If any check fails, nothing is published. Until the Launch section (7), publishing runs only when started by hand, so the old teaser page stays live; from Launch on, it runs on every push to `main`. Only the built site is published; `docs/`, tests and tooling are not. The GitHub Pages source is set to "GitHub Actions". | Decided | 2026-12-15 |
 | D49 | **Playwright is the test tool.** Automated checks run in Playwright, in Chromium and WebKit (close to Safari, not identical), on Riaz's Mac and on GitHub Actions. Every test is proven able to fail (P6). Real-device manual checks still apply. | Decided | 2026-12-08; reworded 2026-12-15 |
 | D72 | **The old teaser page is archived, not deleted.** The "under construction" page that was live before the new site is moved to `archive/` with its history and is not published. | Decided | 2026-12-15 |
+| D80 | **Old pages are kept, never deleted.** Riaz's rule: a page from an earlier site is made unreachable, and its files are kept. The old COMP213 course pages (the site before the teaser) are kept in `archive/comp213-course/`, unchanged, and are not published (D70). | Decided | 2026-12-17 |
 
 ## Process
 
@@ -158,6 +159,7 @@ Listed in `docs/roadmap.md` ("After the first release").
 | 2026-12-16 | Placeholder LinkedIn and email links on the live resume (D40, D66) | D78 (left out until real) | Riaz chose the recommendation: nothing fake goes live, and the placeholder LinkedIn address could be a stranger's real profile |
 | 2026-12-16 | D76: focus on close went to "the icon that opened it, or the first icon after a direct load" | D76 reworded: the icon of the window's app; the first icon for Not found and after Back/Forward to the bare desktop | Already agreed with the second council's recommendations (2026-12-15) and built that way in `04`; the decision text was never updated |
 | 2026-12-16 | Council question: phone icons behind an open window could still be reached with Tab | D77 | Riaz chose the recommendation: keyboard and screen-reader users never land on icons they can't see (WCAG 2.2 "focus not obscured") |
+| 2026-12-17 | The old COMP213 course pages were deleted from the repo on 2026-12-03 (kept only in git history) | D80 (restored, unchanged, to `archive/comp213-course/`; not published) | Riaz's rule is to make old pages unreachable without deleting their files; the sixth council found the deletion |
 
 ## Superseded
 

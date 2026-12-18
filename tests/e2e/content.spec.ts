@@ -30,7 +30,7 @@ test('AC-03.6 · zero posts · no Blog icon', async ({ page }) => {
 test('AC-03.7 · About content in the window', async ({ page }) => { await page.goto('/'); await expect(inWin(page, 'about-content')).toBeVisible(); });
 
 // Blog
-test('AC-03.8 · 3 post links', async ({ page }) => { await open(page, '[data-app="blog"]'); await expect(inWin(page, 'post-link')).toHaveCount(3); });
+test('AC-03.8 · 3 post links', async ({ page }) => { await open(page, '[data-app="blog"]'); await expect(inWin(page, 'post-list').getByTestId('post-link')).toHaveCount(3); });
 test('AC-03.9 · post titles newest first', async ({ page }) => {
   await open(page, '[data-app="blog"]');
   await expect(inWin(page, 'post-link-title')).toHaveText([NEWEST, 'Middle post', 'Oldest post']);
