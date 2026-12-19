@@ -4,9 +4,9 @@ Status: Built (every AC ticked passes in CI) · Decisions live in `decisions.md`
 
 ## Summary
 
-The real content the first release ships with, and how Riaz replaces it. Until Riaz writes the real text, the site ships placeholder content (D66): lorem ipsum, dummy icons and example launch addresses. Every content file is plain Markdown with a short header; the build checks it before publishing.
+The content the site is built from, and how Riaz replaces it. Until Riaz writes the real text, the repo holds placeholder content (D66): lorem ipsum, dummy icons and example launch addresses. It is never published: the go-live waits for the real content (D81). Every content file is plain Markdown with a short header; the build checks it before publishing.
 
-## What ships (D66)
+## Placeholder content in the repo (D66)
 
 | Content | Placeholder |
 | --- | --- |

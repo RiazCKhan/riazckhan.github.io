@@ -219,3 +219,9 @@ Short notes on anything that slowed us down: confusion, rework, conflicts, wrong
 - Why: "moved out of the site" was done as a deletion; the rule wasn't written in `decisions.md`, so nothing checked it.
 - What we changed: restored all 44 files, unchanged, to `archive/comp213-course/` (not published); the rule is now D80.
 - Status: Open (first time)
+
+### 2026-12-18 · The first smoke check covered less than it promised
+- What happened: the section reviewer found the real-build smoke check skipped the Not found page, didn't check favicons, stylesheets or scripts by address, could miss other-site requests that only happen at phone size or lazily, and read the workflow in a way that common YAML spellings would break.
+- Why: the check was written from the happy path (links and images on desktop pages), not from every way a page can name a file (P8).
+- What we changed: AC-08.3 checks every same-site address a page names plus every failed load; AC-08.6 covers the Not found page; AC-08.7 scans every built file for other-site addresses; the workflow reader handles inline and quoted `on:` and was proven against edits that must still pass.
+- Status: → P8 (seen again)

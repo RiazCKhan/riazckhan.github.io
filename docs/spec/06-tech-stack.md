@@ -69,7 +69,7 @@ The build checks every file against this format and stops with an error if a req
 ## Publishing (D70)
 
 - `.github/workflows/test.yml` runs the checks on every pull request and every push to `main`.
-- `.github/workflows/deploy.yml` runs the checks, then builds and publishes `dist/` to GitHub Pages. If the checks fail, nothing is published. **Until go-live (section 8, D81) it runs only when started by hand** (GitHub → Actions → Deploy → Run workflow), so the old teaser page stays live. AC-08.7 fails if a push trigger is added early.
+- `.github/workflows/deploy.yml` runs the checks, then builds and publishes `dist/` to GitHub Pages. If the checks fail, nothing is published. **Until go-live (section 8, D81) it runs only when started by hand** (GitHub → Actions → Deploy → Run workflow), so the old teaser page stays live. AC-08.9 fails if a push trigger is added early.
 - `main` requires the Test check: a pull request can't merge until it passes (D83).
 - Go-live steps and rollback (fix forward): `08`.
 - The GitHub Pages source is set to "GitHub Actions" (done 2026-12-15). The old teaser stays live because it was the last thing published.

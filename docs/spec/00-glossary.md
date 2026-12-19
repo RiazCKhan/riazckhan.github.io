@@ -96,7 +96,8 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Branch** | A separate line of work in git, merged into `main` when done. |
 | **Pull request (PR)** | A request on GitHub to merge a branch into `main`, keeping a record of the change. |
 | **Publish** | Building the site and putting it on GitHub Pages, done by the publish workflow (`deploy.yml`). |
-| **Go-live** | The first publish of this site, replacing the teaser page. |
+| **Launch prep** | Section 7: everything needed to go live, short of going live. |
+| **Go-live** | The first publish of this site, replacing the teaser page (section 8). |
 | **Fix forward** | Undoing a bad publish by merging a fix, which publishes again, instead of restoring an older publish. |
 
 ## Accessibility & motion
