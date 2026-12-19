@@ -29,3 +29,6 @@ export const use = (id: SizeId) => {
 
 export const ZERO = 'http://localhost:4402';
 export const MANY = 'http://localhost:4403';
+
+// The real build (dist/, the real content), for the launch smoke check (08).
+export const REAL = 'http://localhost:4404';

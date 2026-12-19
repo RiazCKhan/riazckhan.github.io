@@ -35,6 +35,14 @@ export default defineConfig({
       reuseExistingServer: false,
       timeout: 120_000,
     },
+    {
+      // The real build (the real content), for the launch smoke check (08).
+      command: 'npm run build && npx astro preview --outDir dist --port 4404 --ignore-lock',
+      url: 'http://localhost:4404/',
+      env: { TZ: 'America/Los_Angeles' },
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
   ],
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
