@@ -2,7 +2,7 @@
 
 The order of work and where each piece stands. Rows are worked top to bottom. Riaz can reorder, add or remove rows.
 
-_Updated 2026-12-16_
+_Updated 2026-12-18_
 
 ## How each section is worked (D73)
 
@@ -22,18 +22,14 @@ _Updated 2026-12-16_
 | 4 | Phone view | `feat/phone-view` | `01` (phone view), `04` | Icon grid, windows filling the space below the top bar, view switching (`data-view`), icons out of reach behind a phone window (D77), the `03` checks at S2, the `04` behaviour checks at S2, phone sizes in the "all sizes" checks | Done |
 | 5 | Content | `feat/content` | `07-content.md` | Placeholder text (lorem ipsum) for About, Resume, Blog and projects, and how Riaz adds real content; CI builds the real content; README rewrite | Done |
 | 6 | Polish | `feat/polish` | `05-design-system.md` | Wallpaper, favicon, code-block colours, look values into tokens, switching off the router's page cross-fade, contrast, focus and motion checks | Done |
-| 7 | Launch | `chore/launch` | `08-launch.md` | Switch publishing to every push to `main` (D70), go live on GitHub Pages, final checks | **Next** |
+| 7 | Launch prep | `chore/launch` | `08-launch.md` | Smoke check of the real build, publishing kept manual until go-live, `main` requires the Test check (D83), the go-live and after-go-live checklists | Done |
+| 8 | Go-live | `chore/go-live` | `08-launch.md` (section 8) | When Riaz says the real content is in (D81): publishing on every push to `main`, the checks before and after go-live (incl. the Simulator pass, D82) | **Waiting for Riaz's real content** |
 
-## Notes for upcoming specs (from the councils; updated 2026-12-16)
+## Notes for upcoming specs (from the councils; updated 2026-12-18)
 
 - `07` (section 5, Content): done; see `07-content.md`.
 - `05` (section 6, Polish): done; see `05-design-system.md`.
-- `08` (section 7, Launch):
-  - Publishing runs on every push to `main`; remove the `push` trigger from `test.yml`, since `deploy.yml` already runs it (otherwise the suite runs twice). Update `deploy.yml`'s comment and the README.
-  - Go-live is merging the launch branch: that push is the first publish and replaces the old teaser. Before merging, a full manual pass on `npm run preview`.
-  - The publish workflow has never run, so the first run is the go-live. If it publishes something broken, fix forward on a `bug/` branch: a revert can't bring the teaser back (it is archived, not published), and an old publish can't be re-run after a day (its artifact expires).
-  - Manual checks right after the first publish, since GitHub Pages differs from the local preview: `/resume` without a slash, letter case, the 404 page at deep paths, and MC-07.1.
-  - A short check of the real build (every page opens its window, the speed budget holds, links and images resolve).
+- `08` (sections 7 and 8, Launch): done for section 7; section 8's steps and checks are in `08-launch.md`.
 - Checks that test more than one thing (P2): split AC-01.39, .42 and AC-04.50, .52, .53, .56 the next time those checks change.
 - Every test records how it was broken to prove it can fail (P6).
 
@@ -53,7 +49,6 @@ Kept in `docs/spec/retired/` for history. Not built.
 
 ## After the first release
 
-- Real content (Riaz).
 - Dragging, resizing and maximising windows.
 - Checking the site inside LinkedIn and Instagram before sharing it there.
 - Android-specific styling.
