@@ -26,7 +26,13 @@ for (const text of specs) {
 
 // Checks planned for a later section are listed in specs but not yet built.
 // Add an ID here only while its section is waiting to be built. Section 8 (go-live, 08) waits for Riaz's real content (D81).
-const planned = new Set(['AC-08.8', 'AC-08.9', 'AC-08.10', 'AC-08.11']);
+const planned = new Set(['AC-08.10', 'AC-08.11', 'AC-08.12', 'AC-08.13']);
+// A planned check marked built ("[x]") must leave the planned set and get its proof row.
+const builtButPlanned = specs.flatMap((t) => [...t.matchAll(/^- \[x\] (AC-\d\d\.\d+[a-z]?) /gm)].map((m) => m[1])).filter((id) => planned.has(id));
+if (builtButPlanned.length) {
+  console.error(`Checks marked built but still planned (P10):\n- ${builtButPlanned.join('\n- ')}`);
+  process.exit(1);
+}
 const missing = [...listed].filter((id) => !proven.has(id) && !planned.has(id));
 if (missing.length) {
   console.error(`Checks with no proof row (P10):\n- ${missing.join('\n- ')}`);
