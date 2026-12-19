@@ -1,5 +1,5 @@
 # Publishes the site to GitHub Pages (D70). Runs the checks first; if any fail, nothing is published.
-# Until the Launch section (7) it only runs when started by hand (Actions tab → Deploy → Run workflow).
+# Until go-live (section 8, D81) it only runs when started by hand (Actions tab → Deploy → Run workflow); AC-08.9 guards this.
 name: Deploy
 on:
   workflow_dispatch:

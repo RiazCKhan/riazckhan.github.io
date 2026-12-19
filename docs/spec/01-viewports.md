@@ -70,6 +70,8 @@ Input: **Touch** = Playwright `hasTouch: true, isMobile: true`. **Mouse** = defa
 
 **Manual checks** (can't be automated):
 
+Run in Riaz's iOS Simulator before go-live and briefly again after it (D82, `08`).
+
 - **MC-01.1:** real iPhone in Safari: scroll a long window so the address bar collapses and expands → nothing cut off.
 - **MC-01.2:** real iPhone: turn it to landscape and back with a window open → the same window is still open.
 - **MC-01.3:** real iPhone with a notch or Dynamic Island: the top bar's text is not hidden behind it (D74). Playwright resolves safe-area insets to 0, so AC-01.23 checks the wiring and this checks the real result.
