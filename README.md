@@ -2,7 +2,7 @@
 
 Riaz Khan's portfolio: a desktop-style site with a top bar, icons on a wallpaper, and windows for About, Resume, Blog and projects. Every window has its own address, and the browser's Back button moves between them. Phones get the same apps as an icon grid, with windows filling the screen below the top bar.
 
-It will be live at **https://riazckhan.github.io** (GitHub Pages) once it launches; until then that address shows the old teaser page.
+It will be live at **https://riazckhan.github.io** (GitHub Pages) once the real content is in; until then that address shows the old teaser page.
 
 ## Stack
 
@@ -20,7 +20,7 @@ npm ci
 npm run dev        # local site at http://localhost:4321
 npm run build      # checks the content, then builds into dist/
 npm run preview    # serves dist/ at http://localhost:4321, as it will be published
-npm test           # builds the test sites and runs the Playwright checks
+npm test           # builds the test sites and the real site, and runs the Playwright checks
 ```
 
 ## Add or change content
@@ -36,4 +36,4 @@ Everything is Markdown in `src/content/`: `about.md`, `resume.md`, `projects/<id
 
 ## Publishing
 
-GitHub Actions builds the site, runs the checks and publishes to GitHub Pages. Until launch it runs only when started by hand (`deploy.yml`).
+GitHub Actions builds the site, runs the checks (including a smoke check of the real build) and publishes to GitHub Pages. The site goes live once the real content is in; until then publishing runs only when started by hand (`deploy.yml`). The go-live steps are in [`docs/spec/08-launch.md`](docs/spec/08-launch.md).

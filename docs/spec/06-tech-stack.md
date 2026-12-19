@@ -64,12 +64,14 @@ The build checks every file against this format and stops with an error if a req
 | `npm run build:test-many` | Generates and builds the many-icons set into `dist-test-many/`. |
 | `npm run check:content` | Runs the content script on its own (body text and `order` only; fields are checked by the build). |
 | `npm run check:proofs` | Checks that every check listed in a spec has a row in a "proven to fail" table (P10). Runs in CI on every pull request. |
-| `npm test` | Builds the three test sets fresh, serves them (ports 4401, 4402 and 4403, never reusing a running server), and runs every Playwright check in Chromium and WebKit. Both the builds and the browsers use the `America/Los_Angeles` time zone, so a date shown a day off is caught. |
+| `npm test` | Builds the three test sets and the real site fresh, serves them (ports 4401, 4402, 4403 and 4404 for the real build, never reusing a running server), and runs every Playwright check in Chromium and WebKit, including the launch smoke check on the real build (`08`). Both the builds and the browsers use the `America/Los_Angeles` time zone, so a date shown a day off is caught. |
 
 ## Publishing (D70)
 
 - `.github/workflows/test.yml` runs the checks on every pull request and every push to `main`.
-- `.github/workflows/deploy.yml` runs the checks, then builds and publishes `dist/` to GitHub Pages. If the checks fail, nothing is published. **Until Launch (section 7) it runs only when started by hand** (GitHub → Actions → Deploy → Run workflow), so the old teaser page stays live.
+- `.github/workflows/deploy.yml` runs the checks, then builds and publishes `dist/` to GitHub Pages. If the checks fail, nothing is published. **Until go-live (section 8, D81) it runs only when started by hand** (GitHub → Actions → Deploy → Run workflow), so the old teaser page stays live. AC-08.7 fails if a push trigger is added early.
+- `main` requires the Test check: a pull request can't merge until it passes (D83).
+- Go-live steps and rollback (fix forward): `08`.
 - The GitHub Pages source is set to "GitHub Actions" (done 2026-12-15). The old teaser stays live because it was the last thing published.
 
 ## Switching windows without a reload (D69)

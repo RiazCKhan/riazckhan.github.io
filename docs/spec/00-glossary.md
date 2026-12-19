@@ -82,6 +82,8 @@ This file holds **meanings only**. Rules, values and open items live in `decisio
 | **Astro** | The tool that builds the site's pages into plain HTML ahead of time. |
 | **Island** | An interactive part of a page that runs a framework such as React in the browser. |
 | **Build** | Turning the source files into the finished site that gets published. |
+| **Real build** | The build of the real content into `dist/`: what gets published. |
+| **Smoke check** | A quick check that every page of the real build opens and its links, images and scripts load (`08`). |
 | **Test build** | A build made with test content instead of the real content. The **default test build** uses the test content in `03`; the **zero-posts build** is the same without posts (and without the resume's LinkedIn and email); the **many-icons build** has more projects than fit on screen (`04`). |
 | **Content check** | `scripts/check-content.mjs`: before a build, checks what the content format can't (`06`). |
 | **Built-site check** | `scripts/check-built.mjs`: after a build, checks the finished pages (`06`). |
